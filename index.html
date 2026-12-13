@@ -87,7 +87,11 @@ h1 .u svg{position:absolute;inset-inline-start:0;bottom:-10px;width:100%;height:
 /* ticker */
 .ticker{border-block:var(--bd);background:var(--chip);color:var(--chip-fg);overflow:hidden;white-space:nowrap;font:500 15px "DM Mono",Heebo,monospace}
 .ticker .t{display:inline-flex;gap:0;animation:tick 38s linear infinite}
-.ticker span{padding:14px 28px}.ticker span::after{content:"✦";margin-left:56px;color:var(--lime)}html[data-theme=dark] .ticker span::after{color:var(--red)}
+.ticker{position:relative}.ticker .set{display:inline-flex}.ticker .set>span{padding:14px 28px}.ticker .set>span::after{content:"✦"/"";margin-inline-start:56px;color:var(--lime)}html[data-theme=dark] .ticker .set>span::after{color:var(--red)}
+.ticker:hover .t,.ticker:focus-within .t,.ticker.paused .t{animation-play-state:paused}
+.tpause{all:unset;cursor:pointer;box-sizing:border-box;position:absolute;inset-block:0;inset-inline-end:0;width:44px;display:grid;place-items:center;background:var(--chip);color:var(--chip-fg);border-inline-start:2px solid var(--chip-fg);font:700 13px "DM Mono",monospace}.tpause:focus-visible{outline:3px solid var(--lime);outline-offset:-4px}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media(prefers-reduced-motion:reduce){.ticker{white-space:normal}.ticker .t{display:flex;flex-wrap:wrap;padding-inline-end:8px}.ticker .set{flex-wrap:wrap}.ticker .dup,.tpause{display:none}}
 @keyframes tick{to{transform:translateX(-50%)}}
 
 /* about / numbers */
@@ -345,7 +349,9 @@ html[lang=he] .cnav small{text-transform:none}
 </style>
 <link rel="icon" href="favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ido Siloni","url":"https://ido-siloni.vercel.app/","image":"https://ido-siloni.vercel.app/assets/photo.jpg","jobTitle":"Game and app builder","description":"Former Air Force operations shift lead, now building games, apps and AI tools with Claude Code as co-pilot.","address":{"@type":"PostalAddress","addressLocality":"Hod HaSharon","addressCountry":"IL"},"knowsLanguage":["he","en"],"knowsAbout":["Roblox","Luau","Unity","Claude Code","Firebase","Supabase","Game design"],"sameAs":["https://github.com/Idosiloni","https://www.linkedin.com/in/ido-siloni-a55b77441"]}</script>
-<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script><script defer src="/_vercel/insights/script.js"></script>
+<!-- TODO(ido): Vercel Web Analytics is not enabled on the "ido-siloni" project, so /_vercel/insights/script.js returned 404 and logged a console error on every page view.
+     Enable it in the Vercel dashboard (Project > Analytics), then restore the two tags:
+     <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script><script defer src="/_vercel/insights/script.js"></script> -->
 </head>
 <body>
 
@@ -379,7 +385,7 @@ html[lang=he] .cnav small{text-transform:none}
   </div></div>
 </div></section>
 
-<div class="ticker" aria-hidden="true"><div class="t" id="tick"></div></div>
+<div class="ticker" id="ticker"><div class="t" id="tick"></div><button type="button" class="tpause" id="tpause" aria-pressed="false" aria-label="Pause the scrolling highlights">❚❚</button></div>
 
 <section class="about" id="about"><div class="wrap">
   <div class="reveal">
@@ -391,10 +397,10 @@ html[lang=he] .cnav small{text-transform:none}
     <p style="font-size:17px;color:var(--mut)">Native Hebrew, fluent English. Off the clock: volleyball, CrossFit, basketball, and a lot of gaming.</p>
   </div>
   <div class="nums reveal">
-    <div class="num"><b data-n="8">0</b><span>projects built</span></div>
+    <div class="num"><b data-n="8">8</b><span>projects built</span></div>
     <div class="num"><b>3+</b><span>years of 24/7 shift work</span></div>
-    <div class="num"><b data-n="2">0</b><span>Roblox games live</span></div>
-    <div class="num"><b data-n="3">0</b><span>tools Claude drives for me via MCP</span></div>
+    <div class="num"><b data-n="2">2</b><span>Roblox games live</span></div>
+    <div class="num"><b data-n="3">3</b><span>tools Claude drives for me via MCP</span></div>
   </div>
 </div></section>
 
@@ -516,7 +522,7 @@ html[lang=he] .cnav small{text-transform:none}
   <div class="cs" id="cs"></div>
 </dialog>
 
-<script src="i18n.js?v=6"></script>
+<script src="i18n.js?v=7"></script>
 <script>
 /* ---------- editable data ---------- */
 const STATS=[["Leadership",95,"#ff5a36"],["Under pressure",92,"#8b5cf6"],["Learns new tools",96,"#ffd24a"],["AI agents",93,"#2dd4bf"],["Game design",85,"#b6f23c"],["Python",72,"#62c8ff"],["Java",70,"#ff8fc7"],["English",90,"#ff5a36"]];
@@ -564,7 +570,9 @@ let barsOn=false;
 function renderBuilt(){
  $('#stats').innerHTML=STATS.map((s,i)=>`<div class="st"><span>${T(s[0],STATS_HE[i])}</span><div class="bar"><b data-w="${s[1]}" style="--c:${s[2]};${barsOn?'width:'+s[1]+'%':''}"></b></div></div>`).join('');
  $('#latest').innerHTML=`<span class="new">${U('new','NEW')}</span>`+LATEST.map(id=>`<button type="button" data-open="${id}">${PROJ.find(p=>p.id===id).title}</button>`).join('');
- $('#tick').innerHTML=[...TICK,...TICK,...TICK,...TICK].map((t,i)=>`<span>${T(t,TICK_HE[i%TICK.length])}</span>`).join('');
+ const tk=TICK.map((t,i)=>`<span>${T(t,TICK_HE[i])}</span>`).join('');
+ /* one readable copy; the three copies that make the loop seamless are hidden from screen readers */
+ $('#tick').innerHTML=`<span class="set" role="list" aria-label="${U('tickAria','Highlights')}">${tk.replace(/<span>/g,'<span role="listitem">')}</span>`+`<span class="set dup" aria-hidden="true">${tk}</span>`.repeat(3);
  $('#inv').innerHTML=TOOLS.map((t,i)=>`<div class="slot" style="--rc:${t[3]}"><em>${U(t[4],t[4])}</em><div class="ic">${t[2]}</div><b>${t[0]}</b><span>${T(t[1],TOOLS_HE[i])}</span></div>`).join('');
  $('#shelf').innerHTML=PROJ.map(p=>`<button class="cart in" data-id="${p.id}" style="--cc:${p.cc}" aria-label="${U('open','Open case study')}: ${p.title}"><div class="grip"></div><div class="art ${p.artc||''}">${p.art}${p.link?`<span class="livep">● ${U('liveb','LIVE')}</span>`:''}</div><div class="meta"><div class="row"><span class="plat">${p.plat}</span><span>${PH(p,'yr')||p.kick.split(' · ')[1]}</span></div><h3>${p.title}</h3><p>${PH(p,'short')}</p><span class="go">${U('open','Open case study')} <i>${rtl()?'←':'→'}</i></span></div></button>`).join('');
  document.querySelectorAll('.stag').forEach(c=>[...c.children].forEach((k,i)=>k.style.setProperty('--i',i)));
@@ -624,9 +632,13 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');sio.unobserve(e.target);setTimeout(()=>e.target.classList.add('done'),1400)}}),{threshold:.08});
 document.querySelectorAll('.stag').forEach(el=>sio.observe(el));
 setTimeout(()=>{document.querySelectorAll('.st .bar b').forEach(b=>b.style.width=b.dataset.w+'%');barsOn=true},300);
-const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,n=+el.dataset.n,t0=performance.now();
- (function f(t){const k=Math.min(1,(t-t0)/1000);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f);else if(el.dataset.plus)el.textContent=n+'+'})(t0)}),{threshold:.6});
-document.querySelectorAll('[data-n]').forEach(el=>cio.observe(el));
+/* counters: the real number is in the HTML. With motion allowed, a counter that starts
+   below the fold shows 0 (visually only; screen readers get the real number) and counts up
+   once, from 0 to its value, clamped so it never goes below 0 or past the value. */
+const noMotion=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const v=e.target.querySelector('.cv'),n=+e.target.dataset.n;let t0=null;
+ requestAnimationFrame(function f(t){if(t0===null)t0=t;const k=Math.min(1,Math.max(0,(t-t0)/1000));v.textContent=String(Math.round(n*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(f)})}),{threshold:.6});
+if(!noMotion)document.querySelectorAll('[data-n]').forEach(el=>{if(el.getBoundingClientRect().top<innerHeight)return;const n=el.textContent;el.innerHTML=`<span class="cv" aria-hidden="true">0</span><span class="sr">${n}</span>`;cio.observe(el)});
 /* xp + active nav */
 const links=[...document.querySelectorAll('.hud nav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
 addEventListener('scroll',()=>{const h=document.documentElement,p=Math.min(100,Math.round(scrollY/(h.scrollHeight-innerHeight)*100));$('#xp').style.width=p+'%';$('#xpn').textContent=p+'%';
@@ -637,6 +649,8 @@ if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matche
  idc.parentElement.addEventListener('mousemove',e=>{const r=idc.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;idc.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg)`;idc.style.setProperty('--gx',(x*160)+'%')});
  idc.parentElement.addEventListener('mouseleave',()=>{idc.style.transform='';idc.style.setProperty('--gx','-120%')});
 }
+/* marquee pause button (touch users can't hover) */
+$('#tpause').onclick=()=>{const t=$('#ticker'),on=!t.classList.contains('paused');t.classList.toggle('paused',on);$('#tpause').setAttribute('aria-pressed',String(on));$('#tpause').textContent=on?'▶':'❚❚'};
 /* contact */
 $('#f').addEventListener('submit',e=>{e.preventDefault();const b=encodeURIComponent($('#m').value+"\n\n— "+$('#n').value+" ("+$('#e').value+")");location.href="mailto:ido.siloni@gmail.com?subject="+encodeURIComponent("Hello from your site")+"&body="+b});
 
