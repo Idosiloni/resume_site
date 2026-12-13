@@ -6,5 +6,5 @@ export {
   MeshLambertMaterial, MeshBasicMaterial, CanvasTexture, HemisphereLight, DirectionalLight, AmbientLight,
   Color, Vector2, Vector3, Box3, MathUtils, Raycaster,
   BackSide, DoubleSide, NearestFilter, SRGBColorSpace, RepeatWrapping,
-  ShadowMaterial, PCFShadowMap, PointLight, SpotLight, CircleGeometry
+  ShadowMaterial, PCFShadowMap, PointLight, SpotLight, CircleGeometry, Fog
 } from 'three';

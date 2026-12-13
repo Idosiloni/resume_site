@@ -24,7 +24,7 @@ for (const id of ids) {
 const { createFloor } = await import('../../js/three/floor.js');
 const PROJ_IDS = ['fts', 'ltt', 'stf', 'fam', 'chess', 'surf', 'nf', 'doc'];
 const COL = { fts: '#ffd24a', ltt: '#ff8fc7', stf: '#b6f23c', fam: '#62c8ff', chess: '#ff5a36', surf: '#2dd4bf', nf: '#4ade80', doc: '#8b5cf6' };
-for (const [name, w, h] of [['floor', 800, 262], ['floor-narrow', 340, 320]]) {
+for (const [name, w, h] of [['floor', 800, 324], ['floor-narrow', 340, 310]]) {
   const c = document.createElement('canvas'); c.style.width = w + 'px'; c.style.height = h + 'px'; document.body.appendChild(c);
   const f = createFloor(stage, c, PROJ_IDS.map(id => ({ id, color: COL[id] })), { pick() {}, cabinet() {}, hover() {} });
   out[name] = () => { f.freeze(); return c.toDataURL('image/webp', 0.9); };

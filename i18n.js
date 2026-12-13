@@ -1,11 +1,13 @@
 /* TODO(ido): review the Hebrew lines added in the upgrade (hero pitch and proof line, strengths, contact form messages,
-   arcade, skip link, "Quick actions", link-preview alt text, the hero floor hint and "Drag to turn"). They were written for this upgrade, not by you. */
+   arcade (the walk-in HUD: welcome card, "Insert coin", sound toggle, help line), skip link, "Quick actions", link-preview alt text,
+   the hero floor ("Stage select", hint, "Step inside the arcade"), "Drag to turn", and the new +1 Spin to Fly / Lucky Ticket Tycoon /
+   Fight To Steal results). They were written for this upgrade, not by you. */
 window.HE={
 "Pause the scrolling highlights": "עצירת הדגשים הנגללים",
 "builds games, apps and AI tools.": "בונה משחקים, אפליקציות וכלי AI.",
 "Former Air Force <b>operations shift lead</b>: round-the-clock shifts, several teams at once. Now I set the design and the rules, Claude Code writes and tests the code, and I check the result.": "לשעבר <b>ראש משמרת תפעול</b> בחיל האוויר: משמרות מסביב לשעון, כמה צוותים במקביל. היום אני קובע את העיצוב ואת החוקים, Claude Code כותב ובודק את הקוד, ואני בודק את התוצאה.",
 "Proof:": "ההוכחה:",
-"is live on Roblox, with two worlds and twenty dismounts": "באוויר ברובלוקס, עם שני עולמות ועשרים תרגילי סיום",
+"is live on Roblox, with 28K+ visits and 36 updates in its first 11 days": "באוויר ברובלוקס, עם יותר מ-28 אלף ביקורים ו-36 עדכונים ב-11 הימים הראשונים",
 "→": "←",
 "Get in touch": "צרו קשר",
 "CV ↓": "קורות חיים ↓",
@@ -14,12 +16,16 @@ window.HE={
 "Learns a new tool by shipping with it": "לומד כלי חדש תוך כדי שאני בונה איתו",
 "Works with AI agents every day": "עובד עם סוכני AI כל יום",
 "Sends through your own email app. Nothing is stored on this site.": "נשלח דרך אפליקציית האימייל שלכם. שום דבר לא נשמר באתר.",
-"ARCADE · PICK A CABINET": "ארקייד · בחרו מכונה",
+"IDO'S ARCADE · PICK A CABINET": "הארקייד של עידו · בחרו מכונה",
+"🪙 Insert coin": "🪙 הכניסו מטבע",
+"INSERT COIN": "הכניסו מטבע",
+"Drag to look around. Arrow keys or ◀ ▶ to walk. Click the lit cabinet, or the button, to open it.": "גררו כדי להסתכל מסביב. חצים או ◀ ▶ כדי ללכת. לחצו על המכונה המוארת, או על הכפתור, כדי לפתוח.",
+"🕹 Step inside the arcade": "🕹 היכנסו לארקייד",
+"STAGE SELECT": "בחירת שלב",
 "Skip to projects": "דלגו לפרויקטים",
 "Close the arcade": "סגירת הארקייד",
 "Previous cabinet": "המכונה הקודמת",
 "Next cabinet": "המכונה הבאה",
-"Arrow keys or swipe to move. Click a cabinet, or the button, to open it.": "חצים או החלקה כדי לזוז. לחצו על מכונה, או על הכפתור, כדי לפתוח.",
 "🕹 Enter the arcade": "🕹 כניסה לארקייד",
 "Prefer to walk around? Enter the arcade": "מעדיפים להסתובב? היכנסו לארקייד",
 "__title": "עידו סילוני — שחקן ראשון",
@@ -637,9 +643,9 @@ window.UI_HE={
 /* Project-page copy in Hebrew (English is CASE in index.html). TODO(ido): review these lines. */
 window.CASE_HE_ROLE="בונה לבד. אני קובע את העיצוב ואת החוקים, Claude Code כותב ובודק את הקוד, ואני בודק את התוצאה.";
 window.CASE_HE={
-"fts":{"who":"ילדים צעירים ברובלוקס","problem":"משחק אוספים שבו לדו-קרבות יש משמעות: כל לוחם גם מרוויח כסף וגם נלחם, אז אפילו מי שלא שולחים לקרב שווה לגנוב. הגניבה הייתה צריכה להישאר הוגנת לילדים, בלי הימור על מזל ובלי עוקץ במסחר.","result":"הושק מחדש אחרי בדיקה מלאה, ואז נגנז כשגדל יותר מדי בשביל הילדים הצעירים שהוא נבנה בשבילם. הכלים ודרך העבודה עברו ל-+1 Spin to Fly."},
-"ltt":{"who":"שחקני רובלוקס","problem":"טייקון שחוזרים אליו כל יום, ולא כזה שנבנה כדי לסחוט. גירוד כרטיס ביד צריך להישאר משתלם גם כשהבוטים מרוויחים בשבילך.","result":"פורסם ברובלוקס (v0.8.1)."},
-"stf":{"who":"שחקני רובלוקס","problem":"Fight To Steal גדל יותר מדי בשביל הילדים הצעירים שהוא נבנה בשבילם. המשחק הבא היה צריך להיות פשוט יותר, עם כל מספר בקונפיג, ושום דבר שהלקוח שולח לא יכול להגיע לשמירה של שחקן.","result":"באוויר ברובלוקס. מאז נוספו עולם 2 (ארץ הממתקים), חברים מעופפים ואירוע ליל כל הקדושים."},
+"fts":{"who":"ילדים צעירים ברובלוקס","problem":"משחק אוספים שבו לדו-קרבות יש משמעות: כל לוחם גם מרוויח כסף וגם נלחם, אז אפילו מי שלא שולחים לקרב שווה לגנוב. הגניבה הייתה צריכה להישאר הוגנת לילדים, בלי הימור על מזל ובלי עוקץ במסחר.","result":"רץ ברובלוקס מאוגוסט ועד תחילת אוקטובר 2026. הושק מחדש אחרי בדיקה מלאה, ואז נגנז כשגדל יותר מדי בשביל הילדים הצעירים שהוא נבנה בשבילם. הכלים ודרך העבודה עברו ל-+1 Spin to Fly."},
+"ltt":{"who":"ילדים ברובלוקס","problem":"טייקון שחוזרים אליו כל יום, ולא כזה שנבנה כדי לסחוט. גירוד כרטיס ביד צריך להישאר משתלם גם כשהבוטים מרוויחים בשבילך.","result":"באוויר ברובלוקס מאז יולי 2026 (גרסה v0.8.1 פורסמה ב-31 ביולי). הסיכויים כתובים על כל כרטיס, ו-Robux אף פעם לא קונים מזל."},
+"stf":{"who":"ילדים ברובלוקס","problem":"Fight To Steal גדל יותר מדי בשביל הילדים הצעירים שהוא נבנה בשבילם. המשחק הבא היה צריך להיות פשוט יותר, עם כל מספר בקונפיג, ושום דבר שהלקוח שולח לא יכול להגיע לשמירה של שחקן.","result":"באוויר ברובלוקס מאז 8 באוקטובר 2026, עם יותר מ-28 אלף ביקורים. 36 עדכונים ב-11 הימים הראשונים, ובשבועיים הראשונים זמן הסשן הממוצע עלה מכ-7.3 לכ-9 דקות, וסשן אחד מכל 7 עבר את 20 הדקות."},
 "fam":{"who":"משפחות שעושות קניות יחד","problem":"משפחה חולקת רשימת קניות אחת. כולם צריכים לראות שינויים ברגע שהם קורים, מסודרים לפי סדר ההליכה בסופר, בלי התחברות ובלי חשבונות.","result":"באוויר, עם מצב הדגמה בלי הרשמה. 25 בדיקות יחידה רצות בכל push."},
 "chess":{"who":"שחקני chess.com שרוצים ללמוד מהמשחקים של עצמם","problem":"רשימת טעויות לא מלמדת הרבה. רציתי סקירת משחק שמלמדת, ושלא עולה כלום להפעיל.","result":"נבנה ויצא לאוויר ביום אחד. באוויר ובחינם, בלי שרת."},
 "surf":{"who":"שחקנים על Mac (Apple Silicon)","role":"מעצב ובודק משחק. Claude כותב את הקוד ומפעיל את עורך Unity דרך MCP.","problem":"משחק בריכת גלים צריך גלים שנראים ונשברים כמו אמיתיים, בלי סימולציית נוזלים שמאטה את המשחק.","result":"גרסה ציבורית ראשונה ל-Mac (v0.7.0), זמינה להורדה."},

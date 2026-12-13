@@ -193,7 +193,7 @@ export function getStage() {
     v.setHover = (on) => { v.hover = on; v.active = v.visible; if (v.active) kick(); };
 
     const resize = () => {
-      const r = canvas.getBoundingClientRect(), d = maxDpr();
+      const r = canvas.getBoundingClientRect(), d = Math.min(maxDpr(), opt.maxDpr || 3);
       const w = Math.round(r.width * d), h = Math.round(r.height * d);
       if (w && h && (w !== canvas.width || h !== canvas.height)) { canvas.width = w; canvas.height = h; v.renderOnce(); }
     };

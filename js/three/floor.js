@@ -7,7 +7,7 @@
      and an "OPEN!" sign, then the project opens (a second click opens it at once)
    - click the cabinet: Player One jumps, coins spill, "PRESS START", then the #arcade room opens
    - left alone, Player One now and then wanders over to look at a prize and walks back
-   - theme: daylight in light mode, "after hours" glow in dark mode
+   - always "after hours": it sits in its own night-time window, whatever the page theme
    Decoration only: the canvas is aria-hidden and every project is also a normal link on the page.
    Rendered through the site's one shared renderer (stage.js). */
 import {
@@ -298,10 +298,12 @@ export function createFloor(stage, canvas, projects, on) {
     return true;
   }
 
-  function theme(dark, T) {
+  // the floor lives in its own night-time window on the page, so it is lit the same in both themes
+  function theme() {
+    const dark = true, T = { sky: 0xb9a8ff, ground: 0x15112b, hemi: 1.35, sun: 0xffe6f2, sunI: 1.45, shadow: 0.42 };
     hemi.color.set(T.sky); hemi.groundColor.set(T.ground); hemi.intensity = T.hemi;
     sun.color.set(T.sun); sun.intensity = T.sunI;
-    glowA.intensity = glowB.intensity = dark ? 6 : 0;
+    glowA.intensity = glowB.intensity = dark ? 7 : 0;
     neonMat.color.set(dark ? C.lime : C.ink);
     pageShadow.material.opacity = T.shadow;
   }
