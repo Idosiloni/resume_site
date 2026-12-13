@@ -836,12 +836,15 @@ function showProject(id){
  if(!lastBtn||lastBtn===document.body)lastBtn=document.querySelector(`.cart[data-id="${id}"]`);
  Motion.transition(()=>{fillDialog(id);dlg.showModal();dlg.scrollTop=0;$('#dlgTitle').focus({preventScroll:true})});
 }
+let fromFloor=false;
 function hideProject(){
  if(!dlg.open)return;
  clearInterval(loopTimer);
  // return focus to what opened the page, or to this project's card (direct links)
  const back=lastBtn&&document.contains(lastBtn)&&lastBtn!==document.body?lastBtn:document.querySelector(`.cart[data-id="${curId}"]`);lastBtn=null;
- Motion.transition(()=>{dlg.close();document.title=rtl()?(HE.__title||TITLE):TITLE;back&&back.focus()});
+ // opened from the hero floor (pointer only): keep the visitor where they were
+ const keep=fromFloor;fromFloor=false;
+ Motion.transition(()=>{dlg.close();document.title=rtl()?(HE.__title||TITLE):TITLE;back&&back.focus({preventScroll:keep})});
 }
 /* ---------- #arcade ---------- */
 const arcade=$('#arcade');let arc=null,arcI=0,arcLoad=null;
@@ -906,7 +909,7 @@ function mount3D(box,model,kind){return stage3D().then(st=>st&&st.addView({canva
 const ARC_COL={fts:'#ffd24a',ltt:'#ff8fc7',stf:'#b6f23c',fam:'#62c8ff',chess:'#ff5a36',surf:'#2dd4bf',nf:'#4ade80',doc:'#8b5cf6'};
 function mountFloor(){const box=$('#floor'),tip=box.querySelector('.floor-tip');
  stage3D().then(st=>st&&import('./js/three/floor.js').then(m=>m.createFloor(st,box.querySelector('canvas'),PROJ.map(p=>({id:p.id,color:ARC_COL[p.id]})),{
-  pick:id=>{lastBtn=null;location.hash=SLUG[id]},
+  pick:id=>{lastBtn=null;fromFloor=true;location.hash=SLUG[id]},
   cabinet:()=>{lastBtn=null;location.hash='arcade'},
   hover:(id,x,y)=>{if(!id){tip.hidden=true;return}const p=PROJ.find(q=>q.id===id),t=id==='cabinet'?T('Enter the arcade','כניסה לארקייד'):PH(p,'title');
    tip.textContent=rtl()?'\u2068'+t+'\u2069 ←':t+' →';tip.hidden=false;const hw=tip.offsetWidth/2+4;tip.style.left=Math.max(hw,Math.min(box.clientWidth-hw,x))+'px';tip.style.top=Math.max(tip.offsetHeight+18,y)+'px'}}))).catch(()=>{})}

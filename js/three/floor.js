@@ -2,8 +2,11 @@
    every project sits on its own prize pedestal in front of it, and Player One is at the controls.
    - pointer (or a phone's tilt): the floor leans toward it
    - scroll: the floor turns a little as it passes through the screen
-   - hover a prize: it lifts and spins, a label names it, Player One looks at it; click opens it
-   - click the cabinet: enters the #arcade room
+   - hover a prize: it lifts and spins, a label names it, Player One looks at it
+   - click a prize: like a game hub world, Player One runs over, the prize pops with a coin burst
+     and an "OPEN!" sign, then the project opens (a second click opens it at once)
+   - click the cabinet: Player One jumps, coins spill, "PRESS START", then the #arcade room opens
+   - left alone, Player One now and then wanders over to look at a prize and walks back
    - theme: daylight in light mode, "after hours" glow in dark mode
    Decoration only: the canvas is aria-hidden and every project is also a normal link on the page.
    Rendered through the site's one shared renderer (stage.js). */
@@ -11,7 +14,7 @@ import {
   Scene, PerspectiveCamera, HemisphereLight, DirectionalLight, PointLight, Group, Mesh, BoxGeometry,
   CylinderGeometry, PlaneGeometry, MeshBasicMaterial, MeshLambertMaterial, ShadowMaterial, Raycaster, Vector2, Vector3
 } from '../../vendor/three.custom.js';
-import { cabinet, PROJECT_MODELS, C, normalize, m, tex, at, centerText } from './models.js';
+import { cabinet, PROJECT_MODELS, C, normalize, m, tex, at, centerText, textWidth } from './models.js';
 
 const small = matchMedia('(pointer: coarse)').matches;
 
@@ -91,14 +94,17 @@ export function createFloor(stage, canvas, projects, on) {
 
   /* layout: wide screens get one long floor with the prizes either side of the cabinet;
      narrow screens get a deeper floor with the prizes in two rows in front of it */
-  let narrow = null, FW = W, FD = D;
+  let narrow = null, FW = W, FD = D, aisleZ = 1.4, gapX = -0.72, homeRy = 0, away = false;
+  const home = new Vector3();
   function layout(n) {
     narrow = n; FW = n ? 5.4 : W; FD = n ? 4.6 : D;
     for (const o of [slab, rugMesh, neon]) o.scale.set(FW / W, 1, o === rugMesh ? 1 : FD / D);
     rugMesh.scale.set(FW / W, FD / D, 1);
     const back = n ? -1.55 : -0.95;
     cab.position.set(0, 0, back); cabHit.position.set(0, 1.2, back + 0.25);
-    p1.position.set(-0.72, 0, back + 1.05); p1.rotation.y = Math.atan2(0.72, -1.0);
+    home.set(-0.72, 0, back + 1.05); homeRy = Math.atan2(0.72, -1.0);
+    aisleZ = n ? 1.05 : 1.4; gapX = n ? -0.3 : home.x;
+    if (!away) { p1.position.copy(home); p1.rotation.y = homeRy; }
     const N = items.length, half = Math.ceil(N / 2);
     items.forEach((it, i) => {
       let x, z;
@@ -110,7 +116,7 @@ export function createFloor(stage, canvas, projects, on) {
   }
 
   /* ----- input ----- */
-  let hover = null, aimX = 0, aimY = 0, curX = 0, curY = 0, scrollAim = 0, scrollCur = 0, jump = -10, tilted = false;
+  let hover = null, aimX = 0, aimY = 0, curX = 0, curY = 0, scrollAim = 0, scrollCur = 0, tilted = false;
   const ray = new Raycaster(), ndc = new Vector2();
   function pick(e) {
     const r = canvas.getBoundingClientRect();
@@ -134,7 +140,8 @@ export function createFloor(stage, canvas, projects, on) {
   canvas.addEventListener('click', (e) => {
     const id = pick(e);
     if (!id) return;
-    if (id === 'cabinet') { jump = time; on.cabinet(); } else on.pick(id);
+    on.hover(null);
+    if (id === 'cabinet') pressStart(); else pickPrize(id);
   });
   // phones: lean with the device (where the browser gives orientation without a prompt)
   const onTilt = (e) => { if (e.gamma == null) return; tilted = true; aimX = Math.max(-1, Math.min(1, e.gamma / 30)); aimY = Math.max(-1, Math.min(1, (e.beta - 45) / 40)); };
@@ -142,6 +149,118 @@ export function createFloor(stage, canvas, projects, on) {
   // scroll: -1 when the floor enters at the bottom of the screen, +1 when it leaves at the top
   const onScroll = () => { const r = canvas.getBoundingClientRect(); scrollAim = Math.max(-1, Math.min(1, ((r.top + r.height / 2) - innerHeight / 2) / (innerHeight / 2))); };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* ----- hub world: Player One walks to what you pick ----- */
+  const wrap = (a) => ((a + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI;
+  const SPEED = 6, tmpV = new Vector3();
+  let walk = null, task = null, nextWander = 7, stride = 0, jump = -10, face = null;
+  // coin burst: a small pool of pixel coins with simple gravity
+  const coinGeo = new BoxGeometry(0.1, 0.1, 0.035), coins = [];
+  for (let i = 0; i < 18; i++) { const c = new Mesh(coinGeo, new MeshBasicMaterial({ color: C.yellow })); c.visible = false; world.add(c); coins.push({ mesh: c, v: new Vector3(), life: 0 }); }
+  function burst(pos, color) {
+    coins.forEach((c, i) => {
+      const a = (i / coins.length) * Math.PI * 2 + Math.random() * 0.4, s = 0.7 + Math.random() * 0.8;
+      c.mesh.position.copy(pos); c.mesh.material.color.set(i % 3 ? C.yellow : color);
+      c.v.set(Math.cos(a) * s, 2.6 + Math.random() * 1.6, Math.sin(a) * s); c.life = 0.8 + Math.random() * 0.4; c.mesh.visible = true;
+    });
+  }
+  // a pixel sign ("OPEN!", "PRESS START") that pops up over what you picked and always faces you
+  const signTex = tex(72, 11, () => {}), sign = new Mesh(new PlaneGeometry(2.0, 0.305), new MeshBasicMaterial({ map: signTex, transparent: true, depthTest: false }));
+  sign.visible = false; sign.renderOrder = 10; scene.add(sign);
+  let signAt = -10; const signPos = new Vector3();
+  function showSign(text, localPos) {
+    const c = signTex.userData.canvas.getContext('2d'), w = textWidth(text) + 6, x0 = Math.round((72 - w) / 2);
+    c.clearRect(0, 0, 72, 11); c.fillStyle = C.ink; c.fillRect(x0, 0, w, 11); c.fillStyle = C.lime; c.fillRect(x0, 10, w, 1);
+    centerText(c, text, 72, 2, C.lime); signTex.needsUpdate = true;
+    signPos.copy(localPos); signAt = time; sign.visible = true;
+  }
+  const standFor = (it) => { const p = it.ped.g.position, k = it.ped.g.scale.x; return new Vector3(p.x, 0, p.z + (p.z < aisleZ ? 1 : -1) * 0.62 * k); };
+  // paths go through an aisle in front of the pedestals, so Player One never walks through one
+  function routeTo(dest) {
+    const c = p1.position, pts = away ? [new Vector3(c.x, 0, aisleZ)] : [new Vector3(gapX, 0, home.z), new Vector3(gapX, 0, aisleZ)];
+    pts.push(new Vector3(dest.x, 0, aisleZ), dest.clone()); away = true; return pts;
+  }
+  const routeHome = () => [new Vector3(p1.position.x, 0, aisleZ), new Vector3(gapX, 0, aisleZ), new Vector3(gapX, 0, home.z), home.clone()];
+  function goHome() { face = null; walk = { pts: routeHome(), i: 0, onEnd: () => { away = false; task = null; nextWander = time + 9 + Math.random() * 6; } }; }
+
+  function pickPrize(id) {
+    if (task && task.kind === 'pick' && task.id === id && !task.opened) { task.openAt = time; return; } // second click: open now
+    const it = items.find((i) => i.id === id);
+    task = { kind: 'pick', id, it, opened: false, openAt: Infinity, deadline: time + 2.2 };
+    face = null;
+    walk = { pts: routeTo(standFor(it)), i: 0, onEnd: () => {
+      face = it; jump = time; it.pop = time;
+      burst(tmpV.copy(it.ped.g.position).setY(1.25 * it.ped.g.scale.x), ARC(it));
+      showSign('OPEN!', tmpV.copy(it.ped.g.position).setY(2.05));
+      task.openAt = time + 0.45;
+    } };
+  }
+  function pressStart() {
+    jump = time; task = { kind: 'cab', openAt: time + 0.6, opened: false };
+    burst(tmpV.set(cab.position.x, 0.55, cab.position.z + 0.75), C.red);
+    showSign('PRESS START', tmpV.set(cab.position.x, 1.95, cab.position.z + 0.95));
+  }
+  const ARC = (it) => projects.find((p) => p.id === it.id).color;
+
+  function hub(t, dt) {
+    const u = p1.userData;
+    // tasks: open the project (or the arcade) once the celebration has played, then walk home
+    if (task && !task.opened && (t >= task.openAt || (task.deadline && t >= task.deadline))) {
+      task.opened = true;
+      if (task.kind === 'cab') { task = null; on.cabinet(); } else { on.pick(task.id); task.homeAt = t + 0.7; }
+    }
+    if (task && task.kind === 'pick' && task.opened && t >= task.homeAt) { task.homeAt = Infinity; goHome(); }
+    if (task && task.kind === 'peek' && task.until && t >= task.until) { task.until = 0; goHome(); }
+    // left alone for a while: wander over to look at a random prize
+    if (!task && !walk && !hover && !away && t > nextWander) {
+      const it = items[Math.floor(Math.random() * items.length)];
+      task = { kind: 'peek', it };
+      walk = { pts: routeTo(standFor(it)), i: 0, onEnd: () => { face = it; task.until = time + 1.6; } };
+    }
+    // walking
+    const walking = !!walk;
+    if (walk) {
+      const tgt = walk.pts[walk.i], d = tmpV.subVectors(tgt, p1.position); d.y = 0;
+      const L = d.length(), step = SPEED * dt;
+      if (L <= step) { p1.position.x = tgt.x; p1.position.z = tgt.z; if (++walk.i >= walk.pts.length) { const done = walk.onEnd; walk = null; done && done(); } }
+      else { p1.position.addScaledVector(d, step / L); p1.rotation.y += wrap(Math.atan2(d.x, d.z) - p1.rotation.y) * Math.min(1, dt * 14); }
+      stride += dt * 15;
+    } else if (face) {
+      const p = face.ped.g.position; p1.rotation.y += wrap(Math.atan2(p.x - p1.position.x, p.z - p1.position.z) - p1.rotation.y) * Math.min(1, dt * 10);
+    } else if (!away) p1.rotation.y += wrap(homeRy - p1.rotation.y) * Math.min(1, dt * 10);
+    // pose
+    const playing = !away && !walking, sw = Math.sin(stride);
+    u.legs[0].rotation.x = walking ? sw * 0.7 : 0; u.legs[1].rotation.x = walking ? -sw * 0.7 : 0;
+    if (playing) { u.arms[1].rotation.x = -1.2 + Math.sin(t * 9) * 0.12; u.arms[0].rotation.x = -1.05 + Math.sin(t * 7 + 1) * 0.08; }
+    else { u.arms[0].rotation.x = walking ? -sw * 0.8 : 0; u.arms[1].rotation.x = walking ? sw * 0.8 : 0; }
+    if (cab.userData.stick) cab.userData.stick.rotation.z = playing ? Math.sin(t * 9) * 0.35 : 0;
+    u.body.position.y = 0.42 + (walking ? Math.abs(sw) * 0.05 : Math.sin(t * 2) * 0.008);
+    // head: looks at the hovered prize
+    const look = hover && hover !== 'cabinet' ? items.find((i) => i.id === hover).ped.g.position : null;
+    const want = look ? wrap(Math.atan2(look.x - p1.position.x, look.z - p1.position.z) - p1.rotation.y) : 0;
+    u.head.rotation.y += (Math.max(-1.1, Math.min(1.1, want)) - u.head.rotation.y) * Math.min(1, dt * 6);
+    // jump + cheer
+    const j = t - jump;
+    if (j >= 0 && j < 0.6) { p1.position.y = Math.sin((j / 0.6) * Math.PI) * 0.4; u.arms.forEach((a) => (a.rotation.x = -2.9)); } else p1.position.y = 0;
+    // coins
+    for (const c of coins) {
+      if (!c.mesh.visible) continue;
+      c.life -= dt; c.v.y -= 9 * dt; c.mesh.position.addScaledVector(c.v, dt); c.mesh.rotation.y += dt * 12;
+      if (c.mesh.position.y < 0.05) { c.mesh.position.y = 0.05; c.v.y *= -0.35; c.v.x *= 0.6; c.v.z *= 0.6; }
+      if (c.life <= 0) c.mesh.visible = false;
+    }
+    // sign: pops in, floats up, fades out after ~1.3s
+    const sa = t - signAt;
+    if (sign.visible) {
+      if (sa > 1.3) sign.visible = false;
+      else {
+        sign.position.copy(world.localToWorld(tmpV.copy(signPos))).y += sa * 0.35;
+        sign.quaternion.copy(camera.quaternion);
+        sign.scale.setScalar(Math.min(1, sa / 0.15) * (narrow ? 1.25 : 1));
+        sign.material.opacity = sa < 1 ? 1 : 1 - (sa - 1) / 0.3;
+      }
+    }
+  }
 
   /* ----- camera fit: keep the whole floor in view at any aspect ----- */
   const look = new Vector3(0, 0.75, 0);
@@ -167,22 +286,14 @@ export function createFloor(stage, canvas, projects, on) {
     world.position.y = -scrollCur * 0.25;
     for (const it of items) {
       const want = hover === it.id ? 1 : 0; it.h += (want - it.h) * Math.min(1, dt * 8);
-      it.lift.position.y = 0.38 + it.h * 0.28 + Math.sin(t * 1.3 + it.phase) * 0.03;
-      it.spin += dt * 2.6 * it.h;
+      const pk = it.pop ? (t - it.pop) / 0.7 : 2, pop = pk >= 0 && pk < 1 ? Math.sin(pk * Math.PI) : 0;
+      it.lift.position.y = 0.38 + it.h * 0.28 + pop * 0.7 + Math.sin(t * 1.3 + it.phase) * 0.03;
+      it.spin += dt * (2.6 * it.h + pop * 16);
       it.model.rotation.y = it.base + Math.sin(t * 0.5 + it.phase) * 0.3 * (1 - it.h) + it.spin;
       it.lift.scale.setScalar(1 + it.h * 0.12);
       it.ring.material.opacity = it.h * 0.9;
     }
-    // Player One: works the joystick, looks at the hovered prize, cheers when the cabinet is clicked
-    const u = p1.userData, j = t - jump;
-    u.arms[1].rotation.x = -1.2 + Math.sin(t * 9) * 0.12; u.arms[0].rotation.x = -1.05 + Math.sin(t * 7 + 1) * 0.08;
-    if (cab.userData.stick) cab.userData.stick.rotation.z = Math.sin(t * 9) * 0.35;
-    u.body.position.y = 0.42 + Math.sin(t * 2) * 0.008;
-    const target = hover && hover !== 'cabinet' ? items.find((i) => i.id === hover).ped.g.position : null;
-    const want = target ? Math.atan2(target.x - p1.position.x, target.z - p1.position.z) - p1.rotation.y : 0;
-    const wrapA = ((want + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI;
-    u.head.rotation.y += (Math.max(-1.1, Math.min(1.1, wrapA)) - u.head.rotation.y) * Math.min(1, dt * 6);
-    if (j >= 0 && j < 0.8) { p1.position.y = Math.sin((j / 0.8) * Math.PI) * 0.35; u.arms.forEach((a) => (a.rotation.x = -2.8)); } else p1.position.y = 0;
+    hub(t, dt);
     cab.userData.tick && cab.userData.tick(t);
     return true;
   }

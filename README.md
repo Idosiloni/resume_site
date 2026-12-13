@@ -7,7 +7,7 @@ A game-style resume. Static HTML, no build step: Vercel serves the repo as it is
 - `js/motion.js`: shared motion helpers (`window.Motion`): reveals, view transitions, reduced-motion checks, the hero stars
 - `js/three/`: the optional 3D layer, loaded only on demand
   - `stage.js`: one shared WebGL renderer that draws every 3D view (hero floor, project models, card stickers, arcade). It adds soft shadows and lighting that follows the light/dark theme. Project models can be dragged to turn, and the card stickers spin in when the Work section arrives
-  - `floor.js`: the hero "arcade floor": Ido's cabinet, every project on a prize pedestal, and Player One at the controls. It leans toward the pointer (or the phone's tilt) and turns a little with scroll. Hovering a prize names it, clicking opens it, and clicking the cabinet enters `#arcade`
+  - `floor.js`: the hero "arcade floor": Ido's cabinet, every project on a prize pedestal, and Player One at the controls. It leans toward the pointer (or the phone's tilt) and turns a little with scroll. Like a game hub world: hovering a prize names it, and clicking one sends Player One running over. The prize pops with a coin burst and an "OPEN!" sign, then the project opens (a second click opens it at once). Clicking the cabinet plays "PRESS START" and enters `#arcade`. Left alone, Player One wanders over to look at a prize and walks back
   - `models.js`: all models, built from three.js primitives with pixel textures drawn on a canvas
   - `arcade.js`: the `#arcade` room, with a spotlight that follows the selected cabinet
 - `vendor/three.custom.js`: a trimmed three.js build (MIT, see `vendor/three.LICENSE`)
