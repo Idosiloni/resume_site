@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- Social preview card (1200x630). Rendered by tools/og/render.cjs into /og.png and /og-he.png.
+     Uses only the site's own photo, palette, fonts and strings (Hebrew comes from i18n.js). -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=DM+Mono:wght@500&family=Heebo:wght@500;800&display=swap">
+<script src="../../i18n.js"></script>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{background:#fff3da;background-image:radial-gradient(rgba(27,22,51,.14) 1.4px,transparent 1.4px);background-size:24px 24px;color:#1b1633;font-family:"Bricolage Grotesque",Heebo,sans-serif;display:grid;grid-template-columns:1fr 350px;gap:40px;align-items:center;padding:0 70px 0 80px}
+html[dir=rtl] body{padding:0 80px 0 70px}
+.pl{display:flex;gap:12px;margin-bottom:22px}
+.pl span{font:500 22px "DM Mono",Heebo,monospace;letter-spacing:.1em;background:#1b1633;color:#fff3da;padding:8px 14px;border-radius:9px}
+.pl span:first-child{background:#b6f23c;color:#1b1633;border:2px solid #1b1633}
+h1{font-size:150px;line-height:.86;letter-spacing:-.05em;font-weight:800}
+html[dir=rtl] h1{letter-spacing:0;font-family:Heebo,sans-serif;font-size:128px;line-height:.95}
+.bar{width:260px;height:12px;border-radius:9px;background:#ff5a36;margin:28px 0 24px}
+.role{font-size:44px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+html[dir=rtl] .role{letter-spacing:0;font-family:Heebo,sans-serif;font-size:40px}
+.role mark{background:#b6f23c;color:inherit;padding:0 10px;border-radius:8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.card{background:#fff8ea;border:5px solid #1b1633;border-radius:30px;box-shadow:14px 14px 0 #1b1633;padding:22px;transform:rotate(4deg)}
+html[dir=rtl] .card{transform:rotate(-4deg);box-shadow:-14px 14px 0 #1b1633}
+.top{display:flex;justify-content:space-between;align-items:center;font:500 16px "DM Mono",Heebo,monospace;margin-bottom:14px}
+.top b{background:#ff5a36;border:2px solid #1b1633;border-radius:7px;padding:3px 8px;font-weight:500}
+.pic{border:4px solid #1b1633;border-radius:20px;overflow:hidden;aspect-ratio:1/1}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.n{font-size:30px;font-weight:800;margin:16px 0 4px;letter-spacing:-.03em}
+html[dir=rtl] .n{font-family:Heebo,sans-serif;letter-spacing:0}
+.c{font:500 16px "DM Mono",Heebo,monospace;line-height:1.35}
+</style></head><body>
+<div><div class="pl"><span data-t="PLAYER 1">PLAYER 1</span><span data-t="Hod HaSharon, IL">Hod HaSharon, IL</span></div>
+<h1 data-t="Ido Siloni">Ido Siloni</h1><div class="bar"></div>
+<p class="role"><mark data-t="builds games, apps and AI tools.">builds games, apps and AI tools.</mark></p></div>
+<div class="card"><div class="top"><span data-t="PLAYER CARD">PLAYER CARD</span><b data-t="CLASS: BUILDER">CLASS: BUILDER</b></div>
+<div class="pic"><img src="../../assets/photo.jpg" alt=""></div>
+<p class="n" data-t="Ido Siloni">Ido Siloni</p><p class="c" data-t="Operations Shift Lead → Game, App &amp; AI Builder">Operations Shift Lead → Game, App &amp; AI Builder</p></div>
+<script>
+if(/[?&]lang=he\b/.test(location.search)){document.documentElement.lang='he';document.documentElement.dir='rtl';
+ document.querySelectorAll('[data-t]').forEach(e=>{const h=HE[e.innerHTML.trim()];if(h)e.innerHTML=h;else throw new Error('missing HE: '+e.dataset.t)})}
+</script>
+</body></html>
