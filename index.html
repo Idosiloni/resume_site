@@ -119,15 +119,20 @@ h1 .role{display:block;margin-top:20px;font-size:clamp(28px,3.6vw,46px);line-hei
 .cta{display:flex;gap:16px;flex-wrap:wrap}
 /* ID card */
 .card3d{perspective:900px}
-/* hero side: player card + 3D arcade cabinet. The cabinet box has a fixed aspect ratio and the
-   fallback still sits in it from the first paint, so swapping in the live canvas never moves layout. */
-.hero-side{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:14px;align-items:end}
-.cab{position:relative;aspect-ratio:3/4;width:100%;pointer-events:none}
-.cab img,.cab canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.cab canvas{opacity:0;transition:opacity var(--dur-slow) var(--ease-out);touch-action:pan-y}
-.cab.is-3d canvas{opacity:1;pointer-events:auto}
-.cab.is-3d img{opacity:0;transition:opacity var(--dur-slow) var(--ease-out) .1s}
-.cab::after{content:"";position:absolute;inset:auto 18% 3%;height:12px;border-radius:50%;background:var(--shc);opacity:.18;z-index:-1}
+/* hero side: the player card */
+.hero-side{display:grid;justify-items:center}.hero-side .card3d{width:min(100%,360px)}
+.hero .wrap.floorwrap{display:block}
+/* arcade floor: fixed aspect box, the still is there from first paint, so the canvas never moves layout */
+.floor{position:relative;margin-top:34px;aspect-ratio:1160/380;width:100%}
+.floor picture,.floor img,.floor canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.floor img{object-fit:contain}
+.floor canvas{opacity:0;transition:opacity var(--dur-slow) var(--ease-out);touch-action:pan-y}
+.floor.is-3d canvas{opacity:1}.floor.is-3d picture{opacity:0;transition:opacity var(--dur-slow) var(--ease-out) .1s}
+.floor-tip{position:absolute;left:0;top:0;pointer-events:none;transform:translate(-50%,calc(-100% - 14px));background:var(--chip);color:var(--chip-fg);font:500 14px "DM Mono",Heebo,monospace;padding:6px 10px;border-radius:9px;white-space:nowrap;box-shadow:3px 3px 0 var(--shc);z-index:2}
+.floor-hint{position:absolute;inset-inline-start:50%;bottom:-6px;transform:translateX(-50%);font:500 13px "DM Mono",Heebo,monospace;color:var(--mut);white-space:nowrap;opacity:0;transition:opacity var(--dur-med)}
+html[dir=rtl] .floor-hint{transform:translateX(50%)}
+.floor.is-3d .floor-hint{opacity:1}
+@media(max-width:700px){.floor{aspect-ratio:34/32;margin-top:26px}.floor-hint{white-space:normal;text-align:center;width:90%;bottom:-14px}}
 .idc{background:var(--card);border:var(--bd);border-radius:26px;box-shadow:8px 8px 0 var(--shc);padding:18px;transform-style:preserve-3d;transition:transform .15s;position:relative;overflow:hidden}
 .idc::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 45%,rgba(98,200,255,.25) 52%,transparent 66%);transform:translateX(var(--gx,-120%));transition:transform .4s;pointer-events:none;mix-blend-mode:soft-light}
 .idc .top{display:flex;justify-content:space-between;font-family:"DM Mono",Heebo,monospace;font-size:12px;margin-bottom:12px}
@@ -280,7 +285,8 @@ dialog{border:var(--bd);border-radius:28px;padding:0;background:var(--paper);col
 .pmodel{position:relative;aspect-ratio:1/1;width:100%;border:var(--bd);border-radius:24px;background:radial-gradient(circle at 50% 40%,var(--card),color-mix(in srgb,var(--paper) 80%,var(--vio)));box-shadow:var(--sh);overflow:hidden}
 .pmodel img,.pmodel canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .pmodel canvas{opacity:0;transition:opacity var(--dur-slow) var(--ease-out)}
-.pmodel.is-3d canvas{opacity:1}.pmodel.is-3d img{opacity:0;transition:opacity var(--dur-slow) var(--ease-out) .1s}
+.pmodel.is-3d canvas{opacity:1}.pmodel.is-3d canvas{cursor:grab;touch-action:pan-y}.pmodel.is-drag canvas{cursor:grabbing}
+.phint{position:absolute;bottom:-24px;inset-inline-start:50%;transform:translateX(-50%);font:500 12px "DM Mono",Heebo,monospace;color:var(--mut);opacity:0;transition:opacity var(--dur-med);pointer-events:none;white-space:nowrap}html[dir=rtl] .phint{transform:translateX(50%)}.pmodel.is-3d .phint{opacity:1}.pmodel.is-drag .phint{opacity:0}.pmodel.is-3d img{opacity:0;transition:opacity var(--dur-slow) var(--ease-out) .1s}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:var(--bd);border-radius:18px;background:var(--card);box-shadow:4px 4px 0 var(--shc);margin:22px 0 6px;overflow:hidden}
 .facts div{padding:12px 16px;border-top:2px dashed var(--dash)}.facts div:nth-child(-n+2){border-top:0}
 .facts div:nth-child(odd){border-inline-end:2px dashed var(--dash)}
@@ -461,13 +467,13 @@ html[lang=he] .cnav small{text-transform:none}
 }
 @media(max-width:860px){
  .hero .wrap,.about .wrap,.shelf,.steps,.contact .box,.cs .two,.extras{grid-template-columns:1fr}
- .hero-side{max-width:560px}.hero-side .card3d{max-width:340px}
+ .hero-side{justify-items:start}
  section{padding:60px 0}.contact .box{padding:30px 22px}
  .path{padding-inline-start:50px}.lvl .node{inset-inline-start:-50px;width:40px;height:40px}.path::before{inset-inline-start:18px}
  .lvl{padding:20px}.cart .art{height:200px}
 }
 @media(max-width:560px){
- .hero-side{grid-template-columns:1fr}.hero-side .cab{width:170px;margin-inline:auto}
+ .hero-side{justify-items:center}
  .hud .wrap{gap:8px}.hud .tools{gap:8px;margin-inline-start:auto}
  .cnav{flex-direction:column}.cnav a{max-width:none}
 }
@@ -520,10 +526,15 @@ html[lang=he] .cnav small{text-transform:none}
       <li>Works with AI agents every day</li>
     </ul>
   </div></div>
-  <!-- decorative 3D arcade cabinet; the still is rendered from the same scene (tools/stills) -->
-  <div class="cab" id="cab" aria-hidden="true"><img src="assets/3d/cabinet.webp" alt="" width="600" height="800" decoding="async"><canvas></canvas></div>
   </div>
-</div></section>
+</div>
+<!-- the arcade floor: a decorative 3D diorama of Ido's cabinet with every project on a prize pedestal.
+     The stills are rendered from the same scene (tools/stills). Every project is also a link in #work. -->
+<div class="wrap floorwrap"><div class="floor" id="floor" aria-hidden="true">
+  <picture><source media="(max-width:700px)" srcset="assets/3d/floor-narrow.webp" width="680" height="640"><img src="assets/3d/floor.webp" alt="" width="1600" height="524" decoding="async" loading="lazy"></picture>
+  <canvas></canvas><span class="floor-tip" hidden></span><span class="floor-hint">Pick a prize: each one opens a project</span>
+</div></div>
+</section>
 
 <div class="ticker" id="ticker"><div class="t" id="tick"></div><button type="button" class="tpause" id="tpause" aria-pressed="false" aria-label="Pause the scrolling highlights">❚❚</button></div>
 
@@ -686,7 +697,7 @@ html[lang=he] .cnav small{text-transform:none}
 <dialog id="dlg" aria-labelledby="dlgTitle">
   <div class="dlg-top"><span id="dlgKick"></span><button id="close" type="button" aria-label="Close case study">✕ CLOSE</button></div>
   <div class="pp">
-    <div class="pp-model"><div class="pmodel" id="pmodel" aria-hidden="true"><img alt="" width="480" height="480" decoding="async"><canvas></canvas></div></div>
+    <div class="pp-model"><div class="pmodel" id="pmodel" aria-hidden="true"><img alt="" width="480" height="480" decoding="async"><canvas></canvas><span class="phint">Drag to turn</span></div></div>
     <article class="cs" id="cs"></article>
   </div>
 </dialog>
@@ -834,7 +845,6 @@ function hideProject(){
 }
 /* ---------- #arcade ---------- */
 const arcade=$('#arcade');let arc=null,arcI=0,arcLoad=null;
-const ARC_COL={fts:'#ffd24a',ltt:'#ff8fc7',stf:'#b6f23c',fam:'#62c8ff',chess:'#ff5a36',surf:'#2dd4bf',nf:'#4ade80',doc:'#8b5cf6'};
 function arcSet(i){arcI=(i+PROJ.length)%PROJ.length;const p=PROJ[arcI];
  $('#arcNow').textContent=`${p.title} · ${arcI+1}/${PROJ.length}`;
  const o=$('#arcOpen');o.href='#'+SLUG[p.id];o.innerHTML=T('Open','פתחו')+`: <bdi>${p.title}</bdi>`+(rtl()?' ←':' →');
@@ -892,12 +902,24 @@ const use3D=!no3d&&!Motion.reduced&&webglOK();
 let stageP=null;
 const stage3D=()=>stageP||(stageP=import('./js/three/stage.js').then(m=>m.getStage()).catch(()=>null));
 function mount3D(box,model,kind){return stage3D().then(st=>st&&st.addView({canvas:box.querySelector('canvas'),model,kind,onReady:()=>box.classList.add('is-3d'),onFail:()=>box.classList.remove('is-3d')}))}
-if(use3D)Motion.afterLoad(()=>Motion.whenNear($('#cab'),()=>mount3D($('#cab'),'cabinet','hero'),'200px'));
+// hero arcade floor: hover a prize to name it, click to open it; click the cabinet for #arcade
+const ARC_COL={fts:'#ffd24a',ltt:'#ff8fc7',stf:'#b6f23c',fam:'#62c8ff',chess:'#ff5a36',surf:'#2dd4bf',nf:'#4ade80',doc:'#8b5cf6'};
+function mountFloor(){const box=$('#floor'),tip=box.querySelector('.floor-tip');
+ stage3D().then(st=>st&&import('./js/three/floor.js').then(m=>m.createFloor(st,box.querySelector('canvas'),PROJ.map(p=>({id:p.id,color:ARC_COL[p.id]})),{
+  pick:id=>{lastBtn=null;location.hash=SLUG[id]},
+  cabinet:()=>{lastBtn=null;location.hash='arcade'},
+  hover:(id,x,y)=>{if(!id){tip.hidden=true;return}const p=PROJ.find(q=>q.id===id),t=id==='cabinet'?T('Enter the arcade','כניסה לארקייד'):PH(p,'title');
+   tip.textContent=rtl()?'\u2068'+t+'\u2069 ←':t+' →';tip.hidden=false;const hw=tip.offsetWidth/2+4;tip.style.left=Math.max(hw,Math.min(box.clientWidth-hw,x))+'px';tip.style.top=Math.max(tip.offsetHeight+18,y)+'px'}}))).catch(()=>{})}
+if(use3D)Motion.afterLoad(()=>Motion.whenNear($('#floor'),mountFloor,'200px'));
 // cartridge thumbnails: one still per card, spinning while the card is hovered or focused
 let thumbViews=[];
 function mountThumbs(){stage3D().then(st=>{if(!st)return;thumbViews.forEach(v=>v.dispose());
- thumbViews=[...document.querySelectorAll('#shelf .cart')].map(c=>{const box=c.querySelector('.thumb');return c._v=st.addView({canvas:box.querySelector('canvas'),model:c.dataset.id,kind:'thumb',onReady:()=>box.classList.add('is-3d'),onFail:()=>box.classList.remove('is-3d')})})})}
+ thumbViews=[...document.querySelectorAll('#shelf .cart')].map(c=>{const box=c.querySelector('.thumb');return c._v=st.addView({canvas:box.querySelector('canvas'),model:c.dataset.id,kind:'thumb',onReady:()=>box.classList.add('is-3d'),onFail:()=>box.classList.remove('is-3d')})});introThumbs()})}
 if(use3D)Motion.afterLoad(()=>Motion.whenNear($('#shelf'),()=>{window.onShelfRender=mountThumbs;mountThumbs()},'300px'));
+// when the Work section arrives, the stickers spin in one after another (once)
+let shelfSeen=false,introDone=false;
+function introThumbs(){if(introDone||!shelfSeen||!thumbViews.length)return;introDone=true;thumbViews.forEach((v,i)=>v.intro(0.15+i*0.09))}
+if(use3D)Motion.whenNear($('#shelf'),()=>{shelfSeen=true;introThumbs()},'-25% 0px');
 const thumbHover=(e,on)=>{const c=e.target.closest('.cart');if(c&&c._v&&!(e.relatedTarget&&c.contains(e.relatedTarget)))c._v.setHover(on)};
 $('#shelf').addEventListener('pointerover',e=>thumbHover(e,true));$('#shelf').addEventListener('pointerout',e=>thumbHover(e,false));
 $('#shelf').addEventListener('focusin',e=>thumbHover(e,true));$('#shelf').addEventListener('focusout',e=>thumbHover(e,false));

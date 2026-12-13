@@ -7,12 +7,19 @@
 
    Budget rules: device pixel ratio capped at 2 (1.5 on small/touch screens), and the render
    loop only runs while at least one view is active (visible on screen, tab visible). */
-import { WebGLRenderer, Scene, PerspectiveCamera, HemisphereLight, DirectionalLight, MathUtils } from '../../vendor/three.custom.js';
+import { WebGLRenderer, Scene, PerspectiveCamera, HemisphereLight, DirectionalLight, PointLight, Mesh, PlaneGeometry, ShadowMaterial, PCFShadowMap, MathUtils } from '../../vendor/three.custom.js';
 import { BUILDERS, normalize } from './models.js';
 
 const Motion = window.Motion;
 const small = () => matchMedia('(pointer: coarse), (max-width: 760px)').matches;
 const maxDpr = () => Math.min(window.devicePixelRatio || 1, small() ? 1.5 : 2);
+const isDark = () => document.documentElement.dataset.theme === 'dark';
+/* Lighting follows the site theme: daylight in light mode; in dark mode the arcade is "after
+   hours": dimmer, cooler fill, a pink rim light, and the screens and marquees glow by contrast. */
+export const THEME = {
+  light: { sky: 0xfff6e6, ground: 0x5b4a9e, hemi: 2.2, sun: 0xffffff, sunI: 2.0, rim: 0, shadow: 0.16 },
+  dark: { sky: 0xb9a8ff, ground: 0x15112b, hemi: 1.15, sun: 0xffe6f2, sunI: 1.25, rim: 5, shadow: 0.34 }
+};
 
 let stage = null;
 export function getStage() {
@@ -24,6 +31,7 @@ export function getStage() {
   renderer.setPixelRatio(1);
   renderer.setClearColor(0x000000, 0);
   renderer.autoClear = false;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFShadowMap;
   const glCanvas = renderer.domElement;
   let W = 1, H = 1;
   const views = new Set();
@@ -80,11 +88,25 @@ export function getStage() {
       onReady: opt.onReady, onFail: opt.onFail, visible: false, hover: false, wantSpin: false
     };
     v.scene = new Scene();
-    v.scene.add(new HemisphereLight(0xfff6e6, 0x5b4a9e, 2.2));
-    const sun = new DirectionalLight(0xffffff, 2.0); sun.position.set(2.5, 4, 3); v.scene.add(sun);
+    v.hemi = new HemisphereLight(0xfff6e6, 0x5b4a9e, 2.2); v.scene.add(v.hemi);
+    const sun = v.sun = new DirectionalLight(0xffffff, 2.0); sun.position.set(2.5, 4, 3); v.scene.add(sun);
+    // soft contact shadow on an invisible floor, so the models sit on the page
+    sun.castShadow = true; sun.shadow.mapSize.set(v.kind === 'thumb' ? 512 : 1024, v.kind === 'thumb' ? 512 : 1024);
+    Object.assign(sun.shadow.camera, { left: -2, right: 2, top: 2, bottom: -2, near: 0.5, far: 12 });
+    sun.shadow.radius = 5; sun.shadow.bias = -0.0008;
+    v.ground = new Mesh(new PlaneGeometry(8, 8), new ShadowMaterial({ color: 0x1b1633, opacity: 0.16 }));
+    v.ground.rotation.x = -Math.PI / 2; v.ground.receiveShadow = true; v.scene.add(v.ground);
+    v.rim = new PointLight(0xff8fc7, 0, 9, 1.6); v.rim.position.set(-2.4, 2.6, -1.6); v.scene.add(v.rim);
     v.camera = new PerspectiveCamera(v.kind === 'hero' ? 26 : 30, 1, 0.1, 50);
     v.pivot = null; v.model = null;
     if (opt.custom) { v.scene = opt.custom.scene; v.camera = opt.custom.camera; }
+    v.applyTheme = () => {
+      const T = isDark() ? THEME.dark : THEME.light;
+      if (opt.custom) { opt.custom.theme && opt.custom.theme(isDark(), T); return; }
+      v.hemi.color.set(T.sky); v.hemi.groundColor.set(T.ground); v.hemi.intensity = T.hemi;
+      v.sun.color.set(T.sun); v.sun.intensity = T.sunI; v.rim.intensity = T.rim; v.ground.material.opacity = T.shadow;
+    };
+    v.applyTheme();
 
     v.setModel = (id) => {
       if (v.pivot) v.scene.remove(v.pivot);
@@ -116,6 +138,25 @@ export function getStage() {
       addEventListener('pointermove', v.onPointer, { passive: true });
       canvas.addEventListener('pointerdown', v.onPointer, { passive: true });
     }
+    // project pages: drag to turn (with inertia), lean toward the pointer, slow spin otherwise
+    let vel = 0, drag = null, ax = 0, ay = 0, lx = 0, ly = 0;
+    if (v.kind === 'spin') {
+      canvas.addEventListener('pointerdown', (e) => {
+        drag = { x: e.clientX, id: e.pointerId }; vel = 0; canvas.setPointerCapture(e.pointerId);
+        canvas.parentElement.classList.add('is-drag'); v.onDragStart && v.onDragStart();
+      });
+      canvas.addEventListener('pointermove', (e) => {
+        const r = canvas.getBoundingClientRect();
+        ax = ((e.clientX - r.left) / r.width) * 2 - 1; ay = ((e.clientY - r.top) / r.height) * 2 - 1;
+        if (drag && v.pivot) { const dx = e.clientX - drag.x; drag.x = e.clientX; v.pivot.rotation.y += dx * 0.012; vel = dx * 0.012; }
+      });
+      const up = () => { drag = null; canvas.parentElement.classList.remove('is-drag'); };
+      canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+      canvas.addEventListener('pointerleave', () => { ax = ay = 0; });
+    }
+    // card stickers: one full turn when the Work section arrives (staggered by the page)
+    let intro = null;
+    v.intro = (delay = 0) => { intro = { at: v.time + delay }; v.active = v.visible; if (v.active) kick(); };
     const touchy = small();
     v.update = (t, dt) => {
       const p = v.pivot; if (!p) return false;
@@ -127,7 +168,18 @@ export function getStage() {
         p.rotation.y = v.base + cx * 0.5; p.rotation.x = cy * 0.12;
         return true;
       }
-      if (v.kind === 'spin') { p.rotation.y += dt * 0.35; return true; }
+      if (v.kind === 'spin') {
+        if (!drag) { p.rotation.y += vel + dt * 0.35; vel *= 0.94; }
+        lx += (ax - lx) * Math.min(1, dt * 4); ly += (ay - ly) * Math.min(1, dt * 4);
+        p.rotation.x = ly * 0.1; p.rotation.z = -lx * 0.05;
+        return true;
+      }
+      if (intro) {
+        const k = (t - intro.at) / 0.9;
+        if (k < 0) return true;
+        if (k < 1) { const e = 1 - Math.pow(1 - k, 3); p.rotation.y = v.base + e * Math.PI * 2; p.position.y = Math.sin(k * Math.PI) * 0.25; return true; }
+        intro = null; p.rotation.y = v.base; p.position.y = 0;
+      }
       // thumb: spin while hovered; afterwards ease back to the resting angle and stop
       if (v.hover) { p.rotation.y += dt * 1.6; return true; }
       const full = Math.PI * 2;
@@ -161,6 +213,9 @@ export function getStage() {
     return v;
   }
 
+  // follow the theme toggle
+  new MutationObserver(() => views.forEach(v => { v.applyTheme(); v.renderOnce(); }))
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   stage = { addView, renderer };
   return stage;
 }

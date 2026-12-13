@@ -90,6 +90,8 @@ window.HE={
 "Sections": "מקטעים",
 "✕ CLOSE": "✕ סגירה",
 "Skip to content": "דילוג לתוכן",
+"Pick a prize: each one opens a project": "בחרו פרס: כל אחד פותח פרויקט",
+"Drag to turn": "גררו כדי לסובב",
 "Quick actions": "פעולות מהירות",
 "Portrait of Ido Siloni": "דיוקן של עידו סילוני",
 "Scouts badge": "סמל צופים",
