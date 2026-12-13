@@ -103,8 +103,8 @@ h1 .u svg{position:absolute;inset-inline-start:0;bottom:-10px;width:100%;height:
 .cab{position:relative;aspect-ratio:3/4;width:100%;pointer-events:none}
 .cab img,.cab canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .cab canvas{opacity:0;transition:opacity var(--dur-slow) var(--ease-out);touch-action:pan-y}
-.cab.live canvas{opacity:1;pointer-events:auto}
-.cab.live img{opacity:0;transition:opacity var(--dur-slow) var(--ease-out) .1s}
+.cab.is-3d canvas{opacity:1;pointer-events:auto}
+.cab.is-3d img{opacity:0;transition:opacity var(--dur-slow) var(--ease-out) .1s}
 .cab::after{content:"";position:absolute;inset:auto 18% 3%;height:12px;border-radius:50%;background:var(--shc);opacity:.18;z-index:-1}
 .idc{background:var(--card);border:var(--bd);border-radius:26px;box-shadow:8px 8px 0 var(--shc);padding:18px;transform-style:preserve-3d;transition:transform .15s;position:relative;overflow:hidden}
 .idc::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 45%,rgba(98,200,255,.25) 52%,transparent 66%);transform:translateX(var(--gx,-120%));transition:transform .4s;pointer-events:none;mix-blend-mode:soft-light}
@@ -228,11 +228,40 @@ footer{padding:40px 0 60px;text-align:center;font:500 13px "DM Mono",Heebo,monos
 
 /* dialog */
 dialog{border:var(--bd);border-radius:28px;padding:0;background:var(--paper);color:var(--fg);width:min(980px,94vw);max-height:92vh;box-shadow:12px 12px 0 var(--shc);overflow:auto;margin:auto}
+/* project page: a near full-screen overlay with a sticky model column (left in English,
+   right in Hebrew, because the grid follows the document direction) */
+#dlg{width:min(1220px,96vw);max-height:94vh;overscroll-behavior:contain}
+.pp{display:grid;grid-template-columns:minmax(240px,340px) minmax(0,1fr);align-items:start}
+.pp-model{position:sticky;top:58px;padding:34px 0 28px;padding-inline-start:clamp(16px,2.5vw,32px)}
+.pmodel{position:relative;aspect-ratio:1/1;width:100%;border:var(--bd);border-radius:24px;background:radial-gradient(circle at 50% 40%,var(--card),color-mix(in srgb,var(--paper) 80%,var(--vio)));box-shadow:var(--sh);overflow:hidden}
+.pmodel img,.pmodel canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pmodel canvas{opacity:0;transition:opacity var(--dur-slow) var(--ease-out)}
+.pmodel.is-3d canvas{opacity:1}.pmodel.is-3d img{opacity:0;transition:opacity var(--dur-slow) var(--ease-out) .1s}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:var(--bd);border-radius:18px;background:var(--card);box-shadow:4px 4px 0 var(--shc);margin:22px 0 6px;overflow:hidden}
+.facts div{padding:12px 16px;border-top:2px dashed var(--dash)}.facts div:nth-child(-n+2){border-top:0}
+.facts div:nth-child(odd){border-inline-end:2px dashed var(--dash)}
+.facts dt{font:500 12px "DM Mono",Heebo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.facts dd{margin:2px 0 0;font-size:16px;line-height:1.35;font-weight:600}
+html[lang=he] .facts dt{text-transform:none}
+.cs .problem{font-size:19px;line-height:1.45;max-width:720px}
+.rule .call{font-weight:800}
+.impact .res{font-size:18px;line-height:1.4;margin-bottom:14px;max-width:720px}
+@media(max-width:860px){
+ .pp{grid-template-columns:minmax(0,1fr)}
+ .pp-model{position:static;padding:18px 20px 0}
+ .pmodel{width:min(220px,60vw);margin-inline:auto}
+}
+@media(max-width:560px){
+ #dlg{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;border-width:0;box-shadow:none}
+ .facts{grid-template-columns:1fr}.facts div{border-inline-end:0!important}.facts div:nth-child(2){border-top:2px dashed var(--dash)}
+}
 dialog::backdrop{background:rgba(27,22,51,.6);backdrop-filter:blur(4px)}
-.dlg-top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:var(--chip);color:var(--chip-fg);font:500 13px "DM Mono",Heebo,monospace}
+.dlg-top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;background:var(--chip);color:var(--chip-fg);font:500 13px "DM Mono",Heebo,monospace}
 .dlg-top button{all:unset;cursor:pointer;background:var(--red);color:#1b1633;font:800 14px "Bricolage Grotesque";border:2px solid var(--chip-fg);border-radius:10px;padding:4px 14px}
 .dlg-top button:focus-visible{outline:3px solid var(--lime)}
+#dlgKick{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dlg-top button{flex:none}
 .cs{padding:34px clamp(20px,4vw,48px) 48px}
+.cs h3:focus{outline:none}.cs h3:focus-visible{outline:3px solid var(--vio);outline-offset:4px}
 .cs h3{font-size:clamp(38px,6vw,66px);letter-spacing:-.045em;line-height:.95;font-weight:800;margin:6px 0 10px}
 .cs .pitch{font-size:21px;max-width:720px;line-height:1.35}
 .cs .tags{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
@@ -340,9 +369,9 @@ html[data-theme=dark] .cs .tags span,html[data-theme=dark] .slot{color:var(--fg)
 .cart .livep{position:absolute;top:14px;inset-inline-end:12px;z-index:2;font:500 11px "DM Mono",Heebo,monospace;letter-spacing:.08em;background:var(--lime);color:var(--ink);border:2px solid var(--line);border-radius:99px;padding:1px 9px}
 .cart .livep::first-letter{color:var(--red)}
 .cnav{display:flex;justify-content:space-between;gap:14px;margin-top:40px;padding-top:22px;border-top:3px solid var(--line)}
-.cnav button{all:unset;cursor:pointer;box-sizing:border-box;flex:1 1 0;max-width:48%;background:var(--card);color:var(--fg);border:var(--bd);border-radius:14px;box-shadow:4px 4px 0 var(--shc);padding:12px 16px;transition:transform .12s,box-shadow .12s}
-.cnav button:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--shc)}
-.cnav button:focus-visible{outline:3px solid var(--vio);outline-offset:3px}
+.cnav a{text-decoration:none;cursor:pointer;box-sizing:border-box;flex:1 1 0;max-width:48%;background:var(--card);color:var(--fg);border:var(--bd);border-radius:14px;box-shadow:4px 4px 0 var(--shc);padding:12px 16px;transition:transform .12s,box-shadow .12s}
+.cnav a:hover,.cnav a:focus-visible{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--shc)}
+.cnav a:focus-visible{outline:3px solid var(--vio);outline-offset:3px}
 .cnav small{display:block;font:500 12px "DM Mono",Heebo,monospace;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
 .cnav b{display:block;font-size:19px;letter-spacing:-.02em;line-height:1.15}
 .cnav .nx{margin-inline-start:auto;text-align:end}
@@ -368,7 +397,7 @@ html[lang=he] .cnav small{text-transform:none}
  .hero-side{grid-template-columns:1fr}.hero-side .cab{width:170px;margin-inline:auto}
  .hud .wrap{gap:8px}.hud .tools{gap:8px;margin-inline-start:auto}
  .xp{position:absolute;inset-inline:0;bottom:-3px;max-width:none;margin:0;pointer-events:none}.xp .bar{height:5px;border:0;border-radius:0;background:transparent}.xp .bar b{border-right-width:0}.xp #xpn{display:none}
- .cnav{flex-direction:column}.cnav button{max-width:none}
+ .cnav{flex-direction:column}.cnav a{max-width:none}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -546,13 +575,17 @@ html[lang=he] .cnav small{text-transform:none}
 <div id="toast" role="status" aria-live="polite"></div>
 <footer>© 2026 Ido Siloni · built with Claude Code · <a href="https://github.com/Idosiloni" target="_blank" rel="noopener">GitHub</a></footer>
 
+<!-- project pages: one dialog, routed by the URL hash (#lucky-ticket-tycoon, ...) -->
 <dialog id="dlg" aria-labelledby="dlgTitle">
-  <div class="dlg-top"><span id="dlgKick"></span><button id="close" aria-label="Close case study">✕ CLOSE</button></div>
-  <div class="cs" id="cs"></div>
+  <div class="dlg-top"><span id="dlgKick"></span><button id="close" type="button" aria-label="Close case study">✕ CLOSE</button></div>
+  <div class="pp">
+    <div class="pp-model"><div class="pmodel" id="pmodel" aria-hidden="true"><img alt="" width="480" height="480" decoding="async"><canvas></canvas></div></div>
+    <article class="cs" id="cs"></article>
+  </div>
 </dialog>
 
-<script src="js/motion.js?v=1"></script>
-<script src="i18n.js?v=7"></script>
+<script src="js/motion.js?v=2"></script>
+<script src="i18n.js?v=8"></script>
 <script>
 /* ---------- editable data ---------- */
 const STATS=[["Leadership",95,"#ff5a36"],["Under pressure",92,"#8b5cf6"],["Learns new tools",96,"#ffd24a"],["AI agents",93,"#2dd4bf"],["Game design",85,"#b6f23c"],["Python",72,"#62c8ff"],["Java",70,"#ff8fc7"],["English",90,"#ff5a36"]];
@@ -577,6 +610,28 @@ const TOOLS=[
  ["HTML + CSS","This site and Family Cart","Ht","#62c8ff","solid"]
 ];
 const LATEST=['nf','surf','doc'];
+/* URL slugs for the project pages */
+const SLUG={fts:'fight-to-steal',ltt:'lucky-ticket-tycoon',stf:'spin-to-fly',fam:'family-cart',chess:'chess-coach',surf:'surf-pool-sim',nf:'neighborhood-football',doc:'game-doctor'};
+/* Project-page copy. Everything here is taken or condensed from the existing case-study text
+   and the About section; Hebrew is in i18n.js (CASE_HE).
+   TODO(ido): confirm each "problem" line; they are condensed from your pitch and rules.
+   TODO(ido): "impact" has no real outcome numbers yet (players, visits, D1/D7 retention, users).
+              Add them as impact:[["12,000","visits"],...] and they show above "By the numbers".
+   TODO(ido): "who" for Lucky Ticket Tycoon and +1 Spin to Fly says only "Roblox players"; name the real audience. */
+const ROLE="Solo builder. I set the design and the rules, Claude Code writes and tests the code, and I check the result.";
+const CASE={
+ fts:{who:"Young kids on Roblox",problem:"A collection game where duels matter: every fighter earns cash and fights, so even the ones you never field are worth stealing. Stealing had to stay fair for kids, with no betting on chance and no trading scams.",result:"Relaunched after a full audit, then retired when it grew too big for the young kids it was made for. Its tools and way of working carried into +1 Spin to Fly."},
+ ltt:{who:"Roblox players",problem:"A tycoon people come back to daily, not one built to extract. Scratching a ticket by hand has to stay worth it even when bots earn for you.",result:"Published on Roblox (v0.8.1)."},
+ stf:{who:"Roblox players",problem:"Fight To Steal had grown too big for the young kids it was made for. The next game had to be simpler, with every number in config and nothing the client sends able to reach a player's save.",result:"Live on Roblox. World 2 (Candy Land), flying sidekicks and a Halloween event were added since."},
+ fam:{who:"Families who shop together",problem:"A family shares one shopping list. Everyone needs to see changes the second they happen, sorted in the order you walk the store, with no logins or accounts.",result:"Live, with a no-sign-up demo. 25 unit tests run on every push."},
+ chess:{who:"chess.com players who want to learn from their own games",problem:"A list of blunders doesn't teach much. I wanted a game review that teaches, and costs nothing to run.",result:"Built and shipped in one day. Live and free to run, with no server."},
+ surf:{who:"Players on Mac (Apple Silicon)",role:"Designer and playtester. Claude writes the code and drives the Unity Editor over MCP.",problem:"A wave-pool game needs waves that look and break like real ones, without a fluid simulation slowing the game down.",result:"First public Mac build (v0.7.0), ready to download."},
+ nf:{who:"A group of friends who play football every week",problem:"Every week a group of friends plays football, and someone has to track who's coming, split fair teams, keep the score and keep the season stats.",result:"Live on Vercel, with 148 automated tests passing."},
+ doc:{who:"Me, as the developer of +1 Spin to Fly",problem:"After shipping +1 Spin to Fly I had player data and no time to read it.",result:"Its first two proposals were for +1 Spin to Fly: an early-session leak, then whether a new publish helped."}
+};
+const CH=(id,k)=>{const h=rtl()&&window.CASE_HE&&CASE_HE[id];if(k==='role')return h&&h.role||(rtl()?CASE_HE_ROLE:CASE[id].role||ROLE);return h&&h[k]||CASE[id][k]};
+/* split "Call. Reason." into the call and its reason */
+const splitRule=t=>{const m=t.match(/^(.+?[.!?:])\s+(.+)$/);return m?[m[1],m[2]]:[t,'']};
 let lang='en',curId=null;
 const rtl=()=>lang==='he';
 const T=(en,he)=>rtl()&&he!=null&&he!==''?he:en;
@@ -620,41 +675,68 @@ function renderSeason(){
  const mo=S.months.map(m=>`<span style="left:${pos(m[2])}%">${rtl()?m[1]:m[0]}</span>`).join('');
  $('#season').innerHTML=`<h3>${rtl()?SEASON_HE.t:'The season map'}</h3><p class="sub">${rtl()?SEASON_HE.s:'Eight projects in under five months. Click a bar to open the full story.'}</p><div class="gantt">${rows}<div class="gax"><span></span><div>${mo}</div></div></div>`;
 }
-document.addEventListener('click',e=>{const b=e.target.closest('.gx .bar');if(b)open(b.dataset.id)});
 renderBuilt();renderSeason();
 
-/* ---------- dialog ---------- */
-const dlg=$('#dlg');let loopTimer,lastBtn;
+/* ---------- project pages (hash routes) ----------
+   #<slug> opens a project page; direct links, Back/Forward and reloads all work.
+   Closing goes to #work. Each page sets its own document title. */
+const dlg=$('#dlg');let loopTimer,lastBtn=null,navFocus=null,pview=null;
+const idFromHash=()=>{const h=decodeURIComponent(location.hash.slice(1));return Object.keys(SLUG).find(k=>SLUG[k]===h)||null};
+const pageTitle=()=>`${PROJ.find(x=>x.id===curId).title} · ${rtl()?'עידו סילוני':'Ido Siloni'}`;
 function fillDialog(id){
  const p=PROJ.find(x=>x.id===id);curId=id;
  $('#dlgKick').textContent=U('cs','CASE STUDY')+' · '+PH(p,'kick');
  $('#close').textContent=U('close','✕ CLOSE');$('#close').setAttribute('aria-label',U('closeAria','Close case study'));
- const rules=PH(p,'rulesT'),stats=PH(p,'statsT');
+ const rules=PH(p,'rulesT'),stats=PH(p,'statsT'),idx=PROJ.findIndex(x=>x.id===id);
+ const facts=[['role','My role',CH(id,'role')],['who',"Who it's for",CH(id,'who')],['with','Built with',PH(p,'tags').join(' · ')],['result','Result',CH(id,'result')]];
  $('#cs').innerHTML=`
-  <h3 id="dlgTitle">${p.title}</h3><p class="pitch">${PH(p,'pitch')}</p>
+  <h3 id="dlgTitle" tabindex="-1">${p.title}</h3><p class="pitch">${PH(p,'pitch')}</p>
+  <dl class="facts" aria-label="${U('facts','At a glance')}">${facts.map(f=>`<div><dt>${U(f[0],f[1])}</dt><dd>${f[2]}</dd></div>`).join('')}</dl>
   ${p.link||p.repo||p.dl?`<p class="live">${p.link?`<a class="btn" href="${p.link}" target="_blank" rel="noopener">${p.linkT?U('play','Play on Roblox'):U('live','Try it live')} ↗</a>`:''}${p.dl?`<a class="btn" href="${p.dl}" target="_blank" rel="noopener">${U('dl','Download for Mac')} ↓</a>`:''}${p.repo?`<a class="btn alt" href="${p.repo}" target="_blank" rel="noopener">${U('repo','View the code')} ↗</a>`:''}</p>`:''}
-  <div class="tags">${PH(p,'tags').map(t=>`<span>${t}</span>`).join('')}</div>
+  <h4>${U('problem','The problem')}</h4><p class="problem">${CH(id,'problem')}</p>
+  <h4>${U('built','What I built')}</h4><ul>${PH(p,'built').map(x=>`<li>${x}</li>`).join('')}</ul>
   <h4>${U('loop','The core loop')}</h4><div class="loop" id="loop">${L(PH(p,'loop'))}</div>
-  <h4>${U('nums','By the numbers')}</h4><div class="cstats">${p.stats.map((s,i)=>`<div style="--cc:${['#b6f23c','#62c8ff','#ff8fc7','#ffd24a'][i%4]}"><b>${s[0]}</b><span>${stats?stats[i]:s[1]}</span></div>`).join('')}</div>
-  <div class="two">
-    <div><h4>${U('built','What I built')}</h4><ul>${PH(p,'built').map(x=>`<li>${x}</li>`).join('')}</ul></div>
-    <div><h4>${U('rules','Rules I set')}</h4><div class="rules">${p.rules.map((r,i)=>`<div class="rule"><b>${r[0]}</b><div>${rules?rules[i]:r[1]}</div></div>`).join('')}</div></div>
-  </div>
-  ${p.gal?`<h4>${U('gal','Gallery')}</h4><div class="gal${p.galph?' ph':''}" tabindex="0" role="region" aria-label="${U('gal','Gallery')}">${p.gal.map((g,i)=>`<img src="assets/${g}.jpg" alt="${p.title} ${i+1}" loading="lazy">`).join('')}</div>`:''}
+  <h4>${U('calls','The calls I made')}</h4><div class="rules">${p.rules.map((r,i)=>{const [c,why]=splitRule(rules?rules[i]:r[1]);return `<div class="rule"><b>${r[0]}</b><div><span class="call">${c}</span>${why?' '+why:''}</div></div>`}).join('')}</div>
+  <div class="impact"><h4>${U('impact','The impact')}</h4><p class="res">${CH(id,'result')}</p>
+  <div class="cstats">${p.stats.map((s,i)=>`<div style="--cc:${['#b6f23c','#62c8ff','#ff8fc7','#ffd24a'][i%4]}"><b>${s[0]}</b><span>${stats?stats[i]:s[1]}</span></div>`).join('')}</div></div>
+  ${p.gal?`<h4>${U('gal','Gallery')}</h4><div class="gal${p.galph?' ph':''}" tabindex="0" role="region" aria-label="${U('gal','Gallery')}">${p.gal.map((g,i)=>`<img src="assets/${g}.jpg" alt="${p.title}: ${U('shot','screenshot')} ${i+1}" loading="lazy" decoding="async">`).join('')}</div>`:''}
   ${p.icons?`<h4>${U('icons','The icon set')}</h4><div class="icons">${p.icons.map(g=>`<div><img src="assets/ltt/${g}.png" alt="" loading="lazy"></div>`).join('')}</div>`:''}
   <h4>${U('tl','Timeline')}</h4><div class="tl">${PH(p,'story').map(s=>`<span>${s}</span>`).join('')}</div>
   <p class="note">${PH(p,'note')}</p>
-  <div class="cnav">${[[-1,'prev','Previous','pv'],[1,'next','Next','nx']].map(([d,k,en,c])=>{const q=PROJ[(PROJ.findIndex(x=>x.id===id)+d+PROJ.length)%PROJ.length];return `<button type="button" class="${c}" data-go="${q.id}"><small>${d<0?(rtl()?'→ ':'← '):''}${U(k,en)}${d>0?(rtl()?' ←':' →'):''}</small><b>${q.title}</b></button>`}).join('')}</div>`;
- let i=0;const sp=[...document.querySelectorAll('#loop span')];
- clearInterval(loopTimer);loopTimer=setInterval(()=>{sp.forEach((s,k)=>s.classList.toggle('hot',k===i%sp.length));i++},700);
+  <nav class="cnav" aria-label="${U('morep','More projects')}">${[[-1,'prev','Previous','pv'],[1,'next','Next','nx']].map(([d,k,en,c])=>{const q=PROJ[(idx+d+PROJ.length)%PROJ.length];return `<a class="${c}" href="#${SLUG[q.id]}"><small>${d<0?(rtl()?'→ ':'← '):''}${U(k,en)}${d>0?(rtl()?' ←':' →'):''}</small><b>${q.title}</b></a>`}).join('')}</nav>`;
+ // model column: the fallback still is always there; the live model replaces it when 3D runs
+ const pm=$('#pmodel');pm.querySelector('img').src=`assets/3d/${id}.webp`;
+ if(pview)pview.then(v=>v&&v.setModel(id));
+ else if(use3D)pview=mount3D(pm,id,'spin');
+ clearInterval(loopTimer);
+ if(!Motion.reduced){let i=0;const sp=[...document.querySelectorAll('#loop span')];loopTimer=setInterval(()=>{sp.forEach((s,k)=>s.classList.toggle('hot',k===i%sp.length));i++},700)}
+ document.title=pageTitle();
 }
-function open(id){lastBtn=document.activeElement;Motion.transition(()=>{fillDialog(id);dlg.showModal();dlg.scrollTop=0})}
-document.addEventListener('click',e=>{const c=e.target.closest('.cart');if(c)open(c.dataset.id)});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b){open(b.dataset.open);ach('open');seen.add(b.dataset.open);if(seen.size>=PROJ.length)ach('all')}});
-$('#close').onclick=()=>Motion.transition(()=>dlg.close());
-$('#cs').addEventListener('click',e=>{const b=e.target.closest('.cnav button');if(!b)return;const cls=b.className;fillDialog(b.dataset.go);dlg.scrollTop=0;const nb=$('#cs .cnav .'+cls);if(nb)nb.focus({preventScroll:true});seen.add(b.dataset.go);if(seen.size>=PROJ.length)ach('all')});
-dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-dlg.addEventListener('close',()=>{clearInterval(loopTimer);lastBtn&&lastBtn.focus()});
+function showProject(id){
+ if(dlg.open&&curId===id)return;
+ seen.add(id);ach('open');if(seen.size>=PROJ.length)ach('all');
+ if(dlg.open){fillDialog(id);dlg.scrollTop=0;
+  const nb=navFocus&&$('#cs .cnav .'+navFocus);navFocus=null;(nb||$('#dlgTitle')).focus({preventScroll:true});return}
+ if(!lastBtn||lastBtn===document.body)lastBtn=document.querySelector(`.cart[data-id="${id}"]`);
+ Motion.transition(()=>{fillDialog(id);dlg.showModal();dlg.scrollTop=0;$('#dlgTitle').focus({preventScroll:true})});
+}
+function hideProject(){
+ if(!dlg.open)return;
+ clearInterval(loopTimer);
+ // return focus to what opened the page, or to this project's card (direct links)
+ const back=lastBtn&&document.contains(lastBtn)&&lastBtn!==document.body?lastBtn:document.querySelector(`.cart[data-id="${curId}"]`);lastBtn=null;
+ Motion.transition(()=>{dlg.close();document.title=rtl()?(HE.__title||TITLE):TITLE;back&&back.focus()});
+}
+function route(){const id=idFromHash();if(id)showProject(id);else hideProject()}
+addEventListener('hashchange',route);addEventListener('popstate',route);
+// leaving a project page goes to #work (a new history entry, so Back reopens the project)
+function leave(){history.pushState(null,'','#work');hideProject()}
+function go(id){lastBtn=document.activeElement;if(idFromHash()===id)showProject(id);else location.hash=SLUG[id]}
+document.addEventListener('click',e=>{const c=e.target.closest('.cart,.gx .bar,[data-open]');if(c){e.preventDefault();go(c.dataset.id||c.dataset.open)}});
+$('#close').onclick=leave;
+$('#cs').addEventListener('click',e=>{const a=e.target.closest('.cnav a');if(a)navFocus=a.classList.contains('nx')?'nx':'pv'});
+dlg.addEventListener('cancel',e=>{e.preventDefault();leave()}); // Escape
+dlg.addEventListener('click',e=>{if(e.target===dlg)leave()});
 
 /* ---------- motion ---------- */
 Motion.reveal();
@@ -681,7 +763,7 @@ function webglOK(){try{const c=document.createElement('canvas'),g=c.getContext('
 const use3D=!no3d&&!Motion.reduced&&webglOK();
 let stageP=null;
 const stage3D=()=>stageP||(stageP=import('./js/three/stage.js').then(m=>m.getStage()).catch(()=>null));
-function mount3D(box,model,kind){return stage3D().then(st=>st&&st.addView({canvas:box.querySelector('canvas'),model,kind,onReady:()=>box.classList.add('live'),onFail:()=>box.classList.remove('live')}))}
+function mount3D(box,model,kind){return stage3D().then(st=>st&&st.addView({canvas:box.querySelector('canvas'),model,kind,onReady:()=>box.classList.add('is-3d'),onFail:()=>box.classList.remove('is-3d')}))}
 if(use3D)Motion.whenNear($('#cab'),()=>mount3D($('#cab'),'cabinet','hero'),'200px');
 /* tilt */
 const idc=$('#idc');
@@ -712,7 +794,7 @@ function confetti(){
 }
 achBtn.onclick=()=>{const o=achPanel.hidden;achPanel.hidden=!o;achBtn.setAttribute('aria-expanded',String(o))};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!achPanel.hidden){achPanel.hidden=true;achBtn.setAttribute('aria-expanded','false')}});
-document.addEventListener('click',e=>{const c=e.target.closest('.cart,.gx .bar');if(c){ach('open');seen.add(c.dataset.id);if(seen.size>=PROJ.length)ach('all')}if(e.target.closest('a[href$=".pdf"]'))ach('cv')});
+document.addEventListener('click',e=>{if(e.target.closest('a[href$=".pdf"]'))ach('cv')});
 addEventListener('scroll',()=>{const h=document.documentElement;if(scrollY>=h.scrollHeight-innerHeight-4)ach('end')},{passive:true});
 const KON=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];let kp=0;
 document.addEventListener('keydown',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;kp=k===KON[kp]?kp+1:(k===KON[0]?1:0);if(kp===KON.length){kp=0;ach('secret');document.body.animate([{filter:'hue-rotate(0)'},{filter:'hue-rotate(360deg)'}],{duration:1600})}});
@@ -796,13 +878,14 @@ function applyStatic(){
  const b=$('#lang');b.textContent=rtl()?'English':'עברית';b.lang=rtl()?'en':'he';b.setAttribute('aria-label',rtl()?'החלפה לאנגלית':'Switch language to Hebrew');
  window.__missing=[...missing];
 }
-function setLang(l){lang=l;try{renderSeason();achDraw();if(booted)ach('lang')}catch(e){}document.documentElement.lang=l;document.documentElement.dir=l==='he'?'rtl':'ltr';applyStatic();renderBuilt();uiLabels();if(dlg.open)fillDialog(curId);try{localStorage.setItem('lang',l)}catch(e){}}
+function setLang(l){lang=l;try{renderSeason();achDraw();if(booted)ach('lang')}catch(e){}document.documentElement.lang=l;document.documentElement.dir=l==='he'?'rtl':'ltr';applyStatic();renderBuilt();uiLabels();if(dlg.open)fillDialog(curId);else document.title=rtl()?(HE.__title||TITLE):TITLE;try{localStorage.setItem('lang',l)}catch(e){}}
 $('#lang').onclick=()=>setLang(rtl()?'en':'he');
 (function(){let l=null;try{l=localStorage.getItem('lang')}catch(e){}
  if(!l)l=(navigator.language||'').toLowerCase().startsWith('he')?'he':'en';
  if(l==='he')setLang('he')})();
 uiLabels();
 booted=true;
+if(idFromHash()){lastBtn=null;route()}
 </script>
 </body>
 </html>

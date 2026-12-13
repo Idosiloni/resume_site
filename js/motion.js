@@ -55,6 +55,8 @@
     root.classList.add('vt');
     let t;
     try { t = document.startViewTransition(update); } catch (e) { root.classList.remove('vt'); update(); return Promise.resolve(); }
+    // a transition interrupted by a newer one rejects these promises; that is expected
+    t.ready.catch(() => {}); t.updateCallbackDone.catch(() => {});
     return t.finished.catch(() => {}).finally(() => root.classList.remove('vt'));
   };
 
