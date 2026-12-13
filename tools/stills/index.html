@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- Renders the fallback stills (assets/3d/*.webp) from the real scenes. Run: node tools/stills/render.cjs
+     Not part of the deployed site (see .vercelignore). -->
+<html><head><meta charset="utf-8"><title>3D stills</title>
+<style>body{margin:0;background:#888;display:flex;flex-wrap:wrap;gap:8px;padding:8px}canvas{background:transparent}</style></head>
+<body>
+<script src="../../js/motion.js"></script>
+<script type="module">
+import { getStage } from '../../js/three/stage.js';
+const stage = getStage();
+const ids = ['cabinet', 'fts', 'ltt', 'stf', 'fam', 'chess', 'surf', 'nf', 'doc'];
+const out = {};
+for (const id of ids) {
+  const c = document.createElement('canvas');
+  // CSS size; the stage sizes the drawing buffer at devicePixelRatio (the script sets it to 2)
+  const [w, h] = id === 'cabinet' ? [300, 400] : [240, 240];
+  c.style.width = w + 'px'; c.style.height = h + 'px'; document.body.appendChild(c);
+  const v = stage.addView({ canvas: c, model: id, kind: id === 'cabinet' ? 'hero' : 'thumb' });
+  v.renderOnce();
+  // freeze on the resting pose, with the cabinet's PRESS START blink switched on
+  out[id] = () => { v.active = false; v.pivot.rotation.set(0, v.base, 0); v.model.userData.tick && v.model.userData.tick(0); v.renderOnce(); return c.toDataURL('image/webp', 0.9); };
+}
+window.__stills = () => Object.fromEntries(Object.entries(out).map(([k, f]) => [k, f()]));
+window.__ready = true;
+</script>
+</body></html>

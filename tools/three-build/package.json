@@ -1,0 +1,12 @@
+{
+  "name": "three-build",
+  "private": true,
+  "description": "Builds vendor/three.custom.js: a tree-shaken, minified ES module of only the three.js parts the site uses. Not part of the deployed site; run it only when js/three/*.js starts using a new three.js class.",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.187.0"
+  }
+}

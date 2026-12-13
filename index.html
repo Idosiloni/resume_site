@@ -81,7 +81,7 @@ html.no-motion .hero .stars{display:none}
 
 /* hero */
 .hero{padding:56px 0 70px}
-.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
 .pl{font-family:"DM Mono",Heebo,monospace;font-size:14px;margin-bottom:14px;display:flex;gap:12px;flex-wrap:wrap}
 .pl span{border:2px solid var(--line);border-radius:8px;padding:3px 10px;background:var(--card)}
 .pl span:first-child{background:var(--lime);color:var(--ink)}
@@ -97,6 +97,15 @@ h1 .u svg{position:absolute;inset-inline-start:0;bottom:-10px;width:100%;height:
 .latest button:hover,.latest button:focus-visible{transform:translateY(-2px);box-shadow:3px 3px 0 var(--shc)}
 /* ID card */
 .card3d{perspective:900px}
+/* hero side: player card + 3D arcade cabinet. The cabinet box has a fixed aspect ratio and the
+   fallback still sits in it from the first paint, so swapping in the live canvas never moves layout. */
+.hero-side{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:14px;align-items:end}
+.cab{position:relative;aspect-ratio:3/4;width:100%;pointer-events:none}
+.cab img,.cab canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cab canvas{opacity:0;transition:opacity var(--dur-slow) var(--ease-out);touch-action:pan-y}
+.cab.live canvas{opacity:1;pointer-events:auto}
+.cab.live img{opacity:0;transition:opacity var(--dur-slow) var(--ease-out) .1s}
+.cab::after{content:"";position:absolute;inset:auto 18% 3%;height:12px;border-radius:50%;background:var(--shc);opacity:.18;z-index:-1}
 .idc{background:var(--card);border:var(--bd);border-radius:26px;box-shadow:8px 8px 0 var(--shc);padding:18px;transform-style:preserve-3d;transition:transform .15s;position:relative;overflow:hidden}
 .idc::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 45%,rgba(98,200,255,.25) 52%,transparent 66%);transform:translateX(var(--gx,-120%));transition:transform .4s;pointer-events:none;mix-blend-mode:soft-light}
 .idc .top{display:flex;justify-content:space-between;font-family:"DM Mono",Heebo,monospace;font-size:12px;margin-bottom:12px}
@@ -350,12 +359,13 @@ html[lang=he] .cnav small{text-transform:none}
 }
 @media(max-width:860px){
  .hero .wrap,.about .wrap,.shelf,.steps,.contact .box,.cs .two,.extras{grid-template-columns:1fr}
- .card3d{max-width:380px}
+ .hero-side{max-width:560px}.hero-side .card3d{max-width:340px}
  section{padding:60px 0}.contact .box{padding:30px 22px}
  .path{padding-inline-start:50px}.lvl .node{inset-inline-start:-50px;width:40px;height:40px}.path::before{inset-inline-start:18px}
  .lvl{padding:20px}.cart .art{height:200px}
 }
 @media(max-width:560px){
+ .hero-side{grid-template-columns:1fr}.hero-side .cab{width:170px;margin-inline:auto}
  .hud .wrap{gap:8px}.hud .tools{gap:8px;margin-inline-start:auto}
  .xp{position:absolute;inset-inline:0;bottom:-3px;max-width:none;margin:0;pointer-events:none}.xp .bar{height:5px;border:0;border-radius:0;background:transparent}.xp .bar b{border-right-width:0}.xp #xpn{display:none}
  .cnav{flex-direction:column}.cnav button{max-width:none}
@@ -392,12 +402,16 @@ html[lang=he] .cnav small{text-transform:none}
     <div class="latest" id="latest"></div>
     <div class="cta"><a class="btn" href="#work">▶ Press start</a><a class="btn alt" href="#contact">Say hi</a><a class="btn alt" href="Ido-Siloni-CV.pdf" download>Download CV ↓</a><button class="btn alt" id="reelBtn" type="button">▶ Watch the reel</button></div>
   </div>
+  <div class="hero-side">
   <div class="card3d"><div class="idc" id="idc">
     <div class="top"><span>PLAYER CARD</span><b>CLASS: BUILDER</b></div>
     <div class="pic"><img src="assets/photo.jpg?v=2" alt="Portrait of Ido Siloni"><span class="tag">AFK: never</span></div>
     <h3>Ido Siloni</h3><div class="cls">Operations Shift Lead → Game, App &amp; AI Builder</div>
     <div class="stats" id="stats"></div>
   </div></div>
+  <!-- decorative 3D arcade cabinet; the still is rendered from the same scene (tools/stills) -->
+  <div class="cab" id="cab" aria-hidden="true"><img src="assets/3d/cabinet.webp" alt="" width="600" height="800" decoding="async"><canvas></canvas></div>
+  </div>
 </div></section>
 
 <div class="ticker" id="ticker"><div class="t" id="tick"></div><button type="button" class="tpause" id="tpause" aria-pressed="false" aria-label="Pause the scrolling highlights">❚❚</button></div>
@@ -657,6 +671,18 @@ if(!noMotion)document.querySelectorAll('[data-n]').forEach(el=>{if(el.getBoundin
 const links=[...document.querySelectorAll('.hud nav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
 addEventListener('scroll',()=>{const h=document.documentElement,p=Math.min(100,Math.round(scrollY/(h.scrollHeight-innerHeight)*100));$('#xp').style.width=p+'%';$('#xpn').textContent=p+'%';
  let i=-1;secs.forEach((s,k)=>{if(s.getBoundingClientRect().top<innerHeight*.4)i=k});links.forEach((a,k)=>a.classList.toggle('on',k===i))},{passive:true});
+/* ---------- 3D (decoration only) ----------
+   three.js (vendor/three.custom.js, pinned) is imported only when a 3D canvas is about to be on
+   screen, WebGL works, motion is allowed and the URL has no ?no3d=1. Otherwise the stills in
+   assets/3d stay. One shared renderer serves every 3D canvas on the site. */
+const no3d=/[?&]no3d=1\b/.test(location.search);
+if(no3d)document.documentElement.classList.add('no3d');
+function webglOK(){try{const c=document.createElement('canvas'),g=c.getContext('webgl2')||c.getContext('webgl');if(!g)return false;const x=g.getExtension('WEBGL_lose_context');x&&x.loseContext();return true}catch(e){return false}}
+const use3D=!no3d&&!Motion.reduced&&webglOK();
+let stageP=null;
+const stage3D=()=>stageP||(stageP=import('./js/three/stage.js').then(m=>m.getStage()).catch(()=>null));
+function mount3D(box,model,kind){return stage3D().then(st=>st&&st.addView({canvas:box.querySelector('canvas'),model,kind,onReady:()=>box.classList.add('live'),onFail:()=>box.classList.remove('live')}))}
+if(use3D)Motion.whenNear($('#cab'),()=>mount3D($('#cab'),'cabinet','hero'),'200px');
 /* tilt */
 const idc=$('#idc');
 if(matchMedia('(hover:hover)').matches&&!Motion.reduced){
