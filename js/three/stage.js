@@ -71,7 +71,8 @@ export function getStage() {
   /* addView({ canvas, model, kind, onReady, onFail })
      kind: 'hero'  tilts toward the mouse, sways on touch
            'spin'  slow continuous rotation (project pages)
-           'thumb' a still; spins while hovered/focused, then settles back and stops */
+           'thumb' a still; spins while hovered/focused, then settles back and stops
+     custom: { scene, camera, update(t, dt) -> bool } supplies its own scene (the #arcade room) */
   function addView(opt) {
     const canvas = opt.canvas;
     const v = {
@@ -83,6 +84,7 @@ export function getStage() {
     const sun = new DirectionalLight(0xffffff, 2.0); sun.position.set(2.5, 4, 3); v.scene.add(sun);
     v.camera = new PerspectiveCamera(v.kind === 'hero' ? 26 : 30, 1, 0.1, 50);
     v.pivot = null; v.model = null;
+    if (opt.custom) { v.scene = opt.custom.scene; v.camera = opt.custom.camera; }
 
     v.setModel = (id) => {
       if (v.pivot) v.scene.remove(v.pivot);
@@ -134,7 +136,8 @@ export function getStage() {
       p.rotation.y -= d * Math.min(1, dt * 6);
       return true;
     };
-    v.renderOnce = () => { if (v.pivot && v.canvas.width) draw(v); };
+    if (opt.custom) v.update = opt.custom.update;
+    v.renderOnce = () => { if ((v.pivot || opt.custom) && v.canvas.width) draw(v); };
     v.setHover = (on) => { v.hover = on; v.active = v.visible; if (v.active) kick(); };
 
     const resize = () => {

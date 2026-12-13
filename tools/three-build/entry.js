@@ -4,6 +4,6 @@ export {
   BoxGeometry, CylinderGeometry, ConeGeometry, SphereGeometry, TorusGeometry, IcosahedronGeometry,
   LatheGeometry, ExtrudeGeometry, PlaneGeometry, CapsuleGeometry, TubeGeometry, Shape, CatmullRomCurve3,
   MeshLambertMaterial, MeshBasicMaterial, CanvasTexture, HemisphereLight, DirectionalLight, AmbientLight,
-  Color, Vector2, Vector3, Box3, MathUtils,
+  Color, Vector2, Vector3, Box3, MathUtils, Raycaster,
   BackSide, DoubleSide, NearestFilter, SRGBColorSpace, RepeatWrapping
 } from 'three';

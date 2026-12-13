@@ -26,6 +26,10 @@ function tex(w, h, draw) {
 }
 // 5x7 bitmap font: only the glyphs the models use
 const FONT = {
+  B: ['11110', '10001', '10001', '11110', '10001', '10001', '11110'],
+  F: ['11111', '10000', '10000', '11110', '10000', '10000', '10000'],
+  H: ['10001', '10001', '10001', '11111', '10001', '10001', '10001'],
+  W: ['10001', '10001', '10001', '10101', '10101', '11011', '10001'],
   A: ['01110', '10001', '10001', '11111', '10001', '10001', '10001'],
   C: ['01110', '10001', '10000', '10000', '10000', '10001', '01110'],
   D: ['11110', '10001', '10001', '10001', '10001', '10001', '11110'],
@@ -88,7 +92,9 @@ function m(geo, material, t = 0.025) {
 const at = (obj, x, y, z, rx = 0, ry = 0, rz = 0) => { obj.position.set(x, y, z); obj.rotation.set(rx, ry, rz); return obj; };
 
 /* ---------- the arcade cabinet (hero) ---------- */
-export function cabinet() {
+// opts (all optional): marquee text, screen lines, side/door colours. Defaults = the hero cabinet.
+export function cabinet(opts = {}) {
+  const o = { marquee: 'IDO SILONI', lines: ['PLAYER ONE'], side: C.vio, door: C.red, top: C.yellow, ...opts };
   const g = new Group(), W = 1.1;
   // side profile, extruded into the two side panels
   const prof = new Shape();
@@ -97,11 +103,11 @@ export function cabinet() {
   const side = new ExtrudeGeometry(prof, { depth: 0.08, bevelEnabled: false });
   side.rotateY(-Math.PI / 2);
   const stripe = tex(16, 32, (c, w, h) => {
-    c.fillStyle = C.vio; c.fillRect(0, 0, w, h);
+    c.fillStyle = o.side; c.fillRect(0, 0, w, h);
     [[C.lime, 18], [C.pink, 22], [C.sky, 26]].forEach(([col, y0]) => { c.fillStyle = col; for (let x = 0; x < w; x++) c.fillRect(x, y0 - Math.floor(x / 3), 1, 2); });
   });
   for (const sx of [-1, 1]) {
-    const p = m(side, C.vio, 0.02); p.position.x = sx > 0 ? W / 2 + 0.08 : -W / 2; g.add(p);
+    const p = m(side, o.side, 0.02); p.position.x = sx > 0 ? W / 2 + 0.08 : -W / 2; g.add(p);
     // pixel stripe decal on the outside of each panel
     const d = new Mesh(new PlaneGeometry(0.72, 1.44), new MeshLambertMaterial({ map: stripe }));
     at(d, sx * (W / 2 + 0.081), 0.76, 0.45, 0, sx * Math.PI / 2, 0); g.add(d);
@@ -111,7 +117,7 @@ export function cabinet() {
   g.add(at(m(new BoxGeometry(W, 1.0, 0.9), C.deep, 0), 0, 0.5, 0.45));
   // coin door
   const door = tex(32, 28, (c, w, h) => {
-    c.fillStyle = C.red; c.fillRect(0, 0, w, h);
+    c.fillStyle = o.door; c.fillRect(0, 0, w, h);
     c.fillStyle = C.ink; c.fillRect(9, 6, 14, 14); c.fillStyle = C.yellow; c.fillRect(10, 7, 12, 12);
     c.fillStyle = C.ink; c.fillRect(13, 9, 2, 6); c.fillRect(17, 9, 2, 6);
     c.fillStyle = C.ink; for (let x = 2; x < w - 2; x += 4) c.fillRect(x, 24, 2, 2);
@@ -133,9 +139,11 @@ export function cabinet() {
     // a little invader-ish sprite of our own
     const spr = ['00100100', '00111100', '01011010', '11111111', '10111101', '10100101', '00011000'];
     spr.forEach((row, r) => [...row].forEach((b, k) => { if (b === '1') { c.fillStyle = C.lime; c.fillRect(40 + k, 3 + r, 1, 1); } }));
-    centerText(c, 'PLAYER ONE', w, 14, C.cream);
-    c.fillStyle = C.red; c.fillRect(14, 24, 60, 1);
-    if (blink) centerText(c, 'PRESS START', w, 29, C.yellow);
+    const L = o.lines, y0 = L.length > 1 ? 11 : 14;
+    L.forEach((ln, i) => centerText(c, ln, w, y0 + i * 9, C.cream));
+    const yl = y0 + L.length * 9 + 1;
+    c.fillStyle = C.red; c.fillRect(14, yl, 60, 1);
+    if (blink) centerText(c, 'PRESS START', w, yl + 5, C.yellow);
     c.fillStyle = 'rgba(0,0,0,.18)'; for (let y = 0; y < h; y += 2) c.fillRect(0, y, w, 1); // scanlines
     screen.needsUpdate = true;
   };
@@ -144,9 +152,10 @@ export function cabinet() {
   at(scr, 0, 1.44, 0.69, -Math.atan2(0.14, 0.64), 0, 0); g.add(scr);
   const bezel = m(new BoxGeometry(W - 0.04, 0.7, 0.04), C.ink, 0); at(bezel, 0, 1.44, 0.665, -Math.atan2(0.14, 0.64), 0, 0); g.add(bezel);
   // marquee
-  const marq = tex(72, 14, (c, w, h) => {
-    c.fillStyle = C.yellow; c.fillRect(0, 0, w, h); c.fillStyle = C.ink; c.fillRect(0, 0, w, 1); c.fillRect(0, h - 1, w, 1);
-    centerText(c, 'IDO SILONI', w, 4, C.ink);
+  const mw = Math.max(72, textWidth(o.marquee) + 8);
+  const marq = tex(mw, 14, (c, w, h) => {
+    c.fillStyle = o.top; c.fillRect(0, 0, w, h); c.fillStyle = C.ink; c.fillRect(0, 0, w, 1); c.fillRect(0, h - 1, w, 1);
+    centerText(c, o.marquee, w, 4, C.ink);
   });
   g.add(at(m(new BoxGeometry(W, 0.24, 0.04), new MeshBasicMaterial({ map: marq }), 0.015), 0, 1.93, 0.76));
   g.add(at(m(new BoxGeometry(W + 0.2, 0.05, 0.82), C.ink, 0), 0, 2.085, 0.38));

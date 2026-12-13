@@ -246,6 +246,23 @@ dialog{border:var(--bd);border-radius:28px;padding:0;background:var(--paper);col
 /* project page: a near full-screen overlay with a sticky model column (left in English,
    right in Hebrew, because the grid follows the document direction) */
 #dlg{width:min(1220px,96vw);max-height:94vh;overscroll-behavior:contain}
+/* #arcade */
+#arcade{width:min(1100px,96vw);background:#15112b;color:#fff3da;--line:#f1e5c8}
+#arcade .dlg-top{background:#fff3da;color:#1b1633}
+#arcade .skip{margin-inline-start:auto;font:800 14px "Bricolage Grotesque",Heebo,sans-serif;color:#1b1633;background:#b6f23c;border:2px solid #1b1633;border-radius:10px;padding:4px 12px;text-decoration:none;white-space:nowrap}
+#arcade .skip:focus-visible{outline:3px solid #8b5cf6;outline-offset:2px}
+.arc-stage{position:relative;width:100%;aspect-ratio:16/8;max-height:58vh;background:radial-gradient(circle at 50% 70%,#3a2678,#15112b 70%)}
+.arc-stage img{position:absolute;inset:8% 0;margin:auto;height:84%;width:auto;max-width:100%;object-fit:contain}
+.arc-stage canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;touch-action:pan-y;cursor:pointer}
+.arc-stage.is-3d canvas{opacity:1}.arc-stage.is-3d img{opacity:0}
+.arc-ctl{display:flex;align-items:center;gap:12px;padding:14px 16px 4px;direction:ltr}
+.arc-btn{all:unset;cursor:pointer;box-sizing:border-box;width:48px;height:48px;display:grid;place-items:center;background:#fff3da;color:#1b1633;border:3px solid #1b1633;border-radius:12px;box-shadow:3px 3px 0 #8b5cf6;font-size:18px}
+.arc-btn:focus-visible{outline:3px solid #b6f23c;outline-offset:3px}
+#arcNow{flex:1;text-align:center;font:500 16px "DM Mono",Heebo,monospace}
+.arc-go{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:center;padding:10px 16px 22px}
+.arc-help{font:500 13px "DM Mono",Heebo,monospace;color:#d4ccee}
+.arc-link{margin:-26px 0 34px;font-weight:700}.arc-link a{text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+@media(max-width:560px){#arcade{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;border-width:0}.arc-stage{aspect-ratio:4/5;max-height:56dvh}#arcTitle{display:none}}
 .pp{display:grid;grid-template-columns:minmax(240px,340px) minmax(0,1fr);align-items:start}
 .pp-model{position:sticky;top:58px;padding:34px 0 28px;padding-inline-start:clamp(16px,2.5vw,32px)}
 .pmodel{position:relative;aspect-ratio:1/1;width:100%;border:var(--bd);border-radius:24px;background:radial-gradient(circle at 50% 40%,var(--card),color-mix(in srgb,var(--paper) 80%,var(--vio)));box-shadow:var(--sh);overflow:hidden}
@@ -473,7 +490,7 @@ html[lang=he] .cnav small{text-transform:none}
     <!-- TODO(ido): add a real outcome number here (players, visits or retention for +1 Spin to Fly), or point it at your strongest case study -->
     <p class="proofline"><a href="#spin-to-fly" data-open="stf">Proof: <b>+1 Spin to Fly</b> is live on Roblox, with two worlds and twenty dismounts <span class="arr">→</span></a></p>
     <div class="cta"><a class="btn" href="Ido-Siloni-CV.pdf" download>Download CV ↓</a><a class="btn lime" href="#contact">Get in touch</a></div>
-    <div class="cta2"><a class="btn2" href="#work">▶ Press start</a><button class="btn2" id="reelBtn" type="button">▶ Watch the reel</button></div>
+    <div class="cta2"><a class="btn2" href="#work">▶ Press start</a><button class="btn2" id="reelBtn" type="button">▶ Watch the reel</button><a class="btn2" href="#arcade">🕹 Enter the arcade</a></div>
   </div>
   <div class="hero-side">
   <div class="card3d"><div class="idc" id="idc">
@@ -514,7 +531,8 @@ html[lang=he] .cnav small{text-transform:none}
 <section id="work"><div class="wrap">
   <div class="reveal"><div class="kick">// 02 games &amp; apps</div>
   <h2>Pick a cartridge.</h2>
-  <p class="lead">Eight projects I built start to finish. Open one for the full story: the core loop, the rules I set for myself, and the numbers.</p></div>
+  <p class="lead">Eight projects I built start to finish. Open one for the full story: the core loop, the rules I set for myself, and the numbers.</p>
+  <p class="arc-link"><a href="#arcade">Prefer to walk around? Enter the arcade <span class="arr">→</span></a></p></div>
   <div class="shelf stag" id="shelf"></div>
   <div class="season reveal" id="season"></div>
 </div></section>
@@ -637,6 +655,17 @@ html[lang=he] .cnav small{text-transform:none}
 <div id="toast" role="status" aria-live="polite"></div>
 <footer>© 2026 Ido Siloni · built with Claude Code · <a href="https://github.com/Idosiloni" target="_blank" rel="noopener">GitHub</a></footer>
 
+<!-- #arcade: optional 3D room with one cabinet per project; the buttons below work with or without 3D -->
+<dialog id="arcade" aria-labelledby="arcTitle">
+  <div class="dlg-top"><span id="arcTitle">ARCADE · PICK A CABINET</span><a class="skip" href="#work">Skip to projects</a><button id="arcClose" type="button" aria-label="Close the arcade">✕ CLOSE</button></div>
+  <div class="arc-stage" id="arcStage"><img id="arcImg" alt="" width="480" height="480" decoding="async"><canvas aria-hidden="true"></canvas></div>
+  <div class="arc-ctl">
+    <button type="button" class="arc-btn" id="arcPrev" aria-label="Previous cabinet">◀</button>
+    <p id="arcNow" aria-live="polite"></p>
+    <button type="button" class="arc-btn" id="arcNext" aria-label="Next cabinet">▶</button>
+  </div>
+  <div class="arc-go"><a class="btn" id="arcOpen" href="#work"></a><p class="arc-help">Arrow keys or swipe to move. Click a cabinet, or the button, to open it.</p></div>
+</dialog>
 <!-- project pages: one dialog, routed by the URL hash (#lucky-ticket-tycoon, ...) -->
 <dialog id="dlg" aria-labelledby="dlgTitle">
   <div class="dlg-top"><span id="dlgKick"></span><button id="close" type="button" aria-label="Close case study">✕ CLOSE</button></div>
@@ -647,7 +676,7 @@ html[lang=he] .cnav small{text-transform:none}
 </dialog>
 
 <script src="js/motion.js?v=2"></script>
-<script src="i18n.js?v=10"></script>
+<script src="i18n.js?v=11"></script>
 <script>
 /* ---------- editable data ---------- */
 const TICK=["Operations shift lead","Outstanding Soldier 2023","Roblox developer","Unity","Claude Code","MCP + skills","10 units cyber & CS","Hebrew + English","Firebase","Supabase","Luau","Python","Ships games","Learns tools fast"];
@@ -785,7 +814,31 @@ function hideProject(){
  const back=lastBtn&&document.contains(lastBtn)&&lastBtn!==document.body?lastBtn:document.querySelector(`.cart[data-id="${curId}"]`);lastBtn=null;
  Motion.transition(()=>{dlg.close();document.title=rtl()?(HE.__title||TITLE):TITLE;back&&back.focus()});
 }
-function route(){const id=idFromHash();if(id)showProject(id);else hideProject()}
+/* ---------- #arcade ---------- */
+const arcade=$('#arcade');let arc=null,arcI=0,arcLoad=null;
+const ARC_COL={fts:'#ffd24a',ltt:'#ff8fc7',stf:'#b6f23c',fam:'#62c8ff',chess:'#ff5a36',surf:'#2dd4bf',nf:'#4ade80',doc:'#8b5cf6'};
+function arcSet(i){arcI=(i+PROJ.length)%PROJ.length;const p=PROJ[arcI];
+ $('#arcNow').textContent=`${p.title} · ${arcI+1}/${PROJ.length}`;
+ const o=$('#arcOpen');o.href='#'+SLUG[p.id];o.innerHTML=T('Open','פתחו')+`: <bdi>${p.title}</bdi>`+(rtl()?' ←':' →');
+ $('#arcImg').src=`assets/3d/${p.id}.webp`;arc&&arc.go(arcI)}
+function showArcade(){
+ if(arcade.open)return;
+ $('#arcClose').textContent=U('close','✕ CLOSE');arcSet(arcI);
+ Motion.transition(()=>arcade.showModal()); // first focus lands on "Skip to projects"
+ document.title=T('Arcade','ארקייד')+' · '+T('Ido Siloni','עידו סילוני');
+ if(use3D&&!arcLoad)arcLoad=Promise.all([stage3D(),import('./js/three/arcade.js')]).then(([st,m])=>{if(!st)return;
+  arc=m.createArcade(st,$('#arcStage canvas'),PROJ.map(p=>({id:p.id,title:p.title,color:ARC_COL[p.id]})),(i,open)=>{if(open)location.hash=SLUG[PROJ[i].id];else arcSet(i)});
+  if(arcI)arc.go(arcI)}).catch(()=>{});
+}
+function hideArcade(){if(!arcade.open)return;Motion.transition(()=>arcade.close());document.title=rtl()?(HE.__title||TITLE):TITLE}
+function leaveArcade(){history.pushState(null,'','#work');hideArcade();$('#work').scrollIntoView();const c=document.querySelector(`.cart[data-id="${PROJ[arcI].id}"]`);c&&c.focus({preventScroll:true})}
+$('#arcClose').onclick=leaveArcade;
+arcade.addEventListener('cancel',e=>{e.preventDefault();leaveArcade()});
+$('#arcPrev').onclick=()=>arcSet(arcI-1);$('#arcNext').onclick=()=>arcSet(arcI+1);
+arcade.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();arcSet(arcI-1)}if(e.key==='ArrowRight'){e.preventDefault();arcSet(arcI+1)}});
+function route(){const id=idFromHash();
+ if(location.hash==='#arcade'){if(dlg.open){clearInterval(loopTimer);dlg.close()}showArcade();return}
+ hideArcade();if(id)showProject(id);else hideProject()}
 addEventListener('hashchange',route);addEventListener('popstate',route);
 // leaving a project page goes to #work (a new history entry, so Back reopens the project)
 function leave(){history.pushState(null,'','#work');hideProject()}
@@ -971,7 +1024,7 @@ $('#lang').onclick=()=>setLang(rtl()?'en':'he');
  if(l==='he')setLang('he')})();
 uiLabels();
 booted=true;
-if(idFromHash()){lastBtn=null;route()}
+if(idFromHash()||location.hash==='#arcade'){lastBtn=null;route()}
 </script>
 </body>
 </html>
