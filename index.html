@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=Heebo:wght@500;700;800&display=swap">
 <style>
-:root{color-scheme:light;--paper:#fff3da;--ink:#1b1633;--fg:#1b1633;--line:#1b1633;--shc:#1b1633;--chip:#1b1633;--chip-fg:#fff3da;--dot:rgba(27,22,51,.12);--dash:#ddd;--grid:rgba(27,22,51,.14);--track:#fff;--hl:#b6f23c;--mut2:#3b3558;--card:#fffaf0;--red:#ff5a36;--lime:#b6f23c;--sky:#62c8ff;--vio:#8b5cf6;--pink:#ff8fc7;--mut:#5a5372;--bd:3px solid var(--line);--sh:5px 5px 0 var(--shc)}
+:root{--ease-out:cubic-bezier(.2,.8,.2,1);--ease-io:cubic-bezier(.65,0,.35,1);--dur-fast:.15s;--dur-med:.35s;--dur-slow:.6s;--rise:14px;--stagger:60ms;color-scheme:light;--paper:#fff3da;--ink:#1b1633;--fg:#1b1633;--line:#1b1633;--shc:#1b1633;--chip:#1b1633;--chip-fg:#fff3da;--dot:rgba(27,22,51,.12);--dash:#ddd;--grid:rgba(27,22,51,.14);--track:#fff;--hl:#b6f23c;--mut2:#3b3558;--card:#fffaf0;--red:#ff5a36;--lime:#b6f23c;--sky:#62c8ff;--vio:#8b5cf6;--pink:#ff8fc7;--mut:#5a5372;--bd:3px solid var(--line);--sh:5px 5px 0 var(--shc)}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{font-family:"Bricolage Grotesque",Heebo,system-ui,sans-serif;background:var(--paper);color:var(--fg);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;
@@ -37,8 +37,35 @@ h2{font-size:clamp(36px,6vw,68px);line-height:.98;letter-spacing:-.035em;font-we
 .btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--shc)}
 .btn.alt{background:var(--card);color:var(--fg)}
 :focus-visible{outline:3px solid var(--vio);outline-offset:3px}
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
-.reveal.in{opacity:1;transform:none}
+/* motion tokens are in :root; js/motion.js uses the same values.
+   Hidden "before reveal" states only exist with JS on and motion allowed. */
+.reveal{transition:opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out)}
+@media(prefers-reduced-motion:no-preference){html.js:not(.no-motion) .reveal:not(.in){opacity:0;transform:translateY(var(--rise))}html.js:not(.no-motion) .stag:not(.in)>*{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(var(--rise))}}
+.stag.in>*{animation:rise var(--dur-slow) var(--ease-out) both;animation-delay:calc(var(--i,0)*var(--stagger))}
+.stag.in.done>*{animation:none}
+@view-transition{navigation:auto}
+html.no-motion *,html.no-motion *::before,html.no-motion *::after{animation:none!important;transition:none!important}
+/* shared hover/focus lift for cards */
+.cart,.num,.step,.ex,.lvl,.slot{transition:transform var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out)}
+@media(hover:hover){.num:hover,.step:hover,.ex:hover,.lvl:hover,.slot:hover{transform:translate(-2px,-4px);box-shadow:7px 9px 0 var(--rc,var(--shc))}}
+.cart:hover,.cart:focus-visible{transform:translate(-3px,-6px);box-shadow:9px 12px 0 var(--shc)}
+.cart .go i{transition:transform var(--dur-fast) var(--ease-out)}
+.cart:hover .go i,.cart:focus-visible .go i{transform:translateX(6px)}
+html[dir=rtl] .cart:hover .go i,html[dir=rtl] .cart:focus-visible .go i{transform:translateX(-6px)}
+/* dialogs: CSS fade fallback when View Transitions are unavailable */
+@keyframes dlgIn{from{opacity:0;transform:translateY(var(--rise)) scale(.985)}}
+@keyframes fadeIn{from{opacity:0}}
+dialog[open]{animation:dlgIn var(--dur-med) var(--ease-out)}
+dialog[open]::backdrop{animation:fadeIn var(--dur-med) var(--ease-out)}
+html.vt dialog[open],html.vt dialog[open]::backdrop{animation:none}
+::view-transition-old(root),::view-transition-new(root){animation-duration:var(--dur-med);animation-timing-function:var(--ease-out)}
+/* ambient pixel stars (decorative) */
+.hero{position:relative}
+.hero .stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.hero .wrap{position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){.hero .stars{display:none}}
+html.no-motion .hero .stars{display:none}
 
 /* top HUD */
 .hud{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:var(--bd)}
@@ -106,8 +133,7 @@ h1 .u svg{position:absolute;inset-inline-start:0;bottom:-10px;width:100%;height:
 
 /* cartridges */
 .shelf{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
-.cart{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:var(--cc,var(--card));border:var(--bd);border-radius:22px 22px 14px 14px;box-shadow:var(--sh);overflow:hidden;transition:transform .15s,box-shadow .15s;position:relative}
-.cart:hover{transform:translate(-3px,-5px) rotate(-.6deg);box-shadow:9px 11px 0 var(--shc)}
+.cart{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:var(--cc,var(--card));border:var(--bd);border-radius:22px 22px 14px 14px;box-shadow:var(--sh);overflow:hidden;position:relative}
 .cart:focus-visible{outline:3px solid var(--vio);outline-offset:4px}
 .cart .art{height:240px;border-bottom:var(--bd);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .cart .art img.cov{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -118,9 +144,7 @@ h1 .u svg{position:absolute;inset-inline-start:0;bottom:-10px;width:100%;height:
 .cart h3{font-size:30px;letter-spacing:-.035em;line-height:1;font-weight:800}
 .cart p{margin:8px 0 14px;color:var(--mut2);font-size:16px}
 .cart .go{font-weight:800;display:inline-flex;gap:8px;align-items:center}
-.cart .go i{color:var(--ink);font-style:normal;display:inline-grid;place-items:center;width:28px;height:28px;border:2px solid var(--line);border-radius:50%;background:var(--lime);transition:transform .15s}
-.cart:hover .go i{transform:translateX(5px)}
-html[dir=rtl] .cart:hover .go i{transform:translateX(-5px)}
+.cart .go i{color:var(--ink);font-style:normal;display:inline-grid;place-items:center;width:28px;height:28px;border:2px solid var(--line);border-radius:50%;background:var(--lime)}
 /* cart art specials */
 .art.ltt{background:linear-gradient(135deg,#2b1a5e,#7a34c8 60%,#ff5a9a)}
 .art.ltt img.ic{position:absolute;width:74px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4));animation:fl 5s ease-in-out infinite}
@@ -147,8 +171,7 @@ html[dir=rtl] .cart:hover .go i{transform:translateX(-5px)}
 
 /* inventory */
 .inv{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:16px}
-.slot{background:var(--card);border:var(--bd);border-radius:18px;padding:16px;position:relative;transition:transform .12s;box-shadow:4px 4px 0 var(--rc,var(--shc))}
-.slot:hover{transform:translateY(-4px) rotate(-1deg)}
+.slot{background:var(--card);border:var(--bd);border-radius:18px;padding:16px;position:relative;box-shadow:4px 4px 0 var(--rc,var(--shc))}
 .slot .ic{color:var(--ink);width:46px;height:46px;border:2px solid var(--line);border-radius:12px;display:grid;place-items:center;font:800 18px "Bricolage Grotesque";background:var(--rc);margin-bottom:10px}
 .slot b{display:block;font-size:17px;letter-spacing:-.02em;line-height:1.1}
 .slot span{font:500 12px "DM Mono",Heebo,monospace;color:var(--mut);display:block;margin-top:4px}
@@ -301,18 +324,10 @@ html[data-theme=dark] .cs .tags span,html[data-theme=dark] .slot{color:var(--fg)
 #menu .x{display:none}.hud.open #menu .x{display:block}.hud.open #menu .bars{display:none}
 .hud .tools{display:flex;gap:10px;align-items:center}
 
-/* motion: entrance + stagger (visible by default, animated from hidden) */
-@keyframes up{from{opacity:0;transform:translateY(22px)}}
-@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.94)}}
-@keyframes drop{from{opacity:0;transform:translateY(-14px) rotate(-3deg)}}
-.hero .wrap>div:first-child>*{animation:up .7s cubic-bezier(.2,.8,.2,1) both}
-.hero .wrap>div:first-child>:nth-child(2){animation-delay:.08s}.hero .wrap>div:first-child>:nth-child(3){animation-delay:.18s}.hero .wrap>div:first-child>:nth-child(4){animation-delay:.28s}
-.hero .card3d{animation:drop .8s .15s cubic-bezier(.2,.8,.2,1) both}
-.js .stag:not(.in)>*{opacity:0}
-.stag.in>*{animation:pop .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*70ms)}
-.stag.in.done>*{animation:none}
-.num{transition:transform .15s,box-shadow .15s}.num:hover{transform:translate(-2px,-3px);box-shadow:7px 8px 0 var(--shc)}
-.step,.ex,.lvl{transition:transform .15s,box-shadow .15s}.step:hover,.ex:hover{transform:translateY(-4px)}.lvl:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--shc)}
+/* hero entrance: fade + slight rise, staggered */
+.hero .wrap>div:first-child>*{animation:rise var(--dur-slow) var(--ease-out) both}
+.hero .wrap>div:first-child>:nth-child(2){animation-delay:60ms}.hero .wrap>div:first-child>:nth-child(3){animation-delay:120ms}.hero .wrap>div:first-child>:nth-child(4){animation-delay:180ms}.hero .wrap>div:first-child>:nth-child(5){animation-delay:240ms}
+.hero .card3d{animation:rise var(--dur-slow) 120ms var(--ease-out) both}
 .cart .livep{position:absolute;top:14px;inset-inline-end:12px;z-index:2;font:500 11px "DM Mono",Heebo,monospace;letter-spacing:.08em;background:var(--lime);color:var(--ink);border:2px solid var(--line);border-radius:99px;padding:1px 9px}
 .cart .livep::first-letter{color:var(--red)}
 .cnav{display:flex;justify-content:space-between;gap:14px;margin-top:40px;padding-top:22px;border-top:3px solid var(--line)}
@@ -324,7 +339,7 @@ html[data-theme=dark] .cs .tags span,html[data-theme=dark] .slot{color:var(--fg)
 .cnav .nx{margin-inline-start:auto;text-align:end}
 html[lang=he] .cnav small{text-transform:none}
 .cf{position:fixed;z-index:70;width:10px;height:10px;border:2px solid #1b1633;border-radius:3px;pointer-events:none}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .stag:not(.in)>*{opacity:1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 @media(max-width:1060px){
  #menu{display:inline-grid}
@@ -345,7 +360,7 @@ html[lang=he] .cnav small{text-transform:none}
  .xp{position:absolute;inset-inline:0;bottom:-3px;max-width:none;margin:0;pointer-events:none}.xp .bar{height:5px;border:0;border-radius:0;background:transparent}.xp .bar b{border-right-width:0}.xp #xpn{display:none}
  .cnav{flex-direction:column}.cnav button{max-width:none}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <link rel="icon" href="favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ido Siloni","url":"https://ido-siloni.vercel.app/","image":"https://ido-siloni.vercel.app/assets/photo.jpg","jobTitle":"Game and app builder","description":"Former Air Force operations shift lead, now building games, apps and AI tools with Claude Code as co-pilot.","address":{"@type":"PostalAddress","addressLocality":"Hod HaSharon","addressCountry":"IL"},"knowsLanguage":["he","en"],"knowsAbout":["Roblox","Luau","Unity","Claude Code","Firebase","Supabase","Game design"],"sameAs":["https://github.com/Idosiloni","https://www.linkedin.com/in/ido-siloni-a55b77441"]}</script>
@@ -369,7 +384,7 @@ html[lang=he] .cnav small{text-transform:none}
 </div></header>
 
 <main id="top">
-<section class="hero"><div class="wrap">
+<section class="hero"><canvas class="stars" aria-hidden="true"></canvas><div class="wrap">
   <div>
     <div class="pl"><span>PLAYER 1</span><span>LVL 23</span><span>Hod HaSharon, IL</span></div>
     <h1>Ido<br>Siloni<span class="u" aria-hidden="true"><svg viewBox="0 0 300 16" preserveAspectRatio="none"><path d="M2 10 C 50 2, 100 14, 150 8 S 250 4, 298 9" fill="none" stroke="#ff5a36" stroke-width="6" stroke-linecap="round"/></svg></span></h1>
@@ -522,6 +537,7 @@ html[lang=he] .cnav small{text-transform:none}
   <div class="cs" id="cs"></div>
 </dialog>
 
+<script src="js/motion.js?v=1"></script>
 <script src="i18n.js?v=7"></script>
 <script>
 /* ---------- editable data ---------- */
@@ -575,7 +591,7 @@ function renderBuilt(){
  $('#tick').innerHTML=`<span class="set" role="list" aria-label="${U('tickAria','Highlights')}">${tk.replace(/<span>/g,'<span role="listitem">')}</span>`+`<span class="set dup" aria-hidden="true">${tk}</span>`.repeat(3);
  $('#inv').innerHTML=TOOLS.map((t,i)=>`<div class="slot" style="--rc:${t[3]}"><em>${U(t[4],t[4])}</em><div class="ic">${t[2]}</div><b>${t[0]}</b><span>${T(t[1],TOOLS_HE[i])}</span></div>`).join('');
  $('#shelf').innerHTML=PROJ.map(p=>`<button class="cart in" data-id="${p.id}" style="--cc:${p.cc}" aria-label="${U('open','Open case study')}: ${p.title}"><div class="grip"></div><div class="art ${p.artc||''}">${p.art}${p.link?`<span class="livep">● ${U('liveb','LIVE')}</span>`:''}</div><div class="meta"><div class="row"><span class="plat">${p.plat}</span><span>${PH(p,'yr')||p.kick.split(' · ')[1]}</span></div><h3>${p.title}</h3><p>${PH(p,'short')}</p><span class="go">${U('open','Open case study')} <i>${rtl()?'←':'→'}</i></span></div></button>`).join('');
- document.querySelectorAll('.stag').forEach(c=>[...c.children].forEach((k,i)=>k.style.setProperty('--i',i)));
+ document.querySelectorAll('.stag').forEach(Motion.restagger);
 }
 const SEASON={from:Date.UTC(2026,5,15),to:Date.UTC(2026,10,10),
  rows:[["ltt","Lucky Ticket Tycoon",[2026,5,21],[2026,6,31],"#ff8fc7","Jun 21 → Jul 31"],["fts","Fight To Steal",[2026,6,27],[2026,9,2],"#ffd24a","Jul 27 → Oct 2"],["fam","Family Cart",[2026,8,30],[2026,8,30],"#62c8ff","Sep 30"],["stf","+1 Spin to Fly",[2026,9,3],[2026,10,2],"#b6f23c","Oct 3 → now"],["chess","Chess Coach",[2026,9,7],[2026,9,7],"#ff5a36","Oct 7"],["doc","Game Doctor",[2026,9,10],[2026,9,10],"#8b5cf6","Oct 10"],["surf","Surf Pool Sim",[2026,9,20],[2026,10,2],"#2dd4bf","Oct 20 → Nov 2"],["nf","Neighborhood Football",[2026,9,31],[2026,10,2],"#4ade80","Oct 31 → Nov 2"]],
@@ -618,24 +634,22 @@ function fillDialog(id){
  let i=0;const sp=[...document.querySelectorAll('#loop span')];
  clearInterval(loopTimer);loopTimer=setInterval(()=>{sp.forEach((s,k)=>s.classList.toggle('hot',k===i%sp.length));i++},700);
 }
-function open(id){lastBtn=document.activeElement;fillDialog(id);dlg.showModal();dlg.scrollTop=0}
+function open(id){lastBtn=document.activeElement;Motion.transition(()=>{fillDialog(id);dlg.showModal();dlg.scrollTop=0})}
 document.addEventListener('click',e=>{const c=e.target.closest('.cart');if(c)open(c.dataset.id)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b){open(b.dataset.open);ach('open');seen.add(b.dataset.open);if(seen.size>=PROJ.length)ach('all')}});
-$('#close').onclick=()=>dlg.close();
+$('#close').onclick=()=>Motion.transition(()=>dlg.close());
 $('#cs').addEventListener('click',e=>{const b=e.target.closest('.cnav button');if(!b)return;const cls=b.className;fillDialog(b.dataset.go);dlg.scrollTop=0;const nb=$('#cs .cnav .'+cls);if(nb)nb.focus({preventScroll:true});seen.add(b.dataset.go);if(seen.size>=PROJ.length)ach('all')});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 dlg.addEventListener('close',()=>{clearInterval(loopTimer);lastBtn&&lastBtn.focus()});
 
 /* ---------- motion ---------- */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');sio.unobserve(e.target);setTimeout(()=>e.target.classList.add('done'),1400)}}),{threshold:.08});
-document.querySelectorAll('.stag').forEach(el=>sio.observe(el));
+Motion.reveal();
+Motion.stars(document.querySelector('.hero .stars'));
 setTimeout(()=>{document.querySelectorAll('.st .bar b').forEach(b=>b.style.width=b.dataset.w+'%');barsOn=true},300);
 /* counters: the real number is in the HTML. With motion allowed, a counter that starts
    below the fold shows 0 (visually only; screen readers get the real number) and counts up
    once, from 0 to its value, clamped so it never goes below 0 or past the value. */
-const noMotion=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const noMotion=Motion.reduced;
 const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const v=e.target.querySelector('.cv'),n=+e.target.dataset.n;let t0=null;
  requestAnimationFrame(function f(t){if(t0===null)t0=t;const k=Math.min(1,Math.max(0,(t-t0)/1000));v.textContent=String(Math.round(n*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(f)})}),{threshold:.6});
 if(!noMotion)document.querySelectorAll('[data-n]').forEach(el=>{if(el.getBoundingClientRect().top<innerHeight)return;const n=el.textContent;el.innerHTML=`<span class="cv" aria-hidden="true">0</span><span class="sr">${n}</span>`;cio.observe(el)});
@@ -645,7 +659,7 @@ addEventListener('scroll',()=>{const h=document.documentElement,p=Math.min(100,M
  let i=-1;secs.forEach((s,k)=>{if(s.getBoundingClientRect().top<innerHeight*.4)i=k});links.forEach((a,k)=>a.classList.toggle('on',k===i))},{passive:true});
 /* tilt */
 const idc=$('#idc');
-if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){
+if(matchMedia('(hover:hover)').matches&&!Motion.reduced){
  idc.parentElement.addEventListener('mousemove',e=>{const r=idc.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;idc.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg)`;idc.style.setProperty('--gx',(x*160)+'%')});
  idc.parentElement.addEventListener('mouseleave',()=>{idc.style.transform='';idc.style.setProperty('--gx','-120%')});
 }
