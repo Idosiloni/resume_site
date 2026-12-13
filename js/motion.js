@@ -77,6 +77,12 @@
     return () => { o.disconnect(); document.removeEventListener('visibilitychange', emit); };
   };
 
+  /* ---------- run decoration after the page has loaded and the main thread is idle ---------- */
+  Motion.afterLoad = function (cb) {
+    const idle = () => (window.requestIdleCallback ? requestIdleCallback(cb, { timeout: 1500 }) : setTimeout(cb, 200));
+    if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
+  };
+
   /* ---------- ambient canvas: slow drifting pixel stars ---------- */
   // Low contrast, behind the hero only. Paused when off-screen or the tab is hidden; never runs
   // with reduced motion (the canvas stays empty and CSS hides it).
@@ -99,6 +105,9 @@
     }
     function frame(t) {
       if (!running) return;
+      raf = requestAnimationFrame(frame);
+      // the drift is slow, so ~30fps is plenty and halves the main-thread cost
+      if (last && t - last < 32) return;
       const dt = Math.min(0.05, (t - (last || t)) / 1000); last = t;
       const cols = color();
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -112,7 +121,6 @@
         // snap to whole CSS pixels so the stars stay crisp "pixels"
         ctx.fillRect(Math.round(s.x), Math.round(s.y), s.s, s.s);
       }
-      raf = requestAnimationFrame(frame);
     }
     function set(on) {
       on = on && !Motion.reduced;
@@ -121,8 +129,10 @@
       if (on) { resize(); raf = requestAnimationFrame(frame); }
       else { cancelAnimationFrame(raf); ctx.clearRect(0, 0, canvas.width, canvas.height); }
     }
-    let visible = false;
-    Motion.watchVisible(canvas, v => { visible = v; set(v); });
+    let visible = false, ready = false;
+    // start only once the page has loaded and gone idle, so the stars never compete with first paint
+    Motion.afterLoad(() => { ready = true; set(visible); });
+    Motion.watchVisible(canvas, v => { visible = v; if (ready) set(v); });
     Motion.onReducedChange(() => set(visible));
     let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => running && resize(), 150); });
   };

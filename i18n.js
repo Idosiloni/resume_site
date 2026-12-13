@@ -1,3 +1,5 @@
+/* TODO(ido): review the Hebrew lines added in the upgrade (hero pitch and proof line, strengths, contact form messages,
+   arcade, skip link, "Quick actions", link-preview alt text). They were written for this upgrade, not by you. */
 window.HE={
 "Pause the scrolling highlights": "עצירת הדגשים הנגללים",
 "builds games, apps and AI tools.": "בונה משחקים, אפליקציות וכלי AI.",
@@ -21,6 +23,7 @@ window.HE={
 "🕹 Enter the arcade": "🕹 כניסה לארקייד",
 "Prefer to walk around? Enter the arcade": "מעדיפים להסתובב? היכנסו לארקייד",
 "__title": "עידו סילוני — שחקן ראשון",
+"__ogalt": "כרטיס השחקן של עידו סילוני: תמונה, שם והשורה \"בונה משחקים, אפליקציות וכלי AI\"",
 "__desc": "עידו סילוני: ראש משמרת תפעול בחיל האוויר שהפך לבונה משחקים ואפליקציות. שלושה משחקי רובלוקס, משחק Unity, שלוש אפליקציות ווב וכלי AI, שנבנו עם Claude Code כטייס משנה.",
 "<i>IS</i>Ido Siloni": "<i>IS</i>עידו סילוני",
 "Player": "שחקן",
@@ -85,6 +88,9 @@ window.HE={
 "GitHub: Idosiloni ↗": "GitHub: Idosiloni ↗",
 "LinkedIn: Ido Siloni ↗": "LinkedIn: עידו סילוני ↗",
 "Sections": "מקטעים",
+"✕ CLOSE": "✕ סגירה",
+"Skip to content": "דילוג לתוכן",
+"Quick actions": "פעולות מהירות",
 "Portrait of Ido Siloni": "דיוקן של עידו סילוני",
 "Scouts badge": "סמל צופים",
 "School badge": "סמל בית ספר",
