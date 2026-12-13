@@ -1,5 +1,5 @@
 /* TODO(ido): review the Hebrew lines added in the upgrade (hero pitch and proof line, strengths, contact form messages,
-   arcade, skip link, "Quick actions", link-preview alt text). They were written for this upgrade, not by you. */
+   arcade, skip link, "Quick actions", link-preview alt text, the hero floor hint and "Drag to turn"). They were written for this upgrade, not by you. */
 window.HE={
 "Pause the scrolling highlights": "עצירת הדגשים הנגללים",
 "builds games, apps and AI tools.": "בונה משחקים, אפליקציות וכלי AI.",
