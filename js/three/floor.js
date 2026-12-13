@@ -58,7 +58,7 @@ export function createFloor(stage, canvas, projects, on) {
   const scene = new Scene();
   const hemi = new HemisphereLight(0xfff6e6, 0x5b4a9e, 2.2); scene.add(hemi);
   const sun = new DirectionalLight(0xffffff, 2.0); sun.position.set(3, 7, 5); scene.add(sun);
-  sun.castShadow = true; sun.shadow.mapSize.set(2048, 1024);
+  sun.castShadow = true; sun.shadow.mapSize.set(1024, 512);
   Object.assign(sun.shadow.camera, { left: -5.5, right: 5.5, top: 3.5, bottom: -3.5, near: 1, far: 20 });
   sun.shadow.radius = 4; sun.shadow.bias = -0.0006;
   const glowA = new PointLight(0xff8fc7, 0, 7, 1.5); glowA.position.set(-1.6, 2.2, 0.6); scene.add(glowA);
@@ -309,7 +309,7 @@ export function createFloor(stage, canvas, projects, on) {
   }
 
   const view = stage.addView({
-    canvas, kind: 'custom',
+    canvas, kind: 'custom', maxDpr: 1.5, fps: 30,
     onReady: () => canvas.parentElement.classList.add('is-3d'), onFail: () => canvas.parentElement.classList.remove('is-3d'),
     custom: { scene, camera, update, theme }
   });

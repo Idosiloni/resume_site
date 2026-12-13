@@ -179,7 +179,7 @@ export function cabinet(opts = {}) {
   });
   g.add(at(m(new BoxGeometry(W, 0.24, 0.04), new MeshBasicMaterial({ map: marq }), 0.015), 0, 1.93, 0.76));
   g.add(at(m(new BoxGeometry(W + 0.2, 0.05, 0.82), C.ink, 0), 0, 2.085, 0.38));
-  g.userData.stick = stick;
+  g.userData.stick = stick; g.userData.scr = scr;
   g.userData.tick = (t) => { const b = Math.floor(t * 1.6) % 2 === 0; if (b !== g.userData.b) { g.userData.b = b; drawScreen(b); } };
   return g;
 }

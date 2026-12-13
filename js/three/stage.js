@@ -58,11 +58,18 @@ export function getStage() {
     raf = 0;
     const dt = Math.min(0.05, (t - (last || t)) / 1000); last = t;
     let any = false;
+    // a full-screen dialog (a project page, the arcade) hides the page behind it: only the views
+    // inside the open dialog are drawn, so the hero floor never renders under the arcade
+    const modal = document.querySelector('dialog[open]');
     for (const v of views) {
       if (!v.active) continue;
       any = true;
-      v.time += dt;
-      const keep = v.update(v.time, dt);
+      if (modal && !modal.contains(v.canvas)) continue;
+      // a view can ask for a lower frame rate (the hero floor runs at 30fps)
+      v.acc += dt; if (v.minDt && v.acc < v.minDt) continue;
+      const step = Math.min(0.05, v.acc); v.acc = 0;
+      v.time += step;
+      const keep = v.update(v.time, step);
       if (v.model && v.model.userData.tick) v.model.userData.tick(v.time);
       draw(v);
       if (keep === false) v.active = false; // a view can ask to stop (e.g. thumbnail settled)
@@ -85,7 +92,7 @@ export function getStage() {
     const canvas = opt.canvas;
     const v = {
       canvas, ctx: canvas.getContext('2d'), kind: opt.kind || 'spin', time: 0, ready: false, active: false,
-      onReady: opt.onReady, onFail: opt.onFail, visible: false, hover: false, wantSpin: false
+      onReady: opt.onReady, onFail: opt.onFail, visible: false, hover: false, wantSpin: false, acc: 0, minDt: opt.fps ? 1 / opt.fps - 0.004 : 0
     };
     v.scene = new Scene();
     v.hemi = new HemisphereLight(0xfff6e6, 0x5b4a9e, 2.2); v.scene.add(v.hemi);

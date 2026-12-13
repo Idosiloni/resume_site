@@ -14,7 +14,7 @@ import {
   PlaneGeometry, BoxGeometry, MeshLambertMaterial, MeshBasicMaterial, CanvasTexture, NearestFilter, SRGBColorSpace,
   RepeatWrapping, Vector2, Vector3, Raycaster
 } from '../../vendor/three.custom.js';
-import { cabinet, C, normalize, pxText, textWidth } from './models.js';
+import { cabinet, C, normalize, pxText, textWidth, PROJECT_MODELS } from './models.js';
 
 const NIGHT = '#15112b';
 const EYE = 1.62;
@@ -44,6 +44,40 @@ function lines(title) {
   if (cur) out.push(cur); return out.slice(0, 2);
 }
 
+/* ---------- cabinet screens: a real screenshot of each game, so you can tell them apart ---------- */
+// shot: { src, fx, fy, zoom } (fx/fy = the point of the image to keep in the middle of the crop), or null
+// for a screen drawn in code. Draws into a 320x206 canvas (the screen's shape) with scanlines and a
+// blinking PRESS START strip.
+function shotScreen(shot, accent, title) {
+  const w = 320, h = 206, c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d'), t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace;
+  let img = null;
+  const draw = (blink) => {
+    g.fillStyle = NIGHT; g.fillRect(0, 0, w, h);
+    if (img) {
+      const k = Math.max(w / img.naturalWidth, (h - 24) / img.naturalHeight) * (shot.zoom || 1), iw = img.naturalWidth * k, ih = img.naturalHeight * k;
+      const x = Math.min(0, Math.max(w - iw, w / 2 - iw * shot.fx)), y = Math.min(0, Math.max(h - 24 - ih, (h - 24) / 2 - ih * shot.fy));
+      g.drawImage(img, x, y, iw, ih);
+    } else if (!shot) {
+      // Game Doctor has no screenshot: a pixel "player data" screen (shapes only, no numbers)
+      g.imageSmoothingEnabled = false; g.fillStyle = '#1d2a3a'; g.fillRect(0, 0, w, h - 24);
+      pxText(g, title.toUpperCase(), 16, 14, C.lime, 2);
+      [0.95, 0.78, 0.6, 0.47, 0.38].forEach((f, i) => { g.fillStyle = [C.sky, C.sky, C.pink, C.pink, C.yellow][i]; g.fillRect(16, 44 + i * 24, Math.round((w - 120) * f), 14); });
+      g.strokeStyle = C.lime; g.lineWidth = 3; g.beginPath();
+      [[w - 92, 120], [w - 74, 120], [w - 66, 98], [w - 56, 146], [w - 46, 112], [w - 38, 120], [w - 18, 120]].forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke();
+    }
+    g.fillStyle = 'rgba(0,0,0,.14)'; for (let y = 0; y < h; y += 3) g.fillRect(0, y, w, 1);
+    g.fillStyle = NIGHT; g.fillRect(0, h - 24, w, 24); g.fillStyle = accent; g.fillRect(0, h - 25, w, 2);
+    g.imageSmoothingEnabled = false;
+    if (blink) pxText(g, 'PRESS START', Math.round((w - textWidth('PRESS START', 2)) / 2), h - 19, C.yellow, 2);
+    t.needsUpdate = true;
+  };
+  draw(true);
+  if (shot) { const im = new Image(); im.decoding = 'async'; im.onload = () => { img = im; draw(true); }; im.src = shot.src; }
+  let b = true;
+  return { tex: t, tick: (time) => { const nb = Math.floor(time * 1.6) % 2 === 0; if (nb !== b) { b = nb; draw(b); } } };
+}
+
 /* ---------- chiptune sound effects (off unless the visitor turns them on) ---------- */
 function makeSfx() {
   let ctx = null, on = false;
@@ -65,7 +99,7 @@ function makeSfx() {
   };
 }
 
-/* projects: [{ id, title, color }]
+/* projects: [{ id, title, color, shot: { src, fx, fy } | null }]
    ui: { door: element shown over the door while outside, start: element shown over the current
          cabinet, onPick(i, open), onState('outside'|'walking'|'inside'), onArrive(i) } */
 export function createArcade(stage, canvas, projects, ui) {
@@ -78,9 +112,7 @@ export function createArcade(stage, canvas, projects, ui) {
   /* ----- lights ----- */
   const hemi = new HemisphereLight(0xb9a8ff, 0x15112b, 0.75); scene.add(hemi);
   const sun = new DirectionalLight(0xffe6f2, 0.45); sun.position.set(3, 12, 4); scene.add(sun, sun.target);
-  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
-  Object.assign(sun.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10, near: 1, far: 30 });
-  sun.shadow.radius = 4; sun.shadow.bias = -0.0006;
+  // only the spotlight casts shadows: one shadow map keeps the full-screen view smooth
   const spot = new SpotLight(0xfff1d8, 260, 16, 0.38, 0.5, 1); spot.castShadow = true; spot.shadow.mapSize.set(1024, 1024);
   scene.add(spot, spot.target);
   const fillA = new PointLight(0xff8fc7, 16, 16, 1.2); fillA.position.set(-6, 4, 0);
@@ -158,7 +190,13 @@ export function createArcade(stage, canvas, projects, ui) {
     const holder = new Group(); holder.add(cab);
     holder.position.set(Math.sin(a) * R, 0, -Math.cos(a) * R + R - 4);
     holder.lookAt(0, 0, R - 4 + 4);
-    holder.userData.index = i; holder.userData.tick = cab.userData.tick;
+    // the screen shows the game itself, and the project's own model stands on top as a topper
+    const scr = shotScreen(p.shot, p.color, p.title), inner = cab.children[0];
+    inner.userData.scr.material.map = scr.tex; inner.userData.scr.material.needsUpdate = true;
+    const topper = PROJECT_MODELS[p.id] ? normalize(PROJECT_MODELS[p.id](), 0.66) : null;
+    if (topper) { topper.position.set(0, 2.14, 0); topper.rotation.y = 0.5; holder.add(topper); }
+    holder.userData.topper = topper;
+    holder.userData.index = i; holder.userData.tick = (t) => { scr.tick(t); topper && topper.userData.tick && topper.userData.tick(t); };
     scene.add(holder); cabs.push(holder);
   });
 
@@ -168,8 +206,8 @@ export function createArcade(stage, canvas, projects, ui) {
     const h = cabs[i], dir = new Vector3(0, 0, 1).applyQuaternion(h.quaternion);
     // portrait screens step back so the whole cabinet fits; the HUD card sits at the bottom, so
     // the camera aims a little low and the cabinet sits higher on the screen
-    const dist = aspect < 1 ? Math.min(7.6, 4.2 / Math.max(0.55, aspect)) : 5.7;
-    return { pos: h.position.clone().add(dir.clone().multiplyScalar(dist)).setY(EYE), look: h.position.clone().add(new Vector3(0, aspect < 1 ? 0.45 : 0.75, 0)) };
+    const dist = aspect < 1 ? Math.min(7.6, 4.2 / Math.max(0.55, aspect)) : 5.0;
+    return { pos: h.position.clone().add(dir.clone().multiplyScalar(dist)).setY(EYE), look: h.position.clone().add(new Vector3(0, aspect < 1 ? 0.75 : 1.35, 0)) };
   };
   const OUT = () => ({ pos: new Vector3(0, EYE, aspect < 1 ? 17.5 : 15.2), look: new Vector3(0, aspect < 1 ? 2.2 : 2.45, ZF) });
   const cam = { pos: new Vector3(), look: new Vector3() };
@@ -247,16 +285,21 @@ export function createArcade(stage, canvas, projects, ui) {
     spot.target.position.lerp(tmp.set(target.x, 1.0, target.z), Math.min(1, dt * 5));
     spot.position.set(spot.target.position.x, 7.5, spot.target.position.z + 2.5);
     neonGlow.intensity = 22 + Math.sin(t * 9) * (Math.sin(t * 0.7) > 0.93 ? 10 : 0); // the odd neon flicker
-    cabs.forEach((c, i) => { c.userData.tick && c.userData.tick(t + i * 0.37); c.children[0].position.y = i === cur && state === 'inside' ? Math.sin(t * 2) * 0.04 + 0.05 : 0; });
+    cabs.forEach((c, i) => {
+      c.userData.tick(t + i * 0.37);
+      const on = i === cur && state === 'inside';
+      c.children[0].position.y = on ? Math.sin(t * 2) * 0.04 + 0.05 : 0;
+      const tp = c.userData.topper; if (tp) { tp.rotation.y += dt * (on ? 1.4 : 0.35); tp.position.y = 2.14 + (on ? 0.12 + Math.sin(t * 2.4) * 0.06 : 0); }
+    });
     camera.aspect = aspect; camera.updateProjectionMatrix();
     pin(ui.door, doorPin, state === 'outside' && !move);
-    cabs[cur].localToWorld(cabPin.set(0, 2.3, 0.3));
+    cabs[cur].localToWorld(cabPin.set(0, 3.0, 0.3));
     pin(ui.start, cabPin, state === 'inside' && !move);
     return true;
   }
 
   const view = stage.addView({
-    canvas, kind: 'custom', maxDpr: 1.5,
+    canvas, kind: 'custom', maxDpr: 1.25,
     onReady: () => { canvas.parentElement.classList.add('is-3d'); setState(state); },
     onFail: () => canvas.parentElement.classList.remove('is-3d'),
     custom: { scene, camera, update, theme() {} } // always night in here, whatever the page theme

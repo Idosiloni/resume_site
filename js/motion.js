@@ -91,8 +91,9 @@
     const ctx = canvas.getContext('2d');
     let w = 0, h = 0, dpr = 1, stars = [], raf = 0, running = false, last = 0;
     const N = () => Math.round(Math.min(70, (w * h) / 16000));
+    const night = canvas.hasAttribute('data-night'); // on a night-time background: light stars, a bit brighter
     function color() {
-      const dark = root.dataset.theme === 'dark';
+      const dark = night || root.dataset.theme === 'dark';
       return dark ? ['255,243,218', '182,242,60', '98,200,255'] : ['27,22,51', '139,92,246', '255,90,54'];
     }
     function resize() {
@@ -116,7 +117,7 @@
         s.y -= s.v * dt; s.x += s.v * 0.35 * dt; s.p += dt * 0.8;
         if (s.y < -4) { s.y = h + 4; s.x = Math.random() * w; }
         if (s.x > w + 4) s.x = -4;
-        const a = (s.c ? 0.16 : 0.12) * (0.55 + 0.45 * Math.sin(s.p));
+        const a = (s.c ? 0.16 : 0.12) * (night ? 3 : 1) * (0.55 + 0.45 * Math.sin(s.p));
         ctx.fillStyle = `rgba(${cols[s.c]},${a.toFixed(3)})`;
         // snap to whole CSS pixels so the stars stay crisp "pixels"
         ctx.fillRect(Math.round(s.x), Math.round(s.y), s.s, s.s);
