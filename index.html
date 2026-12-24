@@ -601,7 +601,7 @@ html[lang=he] .cnav small{text-transform:none}
     <div class="cta2"><button class="tlink" id="reelBtn" type="button">Watch the reel</button><a class="tlink" href="#arcade">Enter the arcade</a></div>
   </div>
   <div class="floor" id="floor" aria-hidden="true">
-    <picture><source media="(max-width:700px)" srcset="assets/3d/floor-narrow.webp?v=3" width="680" height="620"><img src="assets/3d/floor.webp?v=3" alt="" width="1600" height="552" decoding="async" fetchpriority="low"></picture>
+    <picture><source media="(max-width:700px)" srcset="assets/3d/floor-narrow.webp?v=4" width="680" height="620"><img src="assets/3d/floor.webp?v=4" alt="" width="1600" height="552" decoding="async" fetchpriority="low"></picture>
     <canvas></canvas><span class="floor-tip" hidden></span><span class="floor-hint">Pick a prize: each one opens a project</span>
   </div>
 </div></div></section>
@@ -791,7 +791,7 @@ html[lang=he] .cnav small{text-transform:none}
 <script src="js/motion.js?v=3"></script>
 <script src="i18n.js?v=20"></script>
 <script src="js/knowledge.js?v=2"></script>
-<script src="js/extra.js?v=1"></script>
+<script src="js/extra.js?v=2"></script>
 <script>
 /* ---------- editable data ---------- */
 const TICK=["Operations shift lead","Outstanding Soldier 2023","Roblox developer","Unity","Claude Code","MCP + skills","10 units cyber & CS","Hebrew + English","Firebase","Supabase","Next.js","Luau","Python","Ships games","Learns tools fast"];
@@ -1041,7 +1041,7 @@ let stageP=null;
 const stage3D=()=>stageP||(stageP=import('./js/three/stage.js').then(m=>m.getStage()).catch(()=>null));
 function mount3D(box,model,kind){return stage3D().then(st=>st&&st.addView({canvas:box.querySelector('canvas'),model,kind,onReady:()=>box.classList.add('is-3d'),onFail:()=>box.classList.remove('is-3d')}))}
 // hero arcade floor: hover a prize to name it, click to open it; click the cabinet for #arcade
-const ARC_COL={fts:'#ffd24a',ltt:'#ff8fc7',stf:'#b6f23c',fam:'#62c8ff',chess:'#ff5a36',surf:'#2dd4bf',nf:'#4ade80',doc:'#8b5cf6',trip:'#38bdf8'};
+const ARC_COL={fts:'#ffd24a',ltt:'#ff8fc7',stf:'#b6f23c',fam:'#62c8ff',chess:'#ff5a36',surf:'#2dd4bf',nf:'#4ade80',doc:'#8b5cf6',trip:'#38bdf8',gyw:'#ff8fc7'};
 function mountFloor(){const box=$('#floor'),tip=box.querySelector('.floor-tip');
  stage3D().then(st=>st&&import('./js/three/floor.js').then(m=>m.createFloor(st,box.querySelector('canvas'),[6,4,2,0,1,3,5,7].map(i=>MAIN[i]).filter(Boolean).map(p=>({id:p.id,color:ARC_COL[p.id]})),{
   pick:id=>{lastBtn=null;fromFloor=true;location.hash=SLUG[id]},
@@ -1140,7 +1140,7 @@ document.addEventListener('keydown',e=>{const k=e.key.length===1?e.key.toLowerCa
 achDraw();
 /* ---------- reel ---------- */
 const reel=$('#reel'),rStage=$('#rStage'),rBar=$('#rBar'),rPlay=$('#rPlay');
-const RCOL={ltt:'#ff8fc7',fts:'#ffd24a',fam:'#62c8ff',stf:'#b6f23c',chess:'#ff5a36',doc:'#8b5cf6',surf:'#2dd4bf',nf:'#4ade80',trip:'#38bdf8'};
+const RCOL={ltt:'#ff8fc7',fts:'#ffd24a',fam:'#62c8ff',stf:'#b6f23c',chess:'#ff5a36',doc:'#8b5cf6',surf:'#2dd4bf',nf:'#4ade80',trip:'#38bdf8',gyw:'#ff8fc7'};
 const RH={intro:'מראש משמרת תפעול לבונה משחקים ואפליקציות',outro:'בואו נבנה משהו.',ctl:['הקודם','הבא','סגור','נגן','השהה'],label:'סרטון היכרות'};
 const RMS=3400;let ri=0,rt=null,rOn=true,rs=[];
 function reelScenes(){

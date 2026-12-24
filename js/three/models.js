@@ -414,6 +414,40 @@ export function playerOne() {
 
 
 
+// A pool deck where the same wave grows from small to huge, with a surfer on the big one
+function growingWave() {
+  const g = new Group(), out = new Group(); out.add(g); g.rotation.y = Math.PI; // the open side of the waves faces the viewer
+  const water = tex(16, 16, (c, w, h) => { c.fillStyle = '#35b6ff'; c.fillRect(0, 0, w, h); c.fillStyle = '#a6e6ff'; for (let y = 1; y < h; y += 5) for (let x = (y % 2) * 3; x < w; x += 7) c.fillRect(x, y, 3, 1); });
+  const wm = new MeshLambertMaterial({ map: water, flatShading: true });
+  const tiles = checker('#fff3da', '#ff8fc7', 10);
+  g.add(at(m(new BoxGeometry(2.5, 0.16, 1.5), new MeshLambertMaterial({ map: tiles, flatShading: true }), 0.02), 0, 0.08, 0));
+  g.add(at(m(new BoxGeometry(2.24, 0.1, 1.14), wm, 0.012), 0, 0.18, 0));
+  const curl = () => {
+    const s = new Shape();
+    [[-0.6, 0], [0.7, 0], [0.6, 0.3], [0.45, 0.62], [0.22, 0.86], [-0.05, 0.95], [-0.3, 0.88], [-0.46, 0.7], [-0.4, 0.58], [-0.25, 0.64], [-0.1, 0.6], [0.0, 0.45], [-0.08, 0.26], [-0.35, 0.1]]
+      .forEach(([x, y], i) => i ? s.lineTo(x, y) : s.moveTo(x, y));
+    const e = new ExtrudeGeometry(s, { depth: 0.9, bevelEnabled: false }); e.translate(0, 0, -0.45); return e;
+  };
+  const waves = [[-0.88, 0.36], [-0.3, 0.68], [0.58, 1.15]].map(([x, k]) => {
+    const w = new Group(); w.position.set(x, 0.2, 0); w.scale.set(k * 0.86, k, 1); w.userData.k = k;
+    w.add(m(curl(), wm, 0.02));
+    [[-0.44, 0.72, 0.28], [-0.34, 0.9, -0.12], [-0.12, 0.98, 0.16]].forEach(([fx, fy, fz]) => w.add(at(m(new IcosahedronGeometry(0.1, 0), C.card, 0.012), fx, fy, fz)));
+    g.add(w); return w;
+  });
+  // the surfer: Player One on a yellow board, riding the crest of the big wave
+  const rider = new Group(); at(rider, 0.55, 1.3, 0.05, 0, 0.2, 0.18); g.add(rider);
+  const bgeo = new SphereGeometry(0.5, 10, 6); bgeo.scale(1.0, 0.07, 0.3);
+  rider.add(at(m(bgeo, C.yellow, 0.016), 0, 0, 0));
+  const p = playerOne(); p.scale.setScalar(0.58); at(p, 0, 0.04, 0, 0, 0.9 + Math.PI, 0); p.userData.arms[0].rotation.z = -1.2; p.userData.arms[1].rotation.z = 1.2; rider.add(p);
+  // a coin over the small wave: riding pays
+  const coin = at(m(new CylinderGeometry(0.15, 0.15, 0.05, 12), C.yellow, 0.016), -0.86, 0.92, 0.1, Math.PI / 2, 0, 0.4); g.add(coin);
+  out.userData.tick = (t) => {
+    rider.position.y = 1.3 + Math.sin(t * 2.1) * 0.05; rider.rotation.z = 0.16 + Math.sin(t * 2.1 + 1) * 0.08;
+    waves.forEach((w, i) => { w.scale.y = w.userData.k * (1 + Math.sin(t * 2.1 - i * 0.9) * 0.05); });
+    coin.rotation.z = t * 2; coin.position.y = 0.92 + Math.sin(t * 2.6) * 0.05;
+  };
+  return out;
+}
 // Trip Helper: a packed suitcase with a map pin on top and a paper plane going round it
 function suitcase() {
   const g = new Group();
@@ -448,7 +482,7 @@ function suitcase() {
 export const PROJECT_MODELS = {
   fts: chest, ltt: ticketMachine, stf: wingedWheel, fam: shoppingCart,
   chess: chessKing, surf: surfWave, nf: ballGoal, doc: cartridgeDoc,
-  trip: suitcase
+  gyw: growingWave, trip: suitcase
 };
 export const BUILDERS = { cabinet, ...PROJECT_MODELS };
 // building blocks for other scenes (the hero floor)
