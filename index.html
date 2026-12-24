@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fff3da">
 <script>document.documentElement.classList.add("js");try{if(localStorage.getItem("theme")==="dark"){document.documentElement.dataset.theme="dark";document.querySelector('meta[name=theme-color]').content="#15112b"}}catch(e){}</script>
-<title>Ido Siloni — Player One</title>
+<title>Ido Siloni, game and app developer</title>
 <meta name="description" content="Ido Siloni: Air Force operations shift lead turned game and app builder. Three Roblox games, a Unity game, three web apps and an AI tool, built with Claude Code as co-pilot.">
 <link rel="canonical" href="https://ido-siloni.vercel.app/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Ido Siloni — Player One">
+<meta property="og:title" content="Ido Siloni, game and app developer">
 <meta property="og:description" content="Former Air Force operations shift lead, now building games, apps and AI tools with Claude Code as co-pilot. Pick a cartridge.">
 <meta property="og:url" content="https://ido-siloni.vercel.app/">
 <meta property="og:image" content="https://ido-siloni.vercel.app/og.png?v=4">
@@ -18,7 +18,7 @@
 <meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="he_IL">
 <meta property="og:site_name" content="Ido Siloni">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Ido Siloni — Player One">
+<meta name="twitter:title" content="Ido Siloni, game and app developer">
 <meta name="twitter:image" content="https://ido-siloni.vercel.app/og.png?v=4">
 <!-- Hebrew: ?lang=he opens the page in Hebrew. Link previews read these static English tags;
      the script swaps them (and og-he.png) once the page is in Hebrew. -->
@@ -26,9 +26,13 @@
 <link rel="alternate" hreflang="he" href="https://ido-siloni.vercel.app/?lang=he">
 <link rel="alternate" hreflang="x-default" href="https://ido-siloni.vercel.app/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff5a36'/%3E%3Ctext x='7' y='23' font-family='sans-serif' font-size='17' font-weight='800' fill='%231b1633'%3EIS%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=Heebo:wght@500;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=Heebo:wght@500;700;800&display=swap"></noscript>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/bricolage.woff2" crossorigin>
 <style>
+/* fonts are served from this site (assets/fonts, SIL Open Font License), so no other server is needed to draw the text */
+@font-face{font-family:"Bricolage Grotesque";src:url(assets/fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Heebo;src:url(assets/fonts/heebo-hebrew.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"DM Mono";src:url(assets/fonts/dm-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Mono";src:url(assets/fonts/dm-mono-500.woff2) format("woff2");font-weight:500;font-display:swap}
 :root{--ease-out:cubic-bezier(.2,.8,.2,1);--ease-io:cubic-bezier(.65,0,.35,1);--dur-fast:.15s;--dur-med:.35s;--dur-slow:.6s;--rise:14px;--stagger:60ms;color-scheme:light;--paper:#fff3da;--ink:#1b1633;--fg:#1b1633;--line:#1b1633;--shc:#1b1633;--chip:#1b1633;--chip-fg:#fff3da;--dot:rgba(27,22,51,.12);--dash:#ddd;--grid:rgba(27,22,51,.14);--track:#fff;--hl:#b6f23c;--mut2:#3b3558;--card:#fffaf0;--red:#ff5a36;--lime:#b6f23c;--sky:#62c8ff;--vio:#8b5cf6;--pink:#ff8fc7;--mut:#5a5372;--bd:3px solid var(--line);--sh:5px 5px 0 var(--shc)}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
@@ -58,12 +62,12 @@ main:focus{outline:none}
 @view-transition{navigation:auto}
 html.no-motion *,html.no-motion *::before,html.no-motion *::after{animation:none!important;transition:none!important}
 /* shared hover/focus lift for cards */
-.cart,.num,.step,.ex,.lvl,.slot{transition:transform var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out)}
-@media(hover:hover){.num:hover,.step:hover,.ex:hover,.lvl:hover,.slot:hover{transform:translate(-2px,-4px);box-shadow:7px 9px 0 var(--rc,var(--shc))}}
-.cart:hover,.cart:focus-visible{transform:translate(-3px,-6px);box-shadow:9px 12px 0 var(--shc)}
+.cart,.num,.step,.lvl{transition:transform var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out)}
+@media(hover:hover){.num:hover,.step:hover,.lvl:hover{transform:translate(-2px,-4px);box-shadow:7px 9px 0 var(--rc,var(--shc))}}
+.cart:hover,.cart:focus-within{transform:translate(-3px,-6px);box-shadow:9px 12px 0 var(--shc)}
 .cart .go i{transition:transform var(--dur-fast) var(--ease-out)}
-.cart:hover .go i,.cart:focus-visible .go i{transform:translateX(6px)}
-html[dir=rtl] .cart:hover .go i,html[dir=rtl] .cart:focus-visible .go i{transform:translateX(-6px)}
+.cart:hover .go i,.cart:focus-within .go i{transform:translateX(6px)}
+html[dir=rtl] .cart:hover .go i,html[dir=rtl] .cart:focus-within .go i{transform:translateX(-6px)}
 /* dialogs: CSS fade fallback when View Transitions are unavailable */
 @keyframes dlgIn{from{opacity:0;transform:translateY(var(--rise)) scale(.985)}}
 @keyframes fadeIn{from{opacity:0}}
@@ -108,6 +112,7 @@ html.no-motion .hero .stars{display:none}
 .ts .proofline a{color:#fff3da;text-decoration-color:#ff8fc7}
 .ts-foot{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;padding:22px 18px 0}
 .ts-foot .cta,.ts-foot .cta2{justify-content:center;margin:0}
+.tlink{all:unset;cursor:pointer;box-sizing:border-box;min-height:44px;display:inline-flex;align-items:center;padding:0 6px;font:700 16px "Bricolage Grotesque",Heebo,sans-serif;color:#fff3da;text-decoration:underline;text-decoration-color:#ff8fc7;text-decoration-thickness:2px;text-underline-offset:5px}.tlink:hover{text-decoration-thickness:4px}.tlink:focus-visible{outline:3px solid #ff8fc7;outline-offset:2px;border-radius:6px}.ts-foot .cta2{gap:8px 22px}
 .ts .btn2{color:#fff3da;border-color:#d4ccee}.ts .btn2:hover{background:#2b1f5a}.ts .btn2:focus-visible{outline-color:#ff8fc7}
 .ts .btn2.go{background:#ffd24a;color:#1b1633;border:2px solid #1b1633;box-shadow:3px 3px 0 #ff8fc7}
 .ts .btn{--shc:#8b5cf6}.ts .btn:focus-visible{outline-color:#ff8fc7}
@@ -182,9 +187,9 @@ html[dir=rtl] .floor-hint{transform:translateX(50%)}.floor.is-3d .floor-hint{opa
 .num span{font:500 12px "DM Mono",Heebo,monospace}
 
 /* cartridges */
-.shelf{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.shelf{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px}.shelf>*{grid-column:span 3}.shelf>.small{grid-column:span 2}.shelf>.feat{grid-column:1/-1}
 .cart{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:var(--cc,var(--card));border:var(--bd);border-radius:22px 22px 14px 14px;box-shadow:var(--sh);overflow:hidden;position:relative}
-.cart:focus-visible{outline:3px solid var(--vio);outline-offset:4px}
+.cart:has(.open:focus-visible){outline:3px solid var(--vio);outline-offset:4px}.cart .open{color:inherit;text-decoration:none;outline:none}.cart .open::after{content:"";position:absolute;inset:0;z-index:1}
 .cart .art{height:240px;border-bottom:var(--bd);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .cart .art img.cov{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cart .grip{position:absolute;left:50%;top:-1px;transform:translateX(-50%);width:90px;height:14px;background:var(--line);border-radius:0 0 12px 12px;z-index:2}
@@ -200,12 +205,24 @@ html[dir=rtl] .floor-hint{transform:translateX(50%)}.floor.is-3d .floor-hint{opa
 .art.ltt img.ic{position:absolute;width:74px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4));animation:fl 5s ease-in-out infinite}
 @keyframes fl{50%{transform:translateY(-12px) rotate(5deg)}}
 .art.stf{background:linear-gradient(180deg,#58b9ff,#bfe8ff 70%,#fff3da)}
-.art.stf .big{font-size:120px;font-weight:800;letter-spacing:-.06em;color:var(--ink);-webkit-text-stroke:0;text-shadow:5px 5px 0 var(--lime);position:relative;z-index:1}
-.art.stf .cl{position:absolute;background:#fff;border:3px solid var(--line);border-radius:99px;height:34px;animation:drift 14s linear infinite}
-@keyframes drift{from{transform:translateX(-140px)}to{transform:translateX(560px)}}
-.art.chess{background:repeating-conic-gradient(#b58863 0 25%,#f0d9b5 0 50%) 0 0/60px 60px}
-.art.chess .cb{position:absolute;inset:0}
-.art.chess img{position:absolute;width:82px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4));animation:fl 5s ease-in-out infinite}
+.cart .art img.top{object-position:50% 0}
+.cart .pf{display:flex;gap:10px;align-items:baseline;font-weight:700;color:var(--fg);margin:-4px 0 16px}
+.cart .pf::before{content:""/"";flex:none;width:11px;height:11px;border:2px solid var(--line);border-radius:3px;background:var(--lime)}
+.cart .meta{flex:1;display:flex;flex-direction:column}.cart .acts{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
+.cart .ext{position:relative;z-index:2;display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:15px;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px;border-radius:8px}
+.cart .ext:hover{text-decoration-thickness:4px}
+.small .art{height:180px}.small h3{font-size:25px}
+/* the featured project: real screens of the game on one side, its numbers on the other */
+.feat .meta{padding:24px 26px}.feat h3{font-size:clamp(34px,4.4vw,52px)}.feat .meta>p{font-size:18px;margin:12px 0 18px}
+.feat .strip{position:absolute;inset:auto 0 0 0;height:27%;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:var(--line);border-top:var(--bd)}
+.feat .strip img{width:100%;height:100%;object-fit:cover;display:block;min-height:0}
+.cart.feat .art img.cov{height:73%}
+.cart.feat .thumb{bottom:calc(27% + 14px)}
+.fstats{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:10px}
+.fstats li{display:grid;grid-template-columns:minmax(104px,auto) 1fr;gap:14px;align-items:center;border-top:2px dashed var(--dash);padding-top:10px}
+.fstats b{font-size:34px;line-height:1;font-weight:800;letter-spacing:-.04em;white-space:nowrap}.fstats span{font-size:16px;line-height:1.3;color:var(--mut2)}
+@media(min-width:861px){.cart.feat{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}.cart.feat .art{height:auto;min-height:470px;border-bottom:0;border-inline-end:var(--bd)}.feat .grip{left:29.5%}html[dir=rtl] .feat .grip{left:70.5%}}
+@media(max-width:860px){.cart.feat .art{height:300px}}
 .art.fam{background:#f4efe6}
 .mini{color:#1b1633;background:#fff;border:3px solid var(--line);border-radius:18px;width:min(250px,76%);padding:14px 16px;direction:rtl;text-align:right;font:700 14px Heebo,sans-serif;box-shadow:4px 4px 0 var(--shc)}
 .mini h4{font:800 16px Heebo;margin-bottom:6px;display:flex;justify-content:space-between}
@@ -219,16 +236,18 @@ html[dir=rtl] .floor-hint{transform:translateX(50%)}.floor.is-3d .floor-hint{opa
 .cs .live{display:flex;gap:12px;flex-wrap:wrap}
 .mini .sec{font-size:11px;background:var(--lime);border:2px solid var(--line);border-radius:6px;padding:0 6px;margin-inline-start:auto}
 
-/* inventory */
-.inv{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:16px}
-.slot{background:var(--card);border:var(--bd);border-radius:18px;padding:16px;position:relative;box-shadow:4px 4px 0 var(--rc,var(--shc))}
-.slot .ic{color:var(--ink);width:46px;height:46px;border:2px solid var(--line);border-radius:12px;display:grid;place-items:center;font:800 18px "Bricolage Grotesque";background:var(--rc);margin-bottom:10px}
-.slot b{display:block;font-size:17px;letter-spacing:-.02em;line-height:1.1}
-.slot span{font:500 12px "DM Mono",Heebo,monospace;color:var(--mut);display:block;margin-top:4px}
-.slot em{color:var(--ink);position:absolute;inset-inline-end:10px;top:10px;font:500 10px "DM Mono",Heebo,monospace;font-style:normal;text-transform:uppercase;letter-spacing:.08em;border:2px solid var(--line);border-radius:6px;padding:0 6px;background:var(--rc)}
+/* tools, grouped */
+.inv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.tg{padding:20px 22px 12px;background:var(--card);border:var(--bd);border-radius:20px;box-shadow:var(--sh)}
+.tg h3{font-size:22px;letter-spacing:-.02em;line-height:1.1;margin-bottom:8px}
+.tg ul{list-style:none;padding:0}.tg li{display:flex;gap:14px;align-items:center;padding:9px 0;border-top:2px dashed var(--dash)}
+.tg .ic{flex:none;width:40px;height:40px;display:grid;place-items:center;border:2px solid var(--line);border-radius:11px;background:var(--rc);color:var(--ink);font-weight:800;font-size:16px}
+.tg .tx{line-height:1.3}.tg b{font-size:17px;letter-spacing:-.01em}.tg .ds{display:block;font-size:15px;color:var(--mut)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:-22px 0 24px;font-size:15px;color:var(--mut)}
+.legend strong{background:var(--rc);color:#1b1633;border:2px solid #1b1633;border-radius:7px;padding:1px 9px;font-size:14px}
+@media(max-width:760px){.inv{grid-template-columns:1fr}}
 .lang{all:unset;cursor:pointer;box-sizing:border-box;color:var(--ink);font:800 15px "Bricolage Grotesque",Heebo,sans-serif;background:var(--lime);border:2px solid var(--line);border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;box-shadow:3px 3px 0 var(--shc);white-space:nowrap}.lang:focus-visible{outline:3px solid var(--vio);outline-offset:3px}
-html[lang=he] *{letter-spacing:normal!important}.num b,.cstats b{direction:ltr;unicode-bidi:isolate}html[dir=rtl] .num b,html[dir=rtl] .cstats b{text-align:right}html[lang=he] h1 .nm{line-height:1}html[lang=he] .kick,html[lang=he] .ex h4,html[lang=he] .cs h4{text-transform:none}
-.legend{font:500 12px "DM Mono",Heebo,monospace;margin-top:16px;color:var(--mut)}
+html[lang=he] *{letter-spacing:normal!important}.num b,.cstats b{direction:ltr;unicode-bidi:isolate}html[dir=rtl] .num b,html[dir=rtl] .cstats b{text-align:right}html[lang=he] h1 .nm{line-height:1}html[lang=he] .kick,html[lang=he] .cs h4{text-transform:none}
 
 .learn{margin-top:56px}.learn h3{font-size:clamp(26px,3.6vw,40px);letter-spacing:-.03em;margin-bottom:18px;font-weight:800}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -236,7 +255,6 @@ html[lang=he] *{letter-spacing:normal!important}.num b,.cstats b{direction:ltr;u
 .step b{color:var(--ink);display:grid;place-items:center;width:36px;height:36px;border:var(--bd);border-radius:50%;background:var(--lime);font-weight:800;margin-bottom:10px}
 .step:nth-child(2) b{background:var(--sky)}.step:nth-child(3) b{background:var(--pink)}
 .step h4{font-size:19px;letter-spacing:-.02em;line-height:1.15;margin-bottom:6px}.step p{color:var(--mut);font-size:15px}
-.proof{color:var(--ink);margin-top:18px;font-weight:700;font-size:17px;background:var(--lime);border:var(--bd);border-radius:14px;padding:12px 16px;display:inline-block;box-shadow:4px 4px 0 var(--shc)}
 /* quest path */
 .path{position:relative;display:grid;gap:30px;padding-inline-start:64px}
 .path::before{content:"";position:absolute;inset-inline-start:23px;top:8px;bottom:8px;width:0;border-inline-start:4px dashed var(--line)}
@@ -251,10 +269,6 @@ html[lang=he] *{letter-spacing:normal!important}.num b,.cstats b{direction:ltr;u
 .ach{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .ach span{color:var(--ink);display:inline-flex;align-items:center;gap:8px;font:500 13px "DM Mono",Heebo,monospace;background:var(--lime);border:2px solid var(--line);border-radius:99px;padding-block:5px;padding-inline:8px 13px}
 .ach svg{width:22px;height:22px}
-.extras{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
-.ex{background:var(--card);border:var(--bd);border-radius:18px;padding:18px;box-shadow:4px 4px 0 var(--shc)}
-.ex h4{font-size:15px;font-family:"DM Mono",Heebo,monospace;font-weight:500;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
-.ex p{font-size:17px;line-height:1.35}
 
 /* contact */
 .contact .box{background:#6d28d9;color:#fff;border:var(--bd);border-radius:34px;box-shadow:10px 10px 0 var(--shc);padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:48px;position:relative;overflow:hidden}
@@ -273,7 +287,8 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--red);box
 .fstat a{font-weight:700}.fstat button{all:unset;cursor:pointer;margin-top:8px;display:inline-block;font:700 14px "Bricolage Grotesque",Heebo,sans-serif;border:2px solid var(--line);border-radius:10px;padding:4px 12px;background:var(--lime);color:var(--ink)}.fstat button:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
 input,textarea{font:500 16px "Bricolage Grotesque";padding:14px 16px;border:var(--bd);border-radius:14px;background:var(--card);color:var(--fg);width:100%}
 textarea{min-height:120px;resize:vertical}
-.mail{display:inline-block;margin-top:16px;font-weight:800;font-size:20px;color:var(--ink);background:var(--lime);border:var(--bd);border-radius:12px;padding:8px 14px;text-decoration:none;box-shadow:4px 4px 0 var(--shc)}
+.mailrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}.mcopy{all:unset;cursor:pointer;box-sizing:border-box;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:2px solid #fff;border-radius:12px;font:700 15px "Bricolage Grotesque",Heebo,sans-serif;color:#fff}.mcopy:hover{background:#fff;color:#6d28d9}.mcopy:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.mail{display:inline-block;font-weight:800;font-size:20px;color:var(--ink);background:var(--lime);border:var(--bd);border-radius:12px;padding:8px 14px;text-decoration:none;box-shadow:4px 4px 0 var(--shc)}
 footer{padding:40px 0 60px;text-align:center;font:500 13px "DM Mono",Heebo,monospace;color:var(--mut)}
 
 /* dialog */
@@ -455,10 +470,9 @@ html.no-ach .achb,html.no-ach #achp,html.no-ach .xp{display:none!important}
 html[data-theme=dark]{color-scheme:dark;--paper:#15112b;--card:#221c46;--fg:#fff3da;--line:#f1e5c8;--shc:#6a4fd8;--chip:#fff3da;--chip-fg:#1b1633;--dot:rgba(255,243,218,.09);--dash:#3a3266;--grid:rgba(255,243,218,.16);--track:#2f2760;--hl:rgba(182,242,60,.4);--mut:#b9b0da;--mut2:#d4ccee}
 html[data-theme=dark] .contact .box{box-shadow:10px 10px 0 #0c0919}
 html[data-theme=dark] .idc,html[data-theme=dark] .cart{--shc:#6a4fd8}
-html[data-theme=dark] .legend strong{color:#1b1633}
-.legend strong{color:#1b1633}
+
 html[data-theme=dark] dialog::backdrop{background:rgba(8,5,22,.78)}
-html[data-theme=dark] .cs .tags span,html[data-theme=dark] .slot{color:var(--fg)}
+html[data-theme=dark] .cs .tags span{color:var(--fg)}
 
 /* HUD controls */
 .ibtn{all:unset;cursor:pointer;box-sizing:border-box;width:44px;height:44px;flex:none;display:inline-grid;place-items:center;background:var(--card);color:var(--fg);border:2px solid var(--line);border-radius:10px;box-shadow:3px 3px 0 var(--shc);transition:transform .12s,box-shadow .12s}
@@ -478,9 +492,9 @@ html[data-theme=dark] .cs .tags span,html[data-theme=dark] .slot{color:var(--fg)
 .cart .thumb img,.cart .thumb canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .cart .thumb canvas{opacity:0}.cart .thumb.is-3d canvas{opacity:1}.cart .thumb.is-3d img{opacity:0}
 .cart .thumb img{transition:transform var(--dur-med) var(--ease-out)}
-.cart:hover .thumb,.cart:focus-visible .thumb{transform:translateY(-3px) rotate(-3deg)}
+.cart:hover .thumb,.cart:focus-within .thumb{transform:translateY(-3px) rotate(-3deg)}
 /* without live 3D, the still gets a CSS 3D tilt instead of a spin */
-.cart:hover .thumb:not(.is-3d) img,.cart:focus-visible .thumb:not(.is-3d) img{transform:perspective(260px) rotateY(-22deg) scale(1.05)}
+.cart:hover .thumb:not(.is-3d) img,.cart:focus-within .thumb:not(.is-3d) img{transform:perspective(260px) rotateY(-22deg) scale(1.05)}
 @media(max-width:560px){.cart .thumb{width:84px;border-radius:14px}}
 .cart .livep{position:absolute;top:14px;inset-inline-end:12px;z-index:2;font:500 11px "DM Mono",Heebo,monospace;letter-spacing:.08em;background:var(--lime);color:var(--ink);border:2px solid var(--line);border-radius:99px;padding:1px 9px}
 .cart .livep::first-letter{color:var(--red)}
@@ -503,11 +517,12 @@ html[lang=he] .cnav small{text-transform:none}
  #ach{margin-inline-start:auto}.hud .wrap{gap:10px}.hud .name{font-size:17px}
 }
 @media(max-width:860px){
- .about .wrap,.shelf,.steps,.contact .box,.cs .two,.extras{grid-template-columns:1fr}
+ .shelf>*,.shelf>.small{grid-column:1/-1}
+ .about .wrap,.steps,.contact .box,.cs .two{grid-template-columns:1fr}
  .hero-side{justify-items:start}
  section{padding:60px 0}.contact .box{padding:30px 22px}
  .path{padding-inline-start:50px}.lvl .node{inset-inline-start:-50px;width:40px;height:40px}.path::before{inset-inline-start:18px}
- .lvl{padding:20px}.cart .art{height:200px}
+ .lvl{padding:20px}.cart .art{height:200px}.small .art{height:150px}
 }
 @media(max-width:560px){
  .hero-side{justify-items:center}
@@ -517,7 +532,7 @@ html[lang=he] .cnav small{text-transform:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <link rel="icon" href="favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ido Siloni","url":"https://ido-siloni.vercel.app/","image":"https://ido-siloni.vercel.app/assets/photo.jpg","jobTitle":"Game and app builder","description":"Former Air Force operations shift lead, now building games, apps and AI tools with Claude Code as co-pilot.","address":{"@type":"PostalAddress","addressLocality":"Hod HaSharon","addressCountry":"IL"},"knowsLanguage":["he","en"],"knowsAbout":["Roblox","Luau","Unity","Claude Code","Firebase","Supabase","Game design"],"sameAs":["https://github.com/Idosiloni","https://www.linkedin.com/in/ido-siloni-a55b77441"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ido Siloni","url":"https://ido-siloni.vercel.app/","image":"https://ido-siloni.vercel.app/assets/photo.jpg","jobTitle":"Game and app developer","description":"Former Air Force operations shift lead, now building games, apps and AI tools with Claude Code as co-pilot.","address":{"@type":"PostalAddress","addressLocality":"Hod HaSharon","addressCountry":"IL"},"knowsLanguage":["he","en"],"knowsAbout":["Roblox","Luau","Unity","Claude Code","Firebase","Supabase","Game design"],"sameAs":["https://github.com/Idosiloni","https://www.linkedin.com/in/ido-siloni-a55b77441"]}</script>
 <!-- TODO(ido): Vercel Web Analytics is not enabled on the "ido-siloni" project, so /_vercel/insights/script.js returned 404 and logged a console error on every page view.
      Enable it in the Vercel dashboard (Project > Analytics), then restore the two tags:
      <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script><script defer src="/_vercel/insights/script.js"></script> -->
@@ -527,7 +542,7 @@ html[lang=he] .cnav small{text-transform:none}
 <header class="hud"><div class="wrap">
   <a class="name" href="#top"><i>IS</i>Ido Siloni</a>
   <nav id="mnav" aria-label="Sections">
-    <a href="#about">Player</a><a href="#work">Games</a><a href="#inventory">Inventory</a><a href="#quests">Quests</a><a href="#contact">Continue</a>
+    <a href="#work">Work</a><a href="#about">About</a><a href="#inventory">Tools</a><a href="#quests">Experience</a><a href="#contact">Contact</a>
   </nav>
   <div class="xp mono" aria-hidden="true"><span class="lab">PAGE XP</span><div class="bar"><b id="xp"></b></div><span id="xpn">0%</span></div>
   <button class="achb" id="ach" type="button" aria-expanded="false" aria-controls="achp"></button>
@@ -546,16 +561,17 @@ html[lang=he] .cnav small{text-transform:none}
 <section class="hero"><div class="wrap"><div class="ts">
   <canvas class="stars" aria-hidden="true" data-night></canvas>
   <div class="ts-head">
-    <div class="pl"><span>PLAYER 1</span><span>Hod HaSharon, IL</span></div>
+    <!-- TODO(ido): change this line if the role you are looking for changes -->
+    <div class="pl"><span>Looking for a junior role in games or apps</span><span>Hod HaSharon, IL</span></div>
     <!-- headline: your own line, the same as the CV's "Now I build games and apps, with AI as my co-pilot" -->
     <h1><span class="nm">Ido Siloni<svg class="u" aria-hidden="true" viewBox="0 0 300 16" preserveAspectRatio="none"><path d="M2 10 C 50 2, 100 14, 150 8 S 250 4, 298 9" fill="none" stroke="#ff5a36" stroke-width="6" stroke-linecap="round"/></svg></span> <span class="role">builds games, apps and AI tools.</span></h1>
-    <p class="sub">Former Air Force <b>operations shift lead</b>: round-the-clock shifts, several teams at once. Now I set the design and the rules, Claude Code writes and tests the code, and I check the result.</p>
+    <p class="sub">I set the design and the rules, Claude Code writes and tests the code, and I check the result. Before that I was an Air Force <b>operations shift lead</b>: round-the-clock shifts, several teams at once.</p>
     <!-- numbers from the +1 Spin to Fly README on GitHub (visits badge, "36 updates in the first 11 days"); update them as they grow -->
     <p class="proofline"><a href="#spin-to-fly" data-open="stf">Proof: <b>+1 Spin to Fly</b> launched on Roblox in October 2026: 36 updates in its first 11 days, and 28K+ visits <span class="arr">→</span></a></p>
   </div>
   <div class="ts-foot">
-    <div class="cta"><a class="btn" href="Ido-Siloni-CV.pdf" download>Download CV ↓</a><a class="btn lime" href="#contact">Get in touch</a></div>
-    <div class="cta2"><a class="btn2 go" href="#work">▶ Press start</a><button class="btn2" id="reelBtn" type="button">▶ Watch the reel</button><a class="btn2" href="#arcade">🕹 Enter the arcade</a></div>
+    <div class="cta"><a class="btn" href="#work">▶ See my work</a><a class="btn lime" href="Ido-Siloni-CV.pdf" download>Download CV ↓</a></div>
+    <div class="cta2"><button class="tlink" id="reelBtn" type="button">Watch the reel</button><a class="tlink" href="#arcade">Enter the arcade</a></div>
   </div>
   <div class="floor" id="floor" aria-hidden="true">
     <picture><source media="(max-width:700px)" srcset="assets/3d/floor-narrow.webp" width="680" height="620"><img src="assets/3d/floor.webp" alt="" width="1600" height="552" decoding="async" fetchpriority="low"></picture>
@@ -565,13 +581,22 @@ html[lang=he] .cnav small{text-transform:none}
 
 <div class="ticker" id="ticker"><div class="t" id="tick"></div><button type="button" class="tpause" id="tpause" aria-pressed="false" aria-label="Pause the scrolling highlights">❚❚</button></div>
 
+<section id="work"><div class="wrap">
+  <div class="reveal"><div class="kick">Games &amp; apps</div>
+  <h2>Pick a cartridge.</h2>
+  <p class="lead">Eight projects I built start to finish. Open one for the full story: the core loop, the rules I set for myself, and the numbers.</p>
+  <p class="arc-link"><a href="#arcade">Prefer to walk around? Enter the arcade <span class="arr">→</span></a></p></div>
+  <div class="shelf stag" id="shelf"></div>
+  <div class="season reveal" id="season"></div>
+</div></section>
+
 <section class="about" id="about"><div class="wrap">
   <div class="reveal">
-    <div class="kick">// 01 player</div>
+    <div class="kick">About me</div>
     <h2>Calm under<br>pressure.</h2>
     <p>For <mark>more than three years</mark> I managed shifts in an Air Force communications unit: round-the-clock coverage, several teams at once, and soldiers who counted on me. I learned to decide fast without losing sight of the big picture.</p>
     <p>I studied <mark>cyber and computer science</mark> in high school. Now I combine that with AI tools to build things. On my own, I've made <mark>three Roblox games (all three launched), a Unity surf-park game you can download, three web apps and a Claude skill that tells me why players quit.</mark> Most of it is on my GitHub.</p>
-    <p>I learn by building. Roblox Studio, Luau, Unity, Firebase, Supabase and more: I picked up each one by using it on a real project. And I work with Claude Code every day: I set the design and the rules, it writes and tests the code, and I check the result. I've connected it to Roblox Studio, Unity and Blender, and written a custom skill for it. Hand me a new tool and I'll be productive with it fast.</p>
+    <p>I learn by building: I picked up every tool below by using it on a real project. Hand me a new one and I'll be productive with it fast.</p>
     <p style="font-size:17px;color:var(--mut)">Native Hebrew, fluent English. Off the clock: volleyball, CrossFit, basketball, and a lot of gaming.</p>
   </div>
   <div class="about-side">
@@ -597,21 +622,12 @@ html[lang=he] .cnav small{text-transform:none}
   </div>
 </div></section>
 
-<section id="work"><div class="wrap">
-  <div class="reveal"><div class="kick">// 02 games &amp; apps</div>
-  <h2>Pick a cartridge.</h2>
-  <p class="lead">Eight projects I built start to finish. Open one for the full story: the core loop, the rules I set for myself, and the numbers.</p>
-  <p class="arc-link"><a href="#arcade">Prefer to walk around? Enter the arcade <span class="arr">→</span></a></p></div>
-  <div class="shelf stag" id="shelf"></div>
-  <div class="season reveal" id="season"></div>
-</div></section>
-
 <section id="inventory"><div class="wrap">
-  <div class="reveal"><div class="kick">// 03 inventory</div>
+  <div class="reveal"><div class="kick">Tools</div>
   <h2>What's in the bag.</h2>
   <p class="lead">Every tool here was used on a real project, and I taught myself each one.</p></div>
-  <div class="inv stag" id="inv"></div>
-  <p class="legend">RARITY → <strong style="background:#b6f23c;padding:0 6px;border:2px solid #1b1633;border-radius:5px">daily driver</strong> · <strong style="background:#62c8ff;padding:0 6px;border:2px solid #1b1633;border-radius:5px">solid</strong> · <strong style="background:#ff8fc7;padding:0 6px;border:2px solid #1b1633;border-radius:5px">learning</strong></p>
+  <p class="legend"><span>How well I know them:</span> <strong style="--rc:#b6f23c">daily driver</strong> <strong style="--rc:#62c8ff">solid</strong> <strong style="--rc:#ff8fc7">learning</strong></p>
+  <div class="inv" id="inv"></div>
   <div class="learn reveal">
     <h3>How I pick up a new tool</h3>
     <div class="steps stag">
@@ -619,35 +635,23 @@ html[lang=he] .cnav small{text-transform:none}
       <div class="step"><b>2</b><h4>Learn just enough to build it</h4><p>Docs, AI help and trial and error until the first version runs.</p></div>
       <div class="step"><b>3</b><h4>Ship it, break it, fix it</h4><p>Playtests and real bugs teach the rest. Then the tool joins the toolbox.</p></div>
     </div>
-    <p class="proof">Luau, Firebase, Vercel, Python simulators and AI coding tools: each one learned by building something with it.</p>
   </div>
 </div></section>
 
 <section id="quests"><div class="wrap">
-  <div class="reveal"><div class="kick">// 04 quest log</div>
+  <div class="reveal"><div class="kick">Experience</div>
   <h2>Levels cleared.</h2>
-  <p class="lead">Scouts, school, the Air Force, and now building. In order.</p></div>
+  <p class="lead">Newest first: games and apps, the Air Force, high school and the Scouts.</p></div>
   <div class="path">
 
-    <article class="lvl reveal" style="--c:var(--pink)">
-      <div class="node">1</div>
-      <div class="when">2015 → 2018 · Hod HaSharon</div>
+    <article class="lvl reveal" style="--c:var(--red)">
+      <div class="node">4</div>
+      <div class="when">2026 → now</div>
       <div class="head">
-        <svg class="badge" viewBox="0 0 80 80" role="img" aria-label="Scouts badge"><circle cx="40" cy="40" r="34" fill="#ff8fc7" stroke="#1b1633" stroke-width="4"/><path d="M40 14l7 18h19L51 43l6 19-17-12-17 12 6-19L14 32h19z" fill="#fff3da" stroke="#1b1633" stroke-width="4" stroke-linejoin="round"/></svg>
-        <div><h3>Scouts instructor</h3><div class="org">Scouts movement · "Gaash" troop</div></div>
+        <svg class="badge" viewBox="0 0 80 80" role="img" aria-label="Builder badge"><circle cx="40" cy="40" r="34" fill="#ff5a36" stroke="#1b1633" stroke-width="4"/><path d="M24 30l-10 10 10 10M56 30l10 10-10 10M45 22l-10 36" fill="none" stroke="#fff3da" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><h3>Builder</h3><div class="org">Games &amp; apps, with AI as co-pilot</div></div>
       </div>
-      <ul><li>Joined as a participant, became an instructor.</li><li>My first real experience leading a group and running a program.</li></ul>
-    </article>
-
-    <article class="lvl reveal" style="--c:var(--sky)">
-      <div class="node">2</div>
-      <div class="when">2018 → 2021</div>
-      <div class="head">
-        <svg class="badge" viewBox="0 0 80 80" role="img" aria-label="School badge"><circle cx="40" cy="40" r="34" fill="#62c8ff" stroke="#1b1633" stroke-width="4"/><path d="M16 30l24-11 24 11-24 11z" fill="#fff3da" stroke="#1b1633" stroke-width="4" stroke-linejoin="round"/><path d="M26 38v13c0 5 28 5 28 0V38" fill="none" stroke="#1b1633" stroke-width="4"/><path d="M64 30v16" stroke="#1b1633" stroke-width="4" stroke-linecap="round"/></svg>
-        <div><h3>Hadarim High School</h3><div class="org">Hod HaSharon · full matriculation</div></div>
-      </div>
-      <ul><li><b>10 units</b> of cyber and computer science.</li><li>5 units each in math, physics and English.</li></ul>
-      <div class="ach"><span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6" fill="#fff3da" stroke="#1b1633" stroke-width="2"/><path d="M8 14l-2 8 6-3 6 3-2-8" fill="#ff5a36" stroke="#1b1633" stroke-width="2" stroke-linejoin="round"/></svg>Certificate of excellence · 2021</span></div>
+      <ul><li>Three Roblox games, a Unity game, three web apps and an AI tool, with design docs, balance simulations and automated tests behind them.</li><li>Learned the unglamorous parts of game development: economy balancing, anti-exploit checks and player analytics.</li><li>Work with Claude Code every day, connected to Roblox Studio, Unity and Blender through MCP, plus a custom Claude skill, Game Doctor, that diagnoses where players quit.</li><li>Newest: <b>Trip Helper</b>, a Hebrew trip planner for families. Paste an AI chat's answer and it becomes tasks, packing lists, bookings and a day-by-day plan (Next.js, TypeScript and Supabase).</li></ul>
     </article>
 
     <article class="lvl reveal" style="--c:var(--lime)">
@@ -669,22 +673,28 @@ html[lang=he] .cnav small{text-transform:none}
       </div>
     </article>
 
-    <article class="lvl reveal" style="--c:var(--red)">
-      <div class="node">4</div>
-      <div class="when">2026 → now</div>
+    <article class="lvl reveal" style="--c:var(--sky)">
+      <div class="node">2</div>
+      <div class="when">2018 → 2021</div>
       <div class="head">
-        <svg class="badge" viewBox="0 0 80 80" role="img" aria-label="Builder badge"><circle cx="40" cy="40" r="34" fill="#ff5a36" stroke="#1b1633" stroke-width="4"/><path d="M24 30l-10 10 10 10M56 30l10 10-10 10M45 22l-10 36" fill="none" stroke="#fff3da" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <div><h3>Builder</h3><div class="org">Games &amp; apps, with AI as co-pilot</div></div>
+        <svg class="badge" viewBox="0 0 80 80" role="img" aria-label="School badge"><circle cx="40" cy="40" r="34" fill="#62c8ff" stroke="#1b1633" stroke-width="4"/><path d="M16 30l24-11 24 11-24 11z" fill="#fff3da" stroke="#1b1633" stroke-width="4" stroke-linejoin="round"/><path d="M26 38v13c0 5 28 5 28 0V38" fill="none" stroke="#1b1633" stroke-width="4"/><path d="M64 30v16" stroke="#1b1633" stroke-width="4" stroke-linecap="round"/></svg>
+        <div><h3>Hadarim High School</h3><div class="org">Hod HaSharon · full matriculation</div></div>
       </div>
-      <ul><li>Three Roblox games, a Unity game, three web apps and an AI tool, with design docs, balance simulations and automated tests behind them.</li><li>Learned the unglamorous parts of game development: economy balancing, anti-exploit checks and player analytics.</li><li>Work with Claude Code every day, connected to Roblox Studio, Unity and Blender through MCP, plus a custom Claude skill, Game Doctor, that diagnoses where players quit.</li><li>Newest: <b>Trip Helper</b>, a Hebrew trip planner for families. Paste an AI chat's answer and it becomes tasks, packing lists, bookings and a day-by-day plan (Next.js, TypeScript and Supabase).</li></ul>
+      <ul><li><b>10 units</b> of cyber and computer science.</li><li>5 units each in math, physics and English.</li></ul>
+      <div class="ach"><span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6" fill="#fff3da" stroke="#1b1633" stroke-width="2"/><path d="M8 14l-2 8 6-3 6 3-2-8" fill="#ff5a36" stroke="#1b1633" stroke-width="2" stroke-linejoin="round"/></svg>Certificate of excellence · 2021</span></div>
+    </article>
+
+    <article class="lvl reveal" style="--c:var(--pink)">
+      <div class="node">1</div>
+      <div class="when">2015 → 2018 · Hod HaSharon</div>
+      <div class="head">
+        <svg class="badge" viewBox="0 0 80 80" role="img" aria-label="Scouts badge"><circle cx="40" cy="40" r="34" fill="#ff8fc7" stroke="#1b1633" stroke-width="4"/><path d="M40 14l7 18h19L51 43l6 19-17-12-17 12 6-19L14 32h19z" fill="#fff3da" stroke="#1b1633" stroke-width="4" stroke-linejoin="round"/></svg>
+        <div><h3>Scouts instructor</h3><div class="org">Scouts movement · "Gaash" troop</div></div>
+      </div>
+      <ul><li>Joined as a participant, became an instructor.</li><li>My first real experience leading a group and running a program.</li></ul>
     </article>
   </div>
 
-  <div class="extras reveal">
-    <div class="ex"><h4>Languages</h4><p>Hebrew (native)<br>English (fluent)</p></div>
-    <div class="ex"><h4>Skills</h4><p>Luau, Python, JavaScript, TypeScript, Java, C#, HTML + CSS. Roblox Studio, Unity, Blender, Firebase, Supabase, Vercel, Git, Claude Code + MCP, Word, PowerPoint. Fast, independent learner.</p></div>
-    <div class="ex"><h4>Off duty</h4><p>Volleyball, CrossFit, basketball, computers and games.</p></div>
-  </div>
 </div></section>
 
 <section class="contact" id="contact"><div class="wrap reveal">
@@ -693,7 +703,7 @@ html[lang=he] .cnav small{text-transform:none}
       <div class="blink">▮ CONTINUE?  10… 9… 8…</div>
       <h2>Let's make<br>something.</h2>
       <p style="font-size:19px;max-width:380px">Hiring, collaborating, or got a strange idea for a game? I'd love to hear it.</p>
-      <a class="mail" href="mailto:ido.siloni@gmail.com">ido.siloni@gmail.com</a>
+      <div class="mailrow"><a class="mail" href="mailto:ido.siloni@gmail.com">ido.siloni@gmail.com</a><button type="button" class="mcopy" id="mcopy">Copy</button></div>
       <p style="margin-top:14px"><a href="https://github.com/Idosiloni" target="_blank" rel="noopener" style="font-weight:700">GitHub: Idosiloni ↗</a></p>
       <p style="margin-top:14px"><a href="https://www.linkedin.com/in/ido-siloni-a55b77441" target="_blank" rel="noopener" style="font-weight:700">LinkedIn: Ido Siloni ↗</a></p>
       <p style="margin-top:14px"><a href="Ido-Siloni-CV.pdf" download style="font-weight:700">Download my CV (PDF) ↓</a></p>
@@ -711,7 +721,7 @@ html[lang=he] .cnav small{text-transform:none}
       <label class="fl" for="m">Message</label>
       <textarea id="m" name="message" required aria-describedby="m-err"></textarea>
       <p class="ferr" id="m-err" hidden></p>
-      <button class="btn" type="submit">Insert coin →</button>
+      <button class="btn" type="submit">Continue in email →</button>
       <p class="fnote">Sends through your own email app. Nothing is stored on this site.</p>
       <div class="fstat" id="fstat" role="status" aria-live="polite"></div>
     </form>
@@ -752,7 +762,7 @@ html[lang=he] .cnav small{text-transform:none}
 </dialog>
 
 <script src="js/motion.js?v=3"></script>
-<script src="i18n.js?v=17"></script>
+<script src="i18n.js?v=18"></script>
 <script>
 /* ---------- editable data ---------- */
 const TICK=["Operations shift lead","Outstanding Soldier 2023","Roblox developer","Unity","Claude Code","MCP + skills","10 units cyber & CS","Hebrew + English","Firebase","Supabase","Next.js","Luau","Python","Ships games","Learns tools fast"];
@@ -807,15 +817,36 @@ const U=(k,en)=>T(en,UI_HE[k]);
 const L=a=>a.map((x,i)=>`<span>${x}</span>${i<a.length-1?`<i>${rtl()?'←':'→'}</i>`:''}`).join('');
 const PH=(p,k)=>{const h=rtl()&&PROJ_HE[p.id];return h&&h[k]!=null?h[k]:p[k]};
 const PROJ=[
-{id:"fts",kick:"ROBLOX · 2026",plat:"Roblox",title:"Fight To Steal",short:"Catch fighters, train them and duel other players. The winner steals the fighter.",art:"<img class=\"cov\" src=\"assets/sm/fts-ko.webp\" width=\"760\" height=\"424\" alt=\"Fight To Steal key art: a lion knocks out a penguin\">",cc:"var(--card)",pitch:"Collection economy meets player duels. Every fighter earns cash <i>and</i> fights, so even the ones you never field are worth stealing.",tags:["Roblox","Luau","Game design","Live-ops","Economy","Claude Code"],loop:["EXPLORE","CATCH","CARRY HOME","PEN EARNS","TRAIN","DUEL + STEAL"],built:["170+ fighters across 10 zones, in 5 style families that form a type wheel (WATER → FIRE → LEAF → BLADE → ZAP)","Catching by hand: throw a ball, chase wilds that run, and carry your catch home against a clock","A pen that pays cash every second for every fighter, even while you're away","Duels where the winner steals the fighter. A deterministic fight engine with no randomness, no clock and no side effects, so the same fighters and button presses always give the same fight","An arena and gauntlet ladder, rescue raids, restock rushes, weather, day and night, and eggs, mutations and rebirth","About 40 server services and about 60 focused client scripts for animation, feel, camera and phone performance","A store that never double-charges or double-grants, thanks to idempotent purchase receipts"],rules:[["01","Combat is deterministic. Staking items on a chance result would be wagering, and kids trust what they can predict."],["02","One progression system only. I cut the others after learning from the tycoon."],["03","No trading. Trading plus stealing is a scam surface a solo developer can't moderate."],["04","Never sell battle advantage or steal protection."],["05","Odds are honest and always shown."],["06","Every feature sits behind a config flag, and anything touching money or randomness gets a written policy check first."]],stats:[["170+","fighters across 10 zones"],["5","style families on a type wheel"],["~40","server services"],["0","randomness in combat: every fight replays the same"]],gal:["fts-1","fts-8","fts-9","fts-10","fts-11","fts-12","fts-4","fts-3"],story:["Jul 27 · concept written","Aug · milestones locked","Sep 23 · full audit","Sep 27 · relaunch","Sep 30 · pivot to an egg-based version, driven by real player data","Oct 1–2 · animals, lands and a cleanup release","Early Oct · it had grown too big for the young kids it was made for, so I kept the tools and the way of working and started fresh with +1 Spin to Fly"],note:"Two kinds of images: key art made with AI tools for the game's thumbnails, and screenshots from the game itself.",repo:"https://github.com/Idosiloni/Fight-To-Steal"},
+{id:"fts",kick:"ROBLOX · 2026",plat:"Roblox",title:"Fight To Steal",short:"Catch fighters, train them and duel other players. The winner steals the fighter.",art:"<img class=\"cov\" src=\"assets/sm/fts-ko.webp\" width=\"760\" height=\"424\" alt=\"@alt\">",cc:"var(--card)",pitch:"Collection economy meets player duels. Every fighter earns cash <i>and</i> fights, so even the ones you never field are worth stealing.",tags:["Roblox","Luau","Game design","Live-ops","Economy","Claude Code"],loop:["EXPLORE","CATCH","CARRY HOME","PEN EARNS","TRAIN","DUEL + STEAL"],built:["170+ fighters across 10 zones, in 5 style families that form a type wheel (WATER → FIRE → LEAF → BLADE → ZAP)","Catching by hand: throw a ball, chase wilds that run, and carry your catch home against a clock","A pen that pays cash every second for every fighter, even while you're away","Duels where the winner steals the fighter. A deterministic fight engine with no randomness, no clock and no side effects, so the same fighters and button presses always give the same fight","An arena and gauntlet ladder, rescue raids, restock rushes, weather, day and night, and eggs, mutations and rebirth","About 40 server services and about 60 focused client scripts for animation, feel, camera and phone performance","A store that never double-charges or double-grants, thanks to idempotent purchase receipts"],rules:[["01","Combat is deterministic. Staking items on a chance result would be wagering, and kids trust what they can predict."],["02","One progression system only. I cut the others after learning from the tycoon."],["03","No trading. Trading plus stealing is a scam surface a solo developer can't moderate."],["04","Never sell battle advantage or steal protection."],["05","Odds are honest and always shown."],["06","Every feature sits behind a config flag, and anything touching money or randomness gets a written policy check first."]],stats:[["170+","fighters across 10 zones"],["5","style families on a type wheel"],["~40","server services"],["0","randomness in combat: every fight replays the same"]],gal:["fts-1","fts-8","fts-9","fts-10","fts-11","fts-12","fts-4","fts-3"],story:["Jul 27 · concept written","Aug · milestones locked","Sep 23 · full audit","Sep 27 · relaunch","Sep 30 · pivot to an egg-based version, driven by real player data","Oct 1–2 · animals, lands and a cleanup release","Early Oct · it had grown too big for the young kids it was made for, so I kept the tools and the way of working and started fresh with +1 Spin to Fly"],note:"Two kinds of images: key art made with AI tools for the game's thumbnails, and screenshots from the game itself.",repo:"https://github.com/Idosiloni/Fight-To-Steal"},
 {id:"ltt",kick:"ROBLOX · 2026",plat:"Roblox",title:"Lucky Ticket Tycoon",short:"Scratch tickets by hand, hire scratch-bots, rebirth for permanent multipliers.",art:"<img class=\"ic\" style=\"left:9%;top:12%\" src=\"assets/ltt/crown.png\" alt=\"\"><img class=\"ic\" style=\"right:11%;top:10%;animation-delay:-1s\" src=\"assets/ltt/gem_purple.png\" alt=\"\"><img class=\"ic\" style=\"left:40%;top:34%;width:104px;animation-delay:-2s\" src=\"assets/ltt/chest.png\" alt=\"\"><img class=\"ic\" style=\"left:12%;bottom:10%;animation-delay:-3s\" src=\"assets/ltt/clover.png\" alt=\"\"><img class=\"ic\" style=\"right:14%;bottom:12%;animation-delay:-4s\" src=\"assets/ltt/coin_stack.png\" alt=\"\">",artc:"ltt",cc:"var(--card)",pitch:"Two pulls working together: the tactile thrill of scratching a ticket, and the empire-building snowball of a Roblox tycoon.",tags:["Roblox","Tycoon","Systems design","Server-authoritative"],loop:["SCRATCH","EARN","UPGRADE / AUTOMATE","EXPAND","REBIRTH"],built:["Drag-to-reveal ticket interface, with trap symbols","20 themed kiosks in 5 levels, from a street stand up to a mega emporium","Scratch-bots that earn while you're away","A prestige tree of 16 permanent nodes across Luck, Cash, Unlocks, Automation and Meta, with the math checked against what a normal run earns","Server Hype: every player's scratches fill one meter, and when it's full, GOLDEN HOUR pays the whole server more","Reasons to come back daily: a 7-day login grid, a free prize-wheel spin every 30 minutes, daily and weekly tasks and cosmetic foils","About 15 server services: data, tickets, economy, upgrades, automation, plot, rebirth, tutorial, monetization, leaderboard, engagement and more","6 card types: match-3, multiplier reveal, treasure hunt, penalty kicks, scratch-to-win, and per-symbol cards where every tile pays and bombs take away","A math-verification gate before every publish: a payout-rate soak across all 20 kiosks has to show zero failures"],rules:[["01","Retention first, revenue second. A game people return to daily earns more than one built to extract."],["02","The server owns cash, odds and payouts. The client never decides a result."],["03","Idle income stays below active play, so scratching always feels worth it."],["04","Fake currency only, no paid random rewards, and never pay-gate progression."],["05","Two outside AI reviews flagged the same risk: every card playing the same. That became the upgrade plan."],["06","Odds are on every card, and the multiplier you see is the multiplier you're paid. Robux never buys luck: nothing for sale raises odds, expected value or income rate."]],stats:[["20","themed kiosks"],["6","card types"],["16","permanent upgrade nodes"],["~15","server services"]],gal:["ltt-1","ltt-2","ltt-3"],icons:["cherry","seven","diamond_blue","gem_purple","crown","trophy","rocket","star","medal","heart","moneybag","sparkle_bonus","lemon","bell","clover","coin_stack"],story:["Jun 21 · repo created","Design brief + working rules written","Jun 25 · card rework drafted from outside reviews","Jul 7 · v0.5.0 game summary","Jul 29 · v0.6.0 \"Big Opening Update\"","Jul 31 · v0.8.1 published"],note:"Screenshots are from the game running in Roblox. The symbol set at the end is the game's real icon set.",repo:"https://github.com/Idosiloni/Lucky-Ticket-Tycoon"},
-{id:"stf",kick:"ROBLOX · 2026",plat:"Roblox",title:"+1 Spin to Fly",short:"Spin on a gymnastics bar, let go, and fly. Twenty shoes, twenty tricks and a road through worlds.",art:"<div class=\"cl\" style=\"top:18%;width:90px\"></div><div class=\"cl\" style=\"top:62%;width:130px;animation-delay:-6s\"></div><div class=\"big\">+1</div>",artc:"stf",cc:"var(--card)",pitch:"Spin on a high bar, let go, and fly down a road through ten zones. The next game after Fight To Steal, built on its lessons: every server number lives in config, and nothing the client sends can reach a player's save.",tags:["Roblox","Luau","Anti-exploit","Analytics","Claude Code agents","Blender"],loop:["SPIN","LAUNCH","FLY","EARN","UPGRADE","SPIN AGAIN"],built:["Twenty pairs of shoes, from Sneakers to Galaxy Thrusters, each with its own trail and look","Twenty gymnastic dismounts, from a tuck back to a triple full, that the character throws on its own after letting go of the bar","Seven training bars, Wood to ULTRA, unlocked by rebirths","A long road of themed zones, from beach and jungle to snow, volcano and the moon, and a portal to World 2, Candy Land, with ten places and bars of its own","Flying sidekicks hatched from eggs, in five rarities from Common to Legendary, with shiny merges, auto-hatch and selling","Steering mid-air and boost rings, on a thumbstick, finger drag, keys or a gamepad","Live events: hourly 2X WINS, 2X SPEED and LUCKY HOUR, plus a Halloween event with its own eggs and gym","Playtime gifts, a Hall of Fame, a market and leaderboards","A Guard that wraps every remote call: shape checks, number limits, rate limiting and one call in flight per player","An analytics registry that only sends declared events, with first-session funnels and quit-point tracking","Pacing tuned in a Python simulator that mirrors the in-game config line for line","Every model made in code: 29 Python scripts in Blender, and a pipeline that uploads each model to Roblox and drops it into Studio"],rules:[["01","Every number lives in Config. Nothing is hard-coded."],["02","The client never sends a number that reaches a profile."],["03","Every feature ships behind a flag."],["04","If it isn't in the analytics registry, it isn't recorded."],["05","Nothing ships on \"looks good\": an in-game test harness, a script hash check, a clean console, a code review and a play test all come first."],["06","Hard-to-undo things stay with me: publishing, saved-data migrations, Robux prices and deleting anything."]],stats:[["20","pairs of shoes, each with its own trail"],["20","gymnastic dismounts"],["2","worlds, from a beach to Candy Land"],["29","Blender scripts that make the models"]],gal:["stf-1","stf-2","stf-3","stf-4","stf-5"],story:["Built after the Fight To Steal audit","Reuses its Guard, Analytics and config-flag patterns","Oct 4 · road zones dressed","Oct 6 · flips and twists added","Oct 7 · gifts, new landscapes and new bars","Since then · World 2 (Candy Land), flying sidekicks and a Halloween event"],note:"Screenshots are from the game running in Studio. The studio of Claude Code agents behind it (captain, builder, Blender artist, sim tuner, researcher, reviewer, play tester, stats analyst) is described in the GitHub repo.",link:"https://www.roblox.com/games/106580939732164",linkT:1,repo:"https://github.com/Idosiloni/Spin-To-Fly"},
+{id:"stf",kick:"ROBLOX · 2026",plat:"Roblox",title:"+1 Spin to Fly",short:"Spin on a gymnastics bar, let go, and fly. Twenty shoes, twenty tricks and a road through worlds.",art:"<img class=\"cov\" src=\"assets/sm/stf-3.webp\" width=\"1000\" height=\"433\" alt=\"@alt\"><span class=\"strip\"><img src=\"assets/sm/stf-1.webp\" width=\"420\" height=\"182\" alt=\"\"><img src=\"assets/sm/stf-2.webp\" width=\"420\" height=\"182\" alt=\"\"><img src=\"assets/sm/stf-5.webp\" width=\"420\" height=\"182\" alt=\"\"></span>",artc:"stf",cc:"var(--card)",pitch:"Spin on a high bar, let go, and fly down a road through ten zones. The next game after Fight To Steal, built on its lessons: every server number lives in config, and nothing the client sends can reach a player's save.",tags:["Roblox","Luau","Anti-exploit","Analytics","Claude Code agents","Blender"],loop:["SPIN","LAUNCH","FLY","EARN","UPGRADE","SPIN AGAIN"],built:["Twenty pairs of shoes, from Sneakers to Galaxy Thrusters, each with its own trail and look","Twenty gymnastic dismounts, from a tuck back to a triple full, that the character throws on its own after letting go of the bar","Seven training bars, Wood to ULTRA, unlocked by rebirths","A long road of themed zones, from beach and jungle to snow, volcano and the moon, and a portal to World 2, Candy Land, with ten places and bars of its own","Flying sidekicks hatched from eggs, in five rarities from Common to Legendary, with shiny merges, auto-hatch and selling","Steering mid-air and boost rings, on a thumbstick, finger drag, keys or a gamepad","Live events: hourly 2X WINS, 2X SPEED and LUCKY HOUR, plus a Halloween event with its own eggs and gym","Playtime gifts, a Hall of Fame, a market and leaderboards","A Guard that wraps every remote call: shape checks, number limits, rate limiting and one call in flight per player","An analytics registry that only sends declared events, with first-session funnels and quit-point tracking","Pacing tuned in a Python simulator that mirrors the in-game config line for line","Every model made in code: 29 Python scripts in Blender, and a pipeline that uploads each model to Roblox and drops it into Studio"],rules:[["01","Every number lives in Config. Nothing is hard-coded."],["02","The client never sends a number that reaches a profile."],["03","Every feature ships behind a flag."],["04","If it isn't in the analytics registry, it isn't recorded."],["05","Nothing ships on \"looks good\": an in-game test harness, a script hash check, a clean console, a code review and a play test all come first."],["06","Hard-to-undo things stay with me: publishing, saved-data migrations, Robux prices and deleting anything."]],stats:[["20","pairs of shoes, each with its own trail"],["20","gymnastic dismounts"],["2","worlds, from a beach to Candy Land"],["29","Blender scripts that make the models"]],gal:["stf-1","stf-2","stf-3","stf-4","stf-5"],story:["Built after the Fight To Steal audit","Reuses its Guard, Analytics and config-flag patterns","Oct 4 · road zones dressed","Oct 6 · flips and twists added","Oct 7 · gifts, new landscapes and new bars","Since then · World 2 (Candy Land), flying sidekicks and a Halloween event"],note:"Screenshots are from the game running in Studio. The studio of Claude Code agents behind it (captain, builder, Blender artist, sim tuner, researcher, reviewer, play tester, stats analyst) is described in the GitHub repo.",link:"https://www.roblox.com/games/106580939732164",linkT:1,repo:"https://github.com/Idosiloni/Spin-To-Fly"},
 {id:"fam",kick:"WEB APP · SEP 2026",plat:"Web",title:"Family Cart",short:"A shared shopping list that syncs live and sorts itself in store-walking order.",art:"<div class=\"mini\"><h4><span>העגלה המשפחתית</span><span>🛒</span></h4><div class=\"r\"><i></i>עגבניות<span class=\"sec\">ירקות</span></div><div class=\"r\"><i></i>חלב<span class=\"sec\">חלב</span></div><div class=\"r d\"><i></i>לחם<span class=\"sec\">מאפים</span></div><div class=\"r\"><i></i>שוקולד<span class=\"sec\">חטיפים</span></div></div>",artc:"fam",cc:"var(--card)",link:"https://family-cart-cf2cf.web.app/#demo",pitch:"No login, no accounts. One long random link is the cart, and everyone in the family sees changes the second they happen.",tags:["JavaScript","Firebase","Firestore","PWA","Hebrew UI"],loop:["ADD ITEM","AUTO-SORTED","WALK THE STORE","CHECK OFF","LIVE SYNC"],built:["Realtime sync between family members' phones, with a toast that says who added what","19 supermarket sections, in the order you walk the store, which each family can re-order","Several carts on one phone (home, the parents', friends). Invite someone with an 8-character code, a QR or a short link that lasts 7 days","Prices: real shelf prices for about 200 common products from the chains' public price files, the cost of your list at each chain, and a fair comparison that only counts items every chain has a price for","Works with no reception: the cart is kept on the phone, and changes are sent when the connection comes back","A classifier that matches whole words and prefers the longest match, so \"chocolate milk\" and \"almond milk\" land in the right aisle. Correct it once and the family's fix is remembered","Paste a WhatsApp list and it splits it into items, even handling the Hebrew \"and\" prefix. Voice input, quantities, notes and quick-add chips","Shopping mode: one section at a time in walking order, with a progress strip, a trip timer and a summary that compares with your last trip","Undo and swipe gestures, and a share button that sends what's left, grouped by section, to WhatsApp","Installable on the home screen, with connect-a-device by QR or WhatsApp, themes and a celebration card when the list is done","A demo mode (open #demo): an in-memory cart with sample data, so anyone can try it with no sign-up and the app can be tested and screenshotted with no backend","87 unit tests for the classifier, parser, prices and helpers, run by GitHub Actions on every push, and the app split into ES modules"],rules:[["01","The secret is the link: a 16+ character random id, and carts can't be listed."],["02","Database rules whitelist every field, with type and size limits."],["03","Items are rendered as text, never HTML."],["04","Brand names only decide the aisle when no product word matched, so \"Elite coffee\" stays coffee."],["05","Test the logic you can: the classifier, parser and text helpers have unit tests, and CI runs them on every push."],["06","Honest limits: anyone with the link can edit that cart, like a shared Google Doc, so the link is the password."]],stats:[["19","store sections, in walking order"],["0","accounts or passwords"],["87","unit tests, run on every push"],["0","frameworks, plain JavaScript"]],story:["Sep 30 · shared cart","Same day · Firebase, sorting, installable app","Same day · voice, WhatsApp import, 3 redesigns","Nov 2 · public on GitHub, with a demo mode, a desktop layout, unit tests and CI","By Nov 9 · several carts with invite codes, a price comparison across 4 chains, offline mode and 87 tests"],gal:["fam-11","fam-12","fam-13","fam-14","fam-15","fam-16"],galph:1,note:"Hebrew-first interface. Screenshots show a demo cart, not a real family's list.",repo:"https://github.com/Idosiloni/family-cart"},
-{id:"chess",kick:"WEB APP · OCT 2026",plat:"Web",title:"Chess Coach",short:"A free game review that teaches. The engine runs in your browser, so there is nothing to pay for.",art:"<div class=\"cb\"><img src=\"assets/chess/bQ.svg\" alt=\"\" style=\"left:6%;top:14%\"><img src=\"assets/chess/wK.svg\" alt=\"\" style=\"right:8%;top:10%;animation-delay:-1.5s\"><img src=\"assets/chess/wN.svg\" alt=\"\" style=\"left:38%;top:32%;width:104px;animation-delay:-3s\"><img src=\"assets/chess/bR.svg\" alt=\"\" style=\"left:10%;bottom:8%;animation-delay:-2s\"><img src=\"assets/chess/wP.svg\" alt=\"\" style=\"right:14%;bottom:10%;animation-delay:-4s\"></div>",artc:"chess",cc:"var(--card)",link:"https://chessido.netlify.app",repo:"https://github.com/Idosiloni/chess-coach",pitch:"Load your recent chess.com games and get more than a list of blunders: three lessons per game, drills where you find the better move, and a view of what to work on across all of them.",tags:["JavaScript","Stockfish (WASM)","chess.js","No backend"],loop:["LOAD GAMES","ENGINE REVIEW","3 KEY LESSONS","FIND THE MOVE","TRACK PROGRESS"],built:["A landing page with a looping demo game, so a visitor sees what it does before loading anything","Loads recent chess.com games by username (12, 25, 50 or 100, filtered by time control), or paste a PGN","Stockfish 19 running as parallel workers in the browser, with background batch analysis and saved results so a review opens instantly","Per game: accuracy, estimated strength, three key lessons with find-the-better-move drills, and a full game viewer","A rule-based lesson classifier (no LLM) that names the pattern behind each mistake: a hung piece, an allowed fork, a missed mate, a king stuck in the centre","A dashboard with estimated strength, accuracy trend, habits and a phase and colour breakdown","A \"what to work on\" list of recurring mistake types, with how-to steps and free Lichess practice links","A \"copy AI coach prompt\" button, so the user can paste it into any chat instead of the app paying for an API"],rules:[["01","Free to run. No server, no build step, no monthly bill."],["02","Games and progress stay in the user's own browser (localStorage). Nothing is uploaded."],["03","No paid API calls. The AI-coach prompt is something you copy, not something I pay for."],["04","A review has to teach. Every game ends in three lessons, not a wall of numbers."]],stats:[["0","servers or monthly costs"],["3","lessons per game"],["100","games per batch review"],["1","day from idea to live"]],gal:["chess-4","chess-5","chess-6","chess-7","chess-8","chess-9"],story:["Oct 7 · built and shipped in one day","Same day · set up auto-deploy from GitHub","Nov 2 · landing page with a demo, a full README, a screenshot script and a GPL-3.0 license","Next: a practice mode built from your saved blunder positions"],note:"Screenshots show the review of a public game, Morphy vs the Duke of Brunswick (1858), analysed by the app, and a progress dashboard built from a real 12-game chess.com history."},
-{id:"surf",kick:"UNITY · OCT 2026",plat:"Unity",title:"Surf Pool Sim",short:"A first-person wave-pool tycoon: run the wave machine, serve surfers and grow a run-down pool into a surf resort.",art:"<img class=\"cov\" src=\"assets/sm/surf-1.webp\" width=\"760\" height=\"475\" alt=\"An island with a small wave pool, seen from above\">",cc:"var(--card)",repo:"https://github.com/Idosiloni/surfpool",pitch:"You inherit a run-down surf wave pool from Uncle Kai. Walk around in first person, sell sessions, send the waves, keep surfers happy and grow it into the best surf park around.",tags:["Unity 6","C#","URP","Shader Graph","UI Toolkit","Blender"],loop:["SURFERS ARRIVE","BUY A SESSION","RIDE WAVES","EARN + REPUTATION","UPGRADE","BIGGER PARK"],built:["A faked wave on purpose: an animated mesh plus Shader Graph water, with surfers following a path, so there is no fluid simulation to slow the game down","Waves that break by age (foam ball, bore, soup), barrels, sets and lulls, and famous presets like Pipeline and Teahupo'o","Five wave zones in one connected basin: the Main Pool (it grows from 40×30 to 60×50 m), the Reef, the Big Wave zone, the Cove and a 150 m Surf Ranch strip with one wave about 23 seconds long","Staff and wages, shops (acai bar, gear shop, board shaper), a day cycle, an end-of-day report, daily events and save/load","A story with Uncle Kai: missions in chapters, a rival park and an ending","Low-poly people and props generated by Blender Python scripts and exported to Unity","A UI Toolkit interface with a \"Sunset Surf Shop\" look, and a HUD I cut from about 23% of the screen to 6-8% after playtesting","Performance: the water math moved onto all CPU cores and far pools refresh less often, cutting water from 106 ms to 16 ms a frame at park level 30 (in the Editor, profiler on)","Packaged for players: release scripts, an app icon and public builds for Mac (Apple Silicon) and Windows that you can download"],rules:[["01","Every milestone ends playable. One feature per session."],["02","I'm the designer and playtester. Claude writes the code and drives the Unity Editor over MCP, and nobody hand-edits scene or prefab files while the Editor is connected."],["03","Fake the wave. An animated mesh and shaders, no fluid simulation."],["04","Do jobs by hand before automating them: prices gate automation behind hand-sent waves."],["05","Every design change starts with a research note: pacing, HUD, wave look."]],stats:[["5","wave zones in one basin"],["16 ms","water cost per frame, down from 106"],["6-8%","of the screen is HUD, down from 23%"],["23 s","longest wave, at the Surf Ranch"]],gal:["surf-1","surf-2","surf-5","surf-6","surf-7","surf-8"],story:["Oct 20 · project started: a first-person pool, a wave to roll, the first surfer","Oct 21 · people with faces, a surf photographer, closing time, instant replay","Oct 22 · wave breaking, a quiet HUD, one connected basin, story chapters","Oct 23 · surf physics on the wave face, a coach, the whole island","Nov 2 · first public builds, for Mac (v0.7.0) and then Windows, and a README with a ride GIF"],note:"Screenshots are from the game running in Unity. The builds aren't signed, so the first launch needs right-click, Open on a Mac, or More info, Run anyway on Windows.",dl:"https://github.com/Idosiloni/surfpool/releases/latest"},
-{id:"nf",kick:"WEB APP · NOV 2026",plat:"Web",title:"Neighborhood Football",short:"Signups, fair teams and stats for a weekly neighborhood football game. No accounts: your personal code is your login.",art:"<img class=\"pho\" src=\"assets/sm/nf-1.webp\" width=\"380\" height=\"760\" alt=\"Neighborhood Football home screen\">",artc:"nf",cc:"var(--card)",link:"https://neighborhood-football.vercel.app",repo:"https://github.com/Idosiloni/neighborhood-football",pitch:"Every week a group of friends plays football. The app handles who's coming, splits everyone into balanced teams from private peer rankings, runs the match clock and the score, runs the MVP vote and keeps the season stats.",tags:["React 19","Vite","Supabase","Postgres","PWA","Hebrew UI"],loop:["SIGN UP","SPLIT TEAMS","PLAY + SCORE","VOTE MVP","SEASON STATS"],built:["Sign up for the week's game in one tap, or paste the WhatsApp list and it picks out the names","Fair teams: players rank each other in private ballots, ranks become scores, and the split balances team strength, with goalkeepers handled on their own","A rotation after each match: the winners give players so teams stay even when people go home","A match clock with extra time, first-to-N and golden goal, with every goal logged, celebrated and given a sound","MVP voting and season stats: top scorers, assists and more","A FIFA-style player card, drawn as a 1080×1350 image to share on WhatsApp or Instagram","Several groups per phone, each with its own join code and admin. Installable, in Hebrew (right-to-left) or English"],rules:[["01","No accounts. A personal code is the login, and the database works out who you are and which group you're in."],["02","Every read and write is limited to your own group by row-level security, and the rules are tested against a real Postgres (PGlite)."],["03","Ratings and MVP votes stay private: they can only be reached through database functions."],["04","A group always keeps at least one admin, enforced by a database trigger."],["05","Without server keys the app runs as an offline demo with sample data, so anyone can try it."]],stats:[["1 tap","to sign up for the week's game"],["0","accounts or passwords"],["2","modes: live and offline demo"],["148","automated tests passing"]],gal:["nf-4","nf-5","nf-6","nf-7","nf-8"],galph:1,story:["Oct 31 · connected to a Supabase database","Nov 2 · live on Vercel, first commit on GitHub","Nov 2 · README with screenshots from the demo","By Nov 9 · English next to Hebrew, and open to any group, not just ours","Next: other sports, since the football rules already sit in one file"],note:"Hebrew-first interface. Screenshots are the offline demo with made-up players, not a real group."},
+{id:"chess",kick:"WEB APP · OCT 2026",plat:"Web",title:"Chess Coach",short:"A free game review that teaches. The engine runs in your browser, so there is nothing to pay for.",art:"<img class=\"cov top\" src=\"assets/sm/chess-4.webp\" width=\"900\" height=\"506\" alt=\"@alt\">",artc:"chess",cc:"var(--card)",link:"https://chessido.netlify.app",repo:"https://github.com/Idosiloni/chess-coach",pitch:"Load your recent chess.com games and get more than a list of blunders: three lessons per game, drills where you find the better move, and a view of what to work on across all of them.",tags:["JavaScript","Stockfish (WASM)","chess.js","No backend"],loop:["LOAD GAMES","ENGINE REVIEW","3 KEY LESSONS","FIND THE MOVE","TRACK PROGRESS"],built:["A landing page with a looping demo game, so a visitor sees what it does before loading anything","Loads recent chess.com games by username (12, 25, 50 or 100, filtered by time control), or paste a PGN","Stockfish 19 running as parallel workers in the browser, with background batch analysis and saved results so a review opens instantly","Per game: accuracy, estimated strength, three key lessons with find-the-better-move drills, and a full game viewer","A rule-based lesson classifier (no LLM) that names the pattern behind each mistake: a hung piece, an allowed fork, a missed mate, a king stuck in the centre","A dashboard with estimated strength, accuracy trend, habits and a phase and colour breakdown","A \"what to work on\" list of recurring mistake types, with how-to steps and free Lichess practice links","A \"copy AI coach prompt\" button, so the user can paste it into any chat instead of the app paying for an API"],rules:[["01","Free to run. No server, no build step, no monthly bill."],["02","Games and progress stay in the user's own browser (localStorage). Nothing is uploaded."],["03","No paid API calls. The AI-coach prompt is something you copy, not something I pay for."],["04","A review has to teach. Every game ends in three lessons, not a wall of numbers."]],stats:[["0","servers or monthly costs"],["3","lessons per game"],["100","games per batch review"],["1","day from idea to live"]],gal:["chess-4","chess-5","chess-6","chess-7","chess-8","chess-9"],story:["Oct 7 · built and shipped in one day","Same day · set up auto-deploy from GitHub","Nov 2 · landing page with a demo, a full README, a screenshot script and a GPL-3.0 license","Next: a practice mode built from your saved blunder positions"],note:"Screenshots show the review of a public game, Morphy vs the Duke of Brunswick (1858), analysed by the app, and a progress dashboard built from a real 12-game chess.com history."},
+{id:"surf",kick:"UNITY · OCT 2026",plat:"Unity",title:"Surf Pool Sim",short:"A first-person wave-pool tycoon: run the wave machine, serve surfers and grow a run-down pool into a surf resort.",art:"<img class=\"cov\" src=\"assets/sm/surf-6.webp\" width=\"760\" height=\"427\" alt=\"@alt\">",cc:"var(--card)",repo:"https://github.com/Idosiloni/surfpool",pitch:"You inherit a run-down surf wave pool from Uncle Kai. Walk around in first person, sell sessions, send the waves, keep surfers happy and grow it into the best surf park around.",tags:["Unity 6","C#","URP","Shader Graph","UI Toolkit","Blender"],loop:["SURFERS ARRIVE","BUY A SESSION","RIDE WAVES","EARN + REPUTATION","UPGRADE","BIGGER PARK"],built:["A faked wave on purpose: an animated mesh plus Shader Graph water, with surfers following a path, so there is no fluid simulation to slow the game down","Waves that break by age (foam ball, bore, soup), barrels, sets and lulls, and famous presets like Pipeline and Teahupo'o","Five wave zones in one connected basin: the Main Pool (it grows from 40×30 to 60×50 m), the Reef, the Big Wave zone, the Cove and a 150 m Surf Ranch strip with one wave about 23 seconds long","Staff and wages, shops (acai bar, gear shop, board shaper), a day cycle, an end-of-day report, daily events and save/load","A story with Uncle Kai: missions in chapters, a rival park and an ending","Low-poly people and props generated by Blender Python scripts and exported to Unity","A UI Toolkit interface with a \"Sunset Surf Shop\" look, and a HUD I cut from about 23% of the screen to 6-8% after playtesting","Performance: the water math moved onto all CPU cores and far pools refresh less often, cutting water from 106 ms to 16 ms a frame at park level 30 (in the Editor, profiler on)","Packaged for players: release scripts, an app icon and public builds for Mac (Apple Silicon) and Windows that you can download"],rules:[["01","Every milestone ends playable. One feature per session."],["02","I'm the designer and playtester. Claude writes the code and drives the Unity Editor over MCP, and nobody hand-edits scene or prefab files while the Editor is connected."],["03","Fake the wave. An animated mesh and shaders, no fluid simulation."],["04","Do jobs by hand before automating them: prices gate automation behind hand-sent waves."],["05","Every design change starts with a research note: pacing, HUD, wave look."]],stats:[["5","wave zones in one basin"],["16 ms","water cost per frame, down from 106"],["6-8%","of the screen is HUD, down from 23%"],["23 s","longest wave, at the Surf Ranch"]],gal:["surf-1","surf-2","surf-5","surf-6","surf-7","surf-8"],story:["Oct 20 · project started: a first-person pool, a wave to roll, the first surfer","Oct 21 · people with faces, a surf photographer, closing time, instant replay","Oct 22 · wave breaking, a quiet HUD, one connected basin, story chapters","Oct 23 · surf physics on the wave face, a coach, the whole island","Nov 2 · first public builds, for Mac (v0.7.0) and then Windows, and a README with a ride GIF"],note:"Screenshots are from the game running in Unity. The builds aren't signed, so the first launch needs right-click, Open on a Mac, or More info, Run anyway on Windows.",dl:"https://github.com/Idosiloni/surfpool/releases/latest"},
+{id:"nf",kick:"WEB APP · NOV 2026",plat:"Web",title:"Neighborhood Football",short:"Signups, fair teams and stats for a weekly neighborhood football game. No accounts: your personal code is your login.",art:"<img class=\"pho\" src=\"assets/sm/nf-1.webp\" width=\"380\" height=\"760\" alt=\"@alt\">",artc:"nf",cc:"var(--card)",link:"https://neighborhood-football.vercel.app",repo:"https://github.com/Idosiloni/neighborhood-football",pitch:"Every week a group of friends plays football. The app handles who's coming, splits everyone into balanced teams from private peer rankings, runs the match clock and the score, runs the MVP vote and keeps the season stats.",tags:["React 19","Vite","Supabase","Postgres","PWA","Hebrew UI"],loop:["SIGN UP","SPLIT TEAMS","PLAY + SCORE","VOTE MVP","SEASON STATS"],built:["Sign up for the week's game in one tap, or paste the WhatsApp list and it picks out the names","Fair teams: players rank each other in private ballots, ranks become scores, and the split balances team strength, with goalkeepers handled on their own","A rotation after each match: the winners give players so teams stay even when people go home","A match clock with extra time, first-to-N and golden goal, with every goal logged, celebrated and given a sound","MVP voting and season stats: top scorers, assists and more","A FIFA-style player card, drawn as a 1080×1350 image to share on WhatsApp or Instagram","Several groups per phone, each with its own join code and admin. Installable, in Hebrew (right-to-left) or English"],rules:[["01","No accounts. A personal code is the login, and the database works out who you are and which group you're in."],["02","Every read and write is limited to your own group by row-level security, and the rules are tested against a real Postgres (PGlite)."],["03","Ratings and MVP votes stay private: they can only be reached through database functions."],["04","A group always keeps at least one admin, enforced by a database trigger."],["05","Without server keys the app runs as an offline demo with sample data, so anyone can try it."]],stats:[["1 tap","to sign up for the week's game"],["0","accounts or passwords"],["2","modes: live and offline demo"],["148","automated tests passing"]],gal:["nf-4","nf-5","nf-6","nf-7","nf-8"],galph:1,story:["Oct 31 · connected to a Supabase database","Nov 2 · live on Vercel, first commit on GitHub","Nov 2 · README with screenshots from the demo","By Nov 9 · English next to Hebrew, and open to any group, not just ours","Next: other sports, since the football rules already sit in one file"],note:"Hebrew-first interface. Screenshots are the offline demo with made-up players, not a real group."},
 {id:"doc",kick:"AI TOOL · OCT 2026",plat:"AI tool",title:"Game Doctor",short:"A Claude skill that reads a live game's player funnel, finds where players quit and proposes the fix. It never touches the game.",art:"<div class=\"d\">$ doctor weakest</div><div>&gt; find the leak</div><div>&gt; trace it to the code</div><div>&gt; check what I already tried</div><div>&gt; propose. never edit.<span class=\"cur\">▮</span></div>",artc:"doc",cc:"var(--card)",pitch:"After shipping +1 Spin to Fly I had data and no time to read it. So I built a read-only toolkit and a skill that turns any Claude session into the game's analyst: it finds the worst funnel step, traces it to the code, checks the design docs for what was already tried, and writes a proposal I can accept or reject.",tags:["Claude skill","Python","Agent design","Analytics","Read-only"],loop:["READ THE FUNNEL","FIND THE LEAK","TRACE IT TO CODE","CHECK HISTORY","WRITE A PROPOSAL","I DECIDE"],built:["A Python command line with 8 commands (reports, weakest, report, diff, grep, read, history, propose), standard library only, nothing to install","A SKILL.md that tells the model its role, its hard rules and a fixed six-step method","A read-only guard in code: every read is checked to stay inside the game folder, and the only thing it can write is a proposal file","A history search over the design docs, so it won't re-suggest something I already tried or ruled out","A diff command that compares two reports to tell whether a published change helped","Proposals in a fixed format: evidence, cause (file and line), the exact change, the risk, and how we'll know it worked"],rules:[["01","Never edit the game. The model only reads, and I decide and apply every change."],["02","Ignore small samples. Steps with fewer than 50 players and changes under about 5 points are noise."],["03","A funnel shows where players leave, not why. Causes are labelled hypotheses unless the code proves them."],["04","If the docs say something was already tried, say so instead of repeating it."]],stats:[["8","commands"],["0","installs: standard library only"],["6","steps in its fixed method"],["0","game files it can change"]],story:["Oct 10 · first two proposals: an early-session leak, then whether a new publish helped","Built on the analytics funnels from +1 Spin to Fly"],note:"A tool, so there are no screenshots. It reads private analytics, so the numbers stay off this page."}
 ];
+
+/* The Work shelf, strongest first: one featured project, four large cards, three small ones.
+   PROJ keeps its own order because the hero floor and the arcade place their models by it. */
+const SHELF=['stf','nf','surf','chess','fam','doc','fts','ltt'];
+/* one line of proof per card [English, Hebrew]; each fact is also on that project's page */
+const PROOF={
+ nf:['148 automated tests passing','148 בדיקות אוטומטיות שעוברות'],
+ surf:['Water cost cut from 106 ms to 16 ms a frame','עלות המים ירדה מ-106 ל-16 מילישניות לפריים'],
+ chess:['From idea to live in one day','מרעיון לאוויר ביום אחד'],
+ fam:['87 unit tests, run on every push','87 בדיקות יחידה, רצות בכל push'],
+ doc:['It can read the game, never change it','קורא את המשחק, אף פעם לא משנה אותו'],
+ fts:['170+ fighters across 10 zones','יותר מ-170 לוחמים ב-10 אזורים'],
+ ltt:['20 kiosks and 6 kinds of cards','20 קיוסקים ו-6 סוגי כרטיסים']};
+const FEAT=[['28K+','visits','ביקורים'],['36','updates in the first 11 days','עדכונים ב-11 הימים הראשונים'],['~9 min','average session, up from ~7.3 two weeks earlier','זמן משחק ממוצע, לעומת כ-7.3 שבועיים קודם','~9 דק׳']];
+const ALT={stf:['The road in +1 Spin to Fly, over the sea toward a volcano','הכביש ב-+1 Spin to Fly, מעל הים ולכיוון הר געש'],
+ nf:['Neighborhood Football home screen','מסך הבית של כדורגל שכונה'],
+ surf:['The beach and gear shop in Surf Pool Sim','החוף וחנות הציוד ב-Surf Pool Sim'],
+ chess:['Chess Coach landing page: "Find the move that lost you the game"','דף הנחיתה של Chess Coach עם לוח שחמט'],
+ fts:['Fight To Steal key art: a lion knocks out a penguin','איור של Fight To Steal: אריה מפיל פינגווין']};
+/* tools, grouped by what they are for; numbers are indexes into TOOLS */
+const TGROUPS=[['Games','משחקים',[3,4,5,6]],['Web and data','ווב ונתונים',[9,10,16,7,8,13,17]],['Working with AI','עבודה עם AI',[0,1,2,15]],['General','כללי',[11,12,14]]];
 
 /* ---------- build ---------- */
 const $=s=>document.querySelector(s);
@@ -823,8 +854,12 @@ function renderBuilt(){
  const tk=TICK.map((t,i)=>`<span>${T(t,TICK_HE[i])}</span>`).join('');
  /* one readable copy; the three copies that make the loop seamless are hidden from screen readers */
  $('#tick').innerHTML=`<span class="set" role="list" aria-label="${U('tickAria','Highlights')}">${tk.replace(/<span>/g,'<span role="listitem">')}</span>`+`<span class="set dup" aria-hidden="true">${tk}</span>`.repeat(3);
- $('#inv').innerHTML=TOOLS.map((t,i)=>`<div class="slot" style="--rc:${t[3]}"><em>${U(t[4],t[4])}</em><div class="ic">${t[2]}</div><b>${t[0]}</b><span>${T(t[1],TOOLS_HE[i])}</span></div>`).join('');
- $('#shelf').innerHTML=PROJ.map(p=>`<button class="cart in" data-id="${p.id}" style="--cc:${p.cc}" aria-label="${U('open','Open case study')}: ${p.title}"><div class="grip"></div><div class="art ${p.artc||''}">${p.art.replace(/<img /g,'<img loading="lazy" decoding="async" ')}${p.link?`<span class="livep">● ${p.linkT?U('playb','PLAYABLE'):U('liveb','LIVE')}</span>`:''}<span class="thumb" aria-hidden="true"><img src="assets/3d/${p.id}.webp" alt="" width="240" height="240" loading="lazy" decoding="async"><canvas></canvas></span></div><div class="meta"><div class="row"><span class="plat">${p.plat}</span><span>${PH(p,'yr')||p.kick.split(' · ')[1]}</span></div><h3>${p.title}</h3><p>${PH(p,'short')}</p><span class="go">${U('open','Open case study')} <i>${rtl()?'←':'→'}</i></span></div></button>`).join('');
+ $('#inv').innerHTML=TGROUPS.map(g=>`<section class="tg"><h3>${T(g[0],g[1])}</h3><ul>${g[2].map(i=>{const t=TOOLS[i];return `<li style="--rc:${t[3]}"><span class="ic" aria-hidden="true">${t[2]}</span><span class="tx"><b>${t[0]}</b><span class="sr"> (${U(t[4],t[4])}): </span><span class="ds">${T(t[1],TOOLS_HE[i])}</span></span></li>`}).join('')}</ul></section>`).join('');
+ const arr=rtl()?'←':'→';
+ $('#shelf').innerHTML=SHELF.map((id,n)=>{const p=PROJ.find(x=>x.id===id),feat=n===0,al=ALT[id];
+  const art=p.art.replace('@alt',al?T(al[0],al[1]).replace(/"/g,'&quot;'):'').replace(/<img /g,'<img loading="lazy" decoding="async" ');
+  const ext=p.link?[p.link,p.linkT?U('play','Play on Roblox'):U('live','Try it live'),'↗']:p.dl?[p.dl,U('dls','Download'),'↓']:p.repo?[p.repo,U('repo','View the code'),'↗']:null;
+  return `<article class="cart in${feat?' feat':n>4?' small':''}" data-id="${id}" style="--cc:${p.cc}"><div class="grip"></div><div class="art ${p.artc||''}">${art}${p.link?`<span class="livep">● ${p.linkT?U('playb','PLAYABLE'):U('liveb','LIVE')}</span>`:''}<span class="thumb" aria-hidden="true"><img src="assets/3d/${id}.webp" alt="" width="240" height="240" loading="lazy" decoding="async"><canvas></canvas></span></div><div class="meta"><div class="row"><span class="plat">${p.plat}</span><span>${PH(p,'yr')||p.kick.split(' · ')[1]}</span></div><h3><a class="open" href="#${SLUG[id]}" aria-label="${U('open','Open case study')}: ${p.title}">${p.title}</a></h3><p>${PH(p,'short')}</p>${feat?`<ul class="fstats">${FEAT.map(f=>`<li><b>${rtl()&&f[3]||f[0]}</b> <span>${T(f[1],f[2])}</span></li>`).join('')}</ul>`:PROOF[id]?`<p class="pf">${T(PROOF[id][0],PROOF[id][1])}</p>`:''}<div class="acts"><span class="go" aria-hidden="true">${U('open','Open case study')} <i>${arr}</i></span>${ext?`<a class="ext" href="${ext[0]}" target="_blank" rel="noopener" aria-label="${ext[1]}: ${p.title}">${ext[1]} ${ext[2]}</a>`:''}</div></div></article>`}).join('');
  document.querySelectorAll('.stag').forEach(Motion.restagger);
  window.onShelfRender&&onShelfRender();
 }
@@ -846,6 +881,7 @@ renderBuilt();renderSeason();
 /* ---------- project pages (hash routes) ----------
    #<slug> opens a project page; direct links, Back/Forward and reloads all work.
    Closing goes to #work. Each page sets its own document title. */
+const cardLink=id=>document.querySelector(`.cart[data-id="${id}"] .open`);
 const dlg=$('#dlg');let loopTimer,lastBtn=null,navFocus=null,pview=null;
 const idFromHash=()=>{const h=decodeURIComponent(location.hash.slice(1));return Object.keys(SLUG).find(k=>SLUG[k]===h)||null};
 const pageTitle=()=>`${PROJ.find(x=>x.id===curId).title} · ${rtl()?'עידו סילוני':'Ido Siloni'}`;
@@ -853,7 +889,7 @@ function fillDialog(id){
  const p=PROJ.find(x=>x.id===id);curId=id;
  $('#dlgKick').textContent=U('cs','CASE STUDY')+' · '+PH(p,'kick');
  $('#close').textContent=U('close','✕ CLOSE');$('#close').setAttribute('aria-label',U('closeAria','Close case study'));
- const rules=PH(p,'rulesT'),stats=PH(p,'statsT'),idx=PROJ.findIndex(x=>x.id===id);
+ const rules=PH(p,'rulesT'),stats=PH(p,'statsT'),idx=SHELF.indexOf(id);
  const facts=[['role','My role',CH(id,'role')],['who',"Who it's for",CH(id,'who')],['with','Built with',PH(p,'tags').join(' · ')],['result','Result',CH(id,'result')]];
  $('#cs').innerHTML=`
   <h3 id="dlgTitle" tabindex="-1">${p.title}</h3><p class="pitch">${PH(p,'pitch')}</p>
@@ -869,7 +905,7 @@ function fillDialog(id){
   ${p.icons?`<h4>${U('icons','The icon set')}</h4><div class="icons">${p.icons.map(g=>`<div><img src="assets/ltt/${g}.png" alt="" loading="lazy"></div>`).join('')}</div>`:''}
   <h4>${U('tl','Timeline')}</h4><div class="tl">${PH(p,'story').map(s=>`<span>${s}</span>`).join('')}</div>
   <p class="note">${PH(p,'note')}</p>
-  <nav class="cnav" aria-label="${U('morep','More projects')}">${[[-1,'prev','Previous','pv'],[1,'next','Next','nx']].map(([d,k,en,c])=>{const q=PROJ[(idx+d+PROJ.length)%PROJ.length];return `<a class="${c}" href="#${SLUG[q.id]}"><small>${d<0?(rtl()?'→ ':'← '):''}${U(k,en)}${d>0?(rtl()?' ←':' →'):''}</small><b>${q.title}</b></a>`}).join('')}</nav>`;
+  <nav class="cnav" aria-label="${U('morep','More projects')}">${[[-1,'prev','Previous','pv'],[1,'next','Next','nx']].map(([d,k,en,c])=>{const q=PROJ.find(x=>x.id===SHELF[(idx+d+SHELF.length)%SHELF.length]);return `<a class="${c}" href="#${SLUG[q.id]}"><small>${d<0?(rtl()?'→ ':'← '):''}${U(k,en)}${d>0?(rtl()?' ←':' →'):''}</small><b>${q.title}</b></a>`}).join('')}</nav>`;
  // model column: the fallback still is always there; the live model replaces it when 3D runs
  const pm=$('#pmodel');pm.querySelector('img').src=`assets/3d/${id}.webp`;
  if(pview)pview.then(v=>v&&v.setModel(id));
@@ -883,7 +919,7 @@ function showProject(id){
  seen.add(id);ach('open');if(seen.size>=PROJ.length)ach('all');
  if(dlg.open){fillDialog(id);dlg.scrollTop=0;
   const nb=navFocus&&$('#cs .cnav .'+navFocus);navFocus=null;(nb||$('#dlgTitle')).focus({preventScroll:true});return}
- if(!lastBtn||lastBtn===document.body)lastBtn=document.querySelector(`.cart[data-id="${id}"]`);
+ if(!lastBtn||lastBtn===document.body)lastBtn=cardLink(id);
  Motion.transition(()=>{fillDialog(id);dlg.showModal();dlg.scrollTop=0;$('#dlgTitle').focus({preventScroll:true})});
 }
 let fromFloor=false;
@@ -891,7 +927,7 @@ function hideProject(){
  if(!dlg.open)return;
  clearInterval(loopTimer);
  // return focus to what opened the page, or to this project's card (direct links)
- const back=lastBtn&&document.contains(lastBtn)&&lastBtn!==document.body?lastBtn:document.querySelector(`.cart[data-id="${curId}"]`);lastBtn=null;
+ const back=lastBtn&&document.contains(lastBtn)&&lastBtn!==document.body?lastBtn:cardLink(curId);lastBtn=null;
  // opened from the hero floor (pointer only): keep the visitor where they were
  const keep=fromFloor;fromFloor=false;
  Motion.transition(()=>{dlg.close();document.title=rtl()?(HE.__title||TITLE):TITLE;back&&back.focus({preventScroll:keep})});
@@ -930,7 +966,7 @@ $('#arcDoor').onclick=()=>$('#arcEnter').click();
 $('#arcStart').onclick=()=>{location.hash=SLUG[PROJ[arcI].id]};
 function hideArcade(){if(!arcade.open)return Promise.resolve();document.title=rtl()?(HE.__title||TITLE):TITLE;return Motion.transition(()=>arcade.close())}
 // back to the Work section, with focus on the project you were looking at (once the dialog has closed)
-function leaveArcade(){history.pushState(null,'','#work');const c=document.querySelector(`.cart[data-id="${PROJ[arcI].id}"]`);hideArcade().then(()=>{$('#work').scrollIntoView();c&&c.focus({preventScroll:true})})}
+function leaveArcade(){history.pushState(null,'','#work');const c=cardLink(PROJ[arcI].id);hideArcade().then(()=>{$('#work').scrollIntoView();c&&c.focus({preventScroll:true})})}
 $('#arcClose').onclick=leaveArcade;
 arcade.addEventListener('cancel',e=>{e.preventDefault();leaveArcade()});
 $('#arcPrev').onclick=()=>arcSet(arcI-1);$('#arcNext').onclick=()=>arcSet(arcI+1);
@@ -942,7 +978,7 @@ addEventListener('hashchange',route);addEventListener('popstate',route);
 // leaving a project page goes to #work (a new history entry, so Back reopens the project)
 function leave(){history.pushState(null,'','#work');hideProject()}
 function go(id){lastBtn=document.activeElement;if(idFromHash()===id)showProject(id);else location.hash=SLUG[id]}
-document.addEventListener('click',e=>{const c=e.target.closest('.cart,.gx .bar,[data-open]');if(c){e.preventDefault();go(c.dataset.id||c.dataset.open)}});
+document.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.target.closest('.ext'))return;const c=e.target.closest('.cart,.gx .bar,[data-open]');if(c){e.preventDefault();go(c.dataset.id||c.dataset.open)}});
 $('#close').onclick=leave;
 $('#cs').addEventListener('click',e=>{const a=e.target.closest('.cnav a');if(a)navFocus=a.classList.contains('nx')?'nx':'pv'});
 dlg.addEventListener('cancel',e=>{e.preventDefault();leave()}); // Escape
@@ -1006,6 +1042,8 @@ if(matchMedia('(hover:hover)').matches&&!Motion.reduced){
 }
 /* marquee pause button (touch users can't hover) */
 $('#tpause').onclick=()=>{const t=$('#ticker'),on=!t.classList.contains('paused');t.classList.toggle('paused',on);$('#tpause').setAttribute('aria-pressed',String(on));$('#tpause').textContent=on?'▶':'❚❚'};
+$('#mcopy').onclick=()=>{const b=$('#mcopy'),say=t=>{b.textContent=t;clearTimeout(b._t);b._t=setTimeout(()=>b.textContent=T('Copy','העתקה'),2400)};
+ (navigator.clipboard?navigator.clipboard.writeText('ido.siloni@gmail.com'):Promise.reject()).then(()=>{say(T('Copied','הועתק'));toast.textContent=T('Email address copied','כתובת האימייל הועתקה')},()=>say(T('Select and copy','סמנו והעתיקו')))};
 /* contact: validates, then opens the visitor's email app (mailto:) with the message filled in */
 const F={n:['Please add your name.','נא להוסיף שם.'],e:['Please add a valid email, so I can reply.','נא להוסיף אימייל תקין, כדי שאוכל לענות.'],m:['Please write a message.','נא לכתוב הודעה.'],
  fix:['Please fix the highlighted fields.','נא לתקן את השדות המסומנים.'],
