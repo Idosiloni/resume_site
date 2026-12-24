@@ -117,7 +117,7 @@ html.no-motion .hero .stars{display:none}
 .ts .btn2.go{background:#ffd24a;color:#1b1633;border:2px solid #1b1633;box-shadow:3px 3px 0 #ff8fc7}
 .ts .btn{--shc:#8b5cf6}.ts .btn:focus-visible{outline-color:#ff8fc7}
 .pl{font-family:"DM Mono",Heebo,monospace;font-size:14px;margin-bottom:14px;display:flex;gap:12px;flex-wrap:wrap}
-.pl span{border:2px solid var(--line);border-radius:8px;padding:3px 10px;background:var(--card)}
+.pl span{text-wrap:balance;border:2px solid var(--line);border-radius:8px;padding:3px 10px;background:var(--card)}
 .pl span:first-child{background:var(--lime);color:var(--ink)}
 h1{font-weight:800;letter-spacing:-.045em}
 h1 .nm{position:relative;display:inline-block;font-size:clamp(48px,7.4vw,96px);line-height:.92}
@@ -247,7 +247,7 @@ html[dir=rtl] .floor-hint{transform:translateX(50%)}.floor.is-3d .floor-hint{opa
 .legend strong{background:var(--rc);color:#1b1633;border:2px solid #1b1633;border-radius:7px;padding:1px 9px;font-size:14px}
 @media(max-width:760px){.inv{columns:1}}
 .lang{all:unset;cursor:pointer;box-sizing:border-box;color:var(--ink);font:800 15px "Bricolage Grotesque",Heebo,sans-serif;background:var(--lime);border:2px solid var(--line);border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;box-shadow:3px 3px 0 var(--shc);white-space:nowrap}.lang:focus-visible{outline:3px solid var(--vio);outline-offset:3px}
-html[lang=he] *{letter-spacing:normal!important}.num b,.cstats b{direction:ltr;unicode-bidi:isolate}html[dir=rtl] .num b,html[dir=rtl] .cstats b{text-align:right}html[lang=he] h1 .nm{line-height:1}html[lang=he] .kick,html[lang=he] .cs h4{text-transform:none}
+html[lang=he] *{letter-spacing:normal!important}html[lang=he] .kick,html[lang=he] .pl,html[lang=he] .ticker,html[lang=he] .num span,html[lang=he] .lvl .when,html[lang=he] .ach span,html[lang=he] .cart .row,html[lang=he] .cart .livep,html[lang=he] .fnote,html[lang=he] .contact .blink,html[lang=he] footer,html[lang=he] .facts dt,html[lang=he] .cs h4,html[lang=he] .cs .tags span,html[lang=he] .cstats span,html[lang=he] .idc .top,html[lang=he] .idc .cls,html[lang=he] .idc .pic .tag{font-family:Heebo,"Bricolage Grotesque",sans-serif}.num b,.cstats b{direction:ltr;unicode-bidi:isolate}html[dir=rtl] .num b,html[dir=rtl] .cstats b{text-align:right}html[lang=he] h1 .nm{line-height:1}html[lang=he] .kick,html[lang=he] .cs h4{text-transform:none}
 
 .learn{margin-top:56px}.learn h3{font-size:clamp(26px,3.6vw,40px);letter-spacing:-.03em;margin-bottom:18px;font-weight:800}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -762,7 +762,7 @@ html[lang=he] .cnav small{text-transform:none}
 </dialog>
 
 <script src="js/motion.js?v=3"></script>
-<script src="i18n.js?v=18"></script>
+<script src="i18n.js?v=19"></script>
 <script>
 /* ---------- editable data ---------- */
 const TICK=["Operations shift lead","Outstanding Soldier 2023","Roblox developer","Unity","Claude Code","MCP + skills","10 units cyber & CS","Hebrew + English","Firebase","Supabase","Next.js","Luau","Python","Ships games","Learns tools fast"];
@@ -836,11 +836,11 @@ const PROOF={
  surf:['Water cost cut from 106 ms to 16 ms a frame','עלות המים ירדה מ-106 ל-16 מילישניות לפריים'],
  chess:['From idea to live in one day','מרעיון לאוויר ביום אחד'],
  fam:['87 unit tests, run on every push','87 בדיקות יחידה, רצות בכל push'],
- doc:['Already used on +1 Spin to Fly','כבר בשימוש על +1 Spin to Fly'],
+ doc:['Already used on +1 Spin to Fly','כבר בשימוש על \u2066+1 Spin to Fly\u2069'],
  fts:['170+ fighters across 10 zones','יותר מ-170 לוחמים ב-10 אזורים'],
  ltt:['20 kiosks and 6 kinds of cards','20 קיוסקים ו-6 סוגי כרטיסים']};
 const FEAT=[['28K+','visits','ביקורים'],['36','updates in the first 11 days','עדכונים ב-11 הימים הראשונים'],['~9 min','average session, up from ~7.3 two weeks earlier','זמן משחק ממוצע, לעומת כ-7.3 שבועיים קודם','~9 דק׳']];
-const ALT={stf:['The road in +1 Spin to Fly, over the sea toward a volcano','הכביש ב-+1 Spin to Fly, מעל הים ולכיוון הר געש'],
+const ALT={stf:['The road in +1 Spin to Fly, over the sea toward a volcano','הכביש ב-\u2066+1 Spin to Fly\u2069, מעל הים ולכיוון הר געש'],
  nf:['Neighborhood Football home screen','מסך הבית של כדורגל שכונה'],
  surf:['The beach and gear shop in Surf Pool Sim','החוף וחנות הציוד ב-Surf Pool Sim'],
  chess:['Chess Coach landing page: "Find the move that lost you the game"','דף הנחיתה של Chess Coach עם לוח שחמט'],
@@ -859,7 +859,7 @@ function renderBuilt(){
  $('#shelf').innerHTML=SHELF.map((id,n)=>{const p=PROJ.find(x=>x.id===id),feat=n===0,al=ALT[id];
   const art=p.art.replace('@alt',al?T(al[0],al[1]).replace(/"/g,'&quot;'):'').replace(/<img /g,'<img loading="lazy" decoding="async" ');
   const ext=p.link?[p.link,p.linkT?U('play','Play on Roblox'):U('live','Try it live'),'↗']:p.dl?[p.dl,U('dls','Download'),'↓']:p.repo?[p.repo,U('repo','View the code'),'↗']:null;
-  return `<article class="cart in${feat?' feat':n>4?' small':''}" data-id="${id}" style="--cc:${p.cc}"><div class="grip"></div><div class="art ${p.artc||''}">${art}${p.link?`<span class="livep">● ${p.linkT?U('playb','PLAYABLE'):U('liveb','LIVE')}</span>`:''}<span class="thumb" aria-hidden="true"><img src="assets/3d/${id}.webp" alt="" width="240" height="240" loading="lazy" decoding="async"><canvas></canvas></span></div><div class="meta"><div class="row"><span class="plat">${p.plat}</span><span>${PH(p,'yr')||p.kick.split(' · ')[1]}</span></div><h3><a class="open" href="#${SLUG[id]}">${p.title}</a></h3><p>${PH(p,'short')}</p>${feat?`<ul class="fstats">${FEAT.map(f=>`<li><b>${rtl()&&f[3]||f[0]}</b> <span>${T(f[1],f[2])}</span></li>`).join('')}</ul>`:PROOF[id]?`<p class="pf">${T(PROOF[id][0],PROOF[id][1])}</p>`:''}<div class="acts"><span class="go" aria-hidden="true">${U('open','Open case study')} <i>${arr}</i></span>${ext?`<a class="ext" href="${ext[0]}" target="_blank" rel="noopener" aria-label="${ext[1]}: ${p.title}">${ext[1]} ${ext[2]}</a>`:''}</div></div></article>`}).join('');
+  return `<article class="cart in${feat?' feat':n>4?' small':''}" data-id="${id}" style="--cc:${p.cc}"><div class="grip"></div><div class="art ${p.artc||''}">${art}${p.link?`<span class="livep">● ${p.linkT?U('playb','PLAYABLE'):U('liveb','LIVE')}</span>`:''}<span class="thumb" aria-hidden="true"><img src="assets/3d/${id}.webp" alt="" width="240" height="240" loading="lazy" decoding="async"><canvas></canvas></span></div><div class="meta"><div class="row"><span class="plat">${p.plat}</span><span>${PH(p,'yr')||p.kick.split(' · ')[1]}</span></div><h3><a class="open" dir="ltr" href="#${SLUG[id]}">${p.title}</a></h3><p>${PH(p,'short')}</p>${feat?`<ul class="fstats">${FEAT.map(f=>`<li><b>${rtl()&&f[3]||f[0]}</b> <span>${T(f[1],f[2])}</span></li>`).join('')}</ul>`:PROOF[id]?`<p class="pf">${T(PROOF[id][0],PROOF[id][1])}</p>`:''}<div class="acts"><span class="go" aria-hidden="true">${U('open','Open case study')} <i>${arr}</i></span>${ext?`<a class="ext" href="${ext[0]}" target="_blank" rel="noopener" aria-label="${ext[1]}: ${p.title}">${ext[1]} ${ext[2]}</a>`:''}</div></div></article>`}).join('');
  document.querySelectorAll('.stag').forEach(Motion.restagger);
  window.onShelfRender&&onShelfRender();
 }
@@ -872,7 +872,7 @@ function renderSeason(){
  const grid=S.months.map(m=>`<i style="left:${pos(m[2])}%"></i>`).join('');
  const rows=S.rows.map((r,ri)=>{const l=pos(r[2]),w=Math.max(.9,pos(r[3])-l+1.2);const nm=rtl()?SEASON_HE.names[r[0]]:r[1],dd=rtl()?SEASON_HE.d[r[0]]:r[5];
   const out=w<22,left=l+w>60;
-  return `<div class="gx"><span class="nm">${nm}</span><div class="tr">${grid}<button type="button" class="bar${out?' sh':''}" data-id="${r[0]}" style="left:${l}%;width:${w}%;--c:${r[4]};--i:${ri}" aria-label="${nm}: ${dd}">${out?'':dd}</button>${out?`<span class="bl" aria-hidden="true" style="--i:${ri};${left?`right:${100-l}%;margin-right:8px`:`left:${l+w}%;margin-left:8px`}">${dd}</span>`:''}</div></div>`}).join('');
+  return `<div class="gx"><span class="nm"><bdi>${nm}</bdi></span><div class="tr">${grid}<button type="button" class="bar${out?' sh':''}" data-id="${r[0]}" style="left:${l}%;width:${w}%;--c:${r[4]};--i:${ri}" aria-label="${nm}: ${dd}">${out?'':dd}</button>${out?`<span class="bl" aria-hidden="true" style="--i:${ri};${left?`right:${100-l}%;margin-right:8px`:`left:${l+w}%;margin-left:8px`}">${dd}</span>`:''}</div></div>`}).join('');
  const mo=S.months.map(m=>`<span style="left:${pos(m[2])}%">${rtl()?m[1]:m[0]}</span>`).join('');
  $('#season').innerHTML=`<h3>${rtl()?SEASON_HE.t:'The season map'}</h3><p class="sub">${rtl()?SEASON_HE.s:'Eight projects in under five months. Click a bar to open the full story.'}</p><div class="gantt">${rows}<div class="gax"><span></span><div>${mo}</div></div></div>`;
 }
@@ -892,7 +892,7 @@ function fillDialog(id){
  const rules=PH(p,'rulesT'),stats=PH(p,'statsT'),idx=SHELF.indexOf(id);
  const facts=[['role','My role',CH(id,'role')],['who',"Who it's for",CH(id,'who')],['with','Built with',PH(p,'tags').join(' · ')],['result','Result',CH(id,'result')]];
  $('#cs').innerHTML=`
-  <h3 id="dlgTitle" tabindex="-1">${p.title}</h3><p class="pitch">${PH(p,'pitch')}</p>
+  <h3 id="dlgTitle" tabindex="-1"><bdi dir="ltr">${p.title}</bdi></h3><p class="pitch">${PH(p,'pitch')}</p>
   <dl class="facts" aria-label="${U('facts','At a glance')}">${facts.map(f=>`<div><dt>${U(f[0],f[1])}</dt><dd>${f[2]}</dd></div>`).join('')}</dl>
   ${p.link||p.repo||p.dl?`<p class="live">${p.link?`<a class="btn" href="${p.link}" target="_blank" rel="noopener">${p.linkT?U('play','Play on Roblox'):U('live','Try it live')} ↗</a>`:''}${p.dl?`<a class="btn" href="${p.dl}" target="_blank" rel="noopener">${U('dl','Download for Mac or Windows')} ↓</a>`:''}${p.repo?`<a class="btn alt" href="${p.repo}" target="_blank" rel="noopener">${U('repo','View the code')} ↗</a>`:''}</p>`:''}
   <h4>${U('problem','The problem')}</h4><p class="problem">${CH(id,'problem')}</p>
@@ -905,7 +905,7 @@ function fillDialog(id){
   ${p.icons?`<h4>${U('icons','The icon set')}</h4><div class="icons">${p.icons.map(g=>`<div><img src="assets/ltt/${g}.png" alt="" loading="lazy"></div>`).join('')}</div>`:''}
   <h4>${U('tl','Timeline')}</h4><div class="tl">${PH(p,'story').map(s=>`<span>${s}</span>`).join('')}</div>
   <p class="note">${PH(p,'note')}</p>
-  <nav class="cnav" aria-label="${U('morep','More projects')}">${[[-1,'prev','Previous','pv'],[1,'next','Next','nx']].map(([d,k,en,c])=>{const q=PROJ.find(x=>x.id===SHELF[(idx+d+SHELF.length)%SHELF.length]);return `<a class="${c}" href="#${SLUG[q.id]}"><small>${d<0?(rtl()?'→ ':'← '):''}${U(k,en)}${d>0?(rtl()?' ←':' →'):''}</small><b>${q.title}</b></a>`}).join('')}</nav>`;
+  <nav class="cnav" aria-label="${U('morep','More projects')}">${[[-1,'prev','Previous','pv'],[1,'next','Next','nx']].map(([d,k,en,c])=>{const q=PROJ.find(x=>x.id===SHELF[(idx+d+SHELF.length)%SHELF.length]);return `<a class="${c}" href="#${SLUG[q.id]}"><small>${d<0?(rtl()?'→ ':'← '):''}${U(k,en)}${d>0?(rtl()?' ←':' →'):''}</small><b><bdi dir="ltr">${q.title}</bdi></b></a>`}).join('')}</nav>`;
  // model column: the fallback still is always there; the live model replaces it when 3D runs
  const pm=$('#pmodel');pm.querySelector('img').src=`assets/3d/${id}.webp`;
  if(pview)pview.then(v=>v&&v.setModel(id));
