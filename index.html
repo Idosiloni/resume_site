@@ -106,9 +106,9 @@ html.no-motion .hero .stars{display:none}
 .ts .pl{justify-content:center}.ts .pl span{background:#211845;color:#fff3da;border-color:#d4ccee}.ts .pl span:first-child{background:#b6f23c;color:#1b1633;border-color:#b6f23c}
 .ts h1 .nm{color:#fff3da}
 .ts h1 .role{max-width:none;color:#b6f23c;margin-top:22px}
-.ts .sub{max-width:640px;margin:18px auto 14px;font-size:clamp(17px,1.9vw,21px);color:#e7e0fa}
+.ts .sub{text-wrap:balance;max-width:660px;margin:18px auto 14px;font-size:clamp(17px,1.9vw,21px);color:#e7e0fa}
 .ts .sub b{background:none;color:#fff3da;border-bottom:3px solid #ff8fc7}
-.ts .proofline{margin:0 auto;max-width:640px;font-size:16px}
+.ts .proofline{text-wrap:balance;margin:0 auto;max-width:640px;font-size:16px}
 .ts .proofline a{color:#fff3da;text-decoration-color:#ff8fc7}
 .ts-foot{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;padding:22px 18px 0}
 .ts-foot .cta,.ts-foot .cta2{justify-content:center;margin:0}
@@ -188,7 +188,7 @@ html[dir=rtl] .floor-hint{transform:translateX(50%)}.floor.is-3d .floor-hint{opa
 
 /* cartridges */
 .shelf{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px}.shelf>*{grid-column:span 3}.shelf>.small{grid-column:span 2}.shelf>.feat{grid-column:1/-1}
-.cart{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:var(--cc,var(--card));border:var(--bd);border-radius:22px 22px 14px 14px;box-shadow:var(--sh);overflow:hidden;position:relative}
+.cart{cursor:pointer;display:flex;flex-direction:column;background:var(--cc,var(--card));border:var(--bd);border-radius:22px 22px 14px 14px;box-shadow:var(--sh);overflow:hidden;position:relative}
 .cart:has(.open:focus-visible){outline:3px solid var(--vio);outline-offset:4px}.cart .open{color:inherit;text-decoration:none;outline:none}.cart .open::after{content:"";position:absolute;inset:0;z-index:1}
 .cart .art{height:240px;border-bottom:var(--bd);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .cart .art img.cov{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -237,15 +237,15 @@ html[dir=rtl] .floor-hint{transform:translateX(50%)}.floor.is-3d .floor-hint{opa
 .mini .sec{font-size:11px;background:var(--lime);border:2px solid var(--line);border-radius:6px;padding:0 6px;margin-inline-start:auto}
 
 /* tools, grouped */
-.inv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
-.tg{padding:20px 22px 12px;background:var(--card);border:var(--bd);border-radius:20px;box-shadow:var(--sh)}
+.inv{columns:2;column-gap:24px}
+.tg{break-inside:avoid;margin-bottom:24px;padding:20px 22px 12px;background:var(--card);border:var(--bd);border-radius:20px;box-shadow:var(--sh)}
 .tg h3{font-size:22px;letter-spacing:-.02em;line-height:1.1;margin-bottom:8px}
 .tg ul{list-style:none;padding:0}.tg li{display:flex;gap:14px;align-items:center;padding:9px 0;border-top:2px dashed var(--dash)}
 .tg .ic{flex:none;width:40px;height:40px;display:grid;place-items:center;border:2px solid var(--line);border-radius:11px;background:var(--rc);color:var(--ink);font-weight:800;font-size:16px}
 .tg .tx{line-height:1.3}.tg b{font-size:17px;letter-spacing:-.01em}.tg .ds{display:block;font-size:15px;color:var(--mut)}
 .legend{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:-22px 0 24px;font-size:15px;color:var(--mut)}
 .legend strong{background:var(--rc);color:#1b1633;border:2px solid #1b1633;border-radius:7px;padding:1px 9px;font-size:14px}
-@media(max-width:760px){.inv{grid-template-columns:1fr}}
+@media(max-width:760px){.inv{columns:1}}
 .lang{all:unset;cursor:pointer;box-sizing:border-box;color:var(--ink);font:800 15px "Bricolage Grotesque",Heebo,sans-serif;background:var(--lime);border:2px solid var(--line);border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;box-shadow:3px 3px 0 var(--shc);white-space:nowrap}.lang:focus-visible{outline:3px solid var(--vio);outline-offset:3px}
 html[lang=he] *{letter-spacing:normal!important}.num b,.cstats b{direction:ltr;unicode-bidi:isolate}html[dir=rtl] .num b,html[dir=rtl] .cstats b{text-align:right}html[lang=he] h1 .nm{line-height:1}html[lang=he] .kick,html[lang=he] .cs h4{text-transform:none}
 
@@ -846,7 +846,7 @@ const ALT={stf:['The road in +1 Spin to Fly, over the sea toward a volcano','ה�
  chess:['Chess Coach landing page: "Find the move that lost you the game"','דף הנחיתה של Chess Coach עם לוח שחמט'],
  fts:['Fight To Steal key art: a lion knocks out a penguin','איור של Fight To Steal: אריה מפיל פינגווין']};
 /* tools, grouped by what they are for; numbers are indexes into TOOLS */
-const TGROUPS=[['Games','משחקים',[3,4,5,6]],['Web and data','ווב ונתונים',[9,10,16,7,8,13,17]],['Working with AI','עבודה עם AI',[0,1,2,15]],['General','כללי',[11,12,14]]];
+const TGROUPS=[['Games','משחקים',[3,4,5,6]],['Working with AI','עבודה עם AI',[0,1,2,15]],['Web and data','ווב ונתונים',[9,10,16,7,8,13,17]],['General','כללי',[11,12,14]]];
 
 /* ---------- build ---------- */
 const $=s=>document.querySelector(s);
@@ -859,7 +859,7 @@ function renderBuilt(){
  $('#shelf').innerHTML=SHELF.map((id,n)=>{const p=PROJ.find(x=>x.id===id),feat=n===0,al=ALT[id];
   const art=p.art.replace('@alt',al?T(al[0],al[1]).replace(/"/g,'&quot;'):'').replace(/<img /g,'<img loading="lazy" decoding="async" ');
   const ext=p.link?[p.link,p.linkT?U('play','Play on Roblox'):U('live','Try it live'),'↗']:p.dl?[p.dl,U('dls','Download'),'↓']:p.repo?[p.repo,U('repo','View the code'),'↗']:null;
-  return `<article class="cart in${feat?' feat':n>4?' small':''}" data-id="${id}" style="--cc:${p.cc}"><div class="grip"></div><div class="art ${p.artc||''}">${art}${p.link?`<span class="livep">● ${p.linkT?U('playb','PLAYABLE'):U('liveb','LIVE')}</span>`:''}<span class="thumb" aria-hidden="true"><img src="assets/3d/${id}.webp" alt="" width="240" height="240" loading="lazy" decoding="async"><canvas></canvas></span></div><div class="meta"><div class="row"><span class="plat">${p.plat}</span><span>${PH(p,'yr')||p.kick.split(' · ')[1]}</span></div><h3><a class="open" href="#${SLUG[id]}" aria-label="${U('open','Open case study')}: ${p.title}">${p.title}</a></h3><p>${PH(p,'short')}</p>${feat?`<ul class="fstats">${FEAT.map(f=>`<li><b>${rtl()&&f[3]||f[0]}</b> <span>${T(f[1],f[2])}</span></li>`).join('')}</ul>`:PROOF[id]?`<p class="pf">${T(PROOF[id][0],PROOF[id][1])}</p>`:''}<div class="acts"><span class="go" aria-hidden="true">${U('open','Open case study')} <i>${arr}</i></span>${ext?`<a class="ext" href="${ext[0]}" target="_blank" rel="noopener" aria-label="${ext[1]}: ${p.title}">${ext[1]} ${ext[2]}</a>`:''}</div></div></article>`}).join('');
+  return `<article class="cart in${feat?' feat':n>4?' small':''}" data-id="${id}" style="--cc:${p.cc}"><div class="grip"></div><div class="art ${p.artc||''}">${art}${p.link?`<span class="livep">● ${p.linkT?U('playb','PLAYABLE'):U('liveb','LIVE')}</span>`:''}<span class="thumb" aria-hidden="true"><img src="assets/3d/${id}.webp" alt="" width="240" height="240" loading="lazy" decoding="async"><canvas></canvas></span></div><div class="meta"><div class="row"><span class="plat">${p.plat}</span><span>${PH(p,'yr')||p.kick.split(' · ')[1]}</span></div><h3><a class="open" href="#${SLUG[id]}">${p.title}</a></h3><p>${PH(p,'short')}</p>${feat?`<ul class="fstats">${FEAT.map(f=>`<li><b>${rtl()&&f[3]||f[0]}</b> <span>${T(f[1],f[2])}</span></li>`).join('')}</ul>`:PROOF[id]?`<p class="pf">${T(PROOF[id][0],PROOF[id][1])}</p>`:''}<div class="acts"><span class="go" aria-hidden="true">${U('open','Open case study')} <i>${arr}</i></span>${ext?`<a class="ext" href="${ext[0]}" target="_blank" rel="noopener" aria-label="${ext[1]}: ${p.title}">${ext[1]} ${ext[2]}</a>`:''}</div></div></article>`}).join('');
  document.querySelectorAll('.stag').forEach(Motion.restagger);
  window.onShelfRender&&onShelfRender();
 }
