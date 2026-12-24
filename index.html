@@ -211,7 +211,7 @@ html[dir=rtl] .floor-hint{transform:translateX(50%)}.floor.is-3d .floor-hint{opa
 .cart .meta{flex:1;display:flex;flex-direction:column}.cart .acts{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
 .cart .ext{position:relative;z-index:2;display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:15px;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px;border-radius:8px}
 .cart .ext:hover{text-decoration-thickness:4px}
-.small .art{height:180px}.small h3{font-size:25px}.cart.small .thumb{width:80px;border-radius:14px}.small .art.doc{padding:0 20px;font-size:12px}
+.small .art{height:180px}.small h3{font-size:25px}.cart.small .thumb{width:80px;border-radius:14px}.small .art.doc{padding-inline:20px;font-size:12px}html[dir=rtl] .small .art.doc{padding-left:104px}
 /* the featured project: real screens of the game on one side, its numbers on the other */
 .feat .meta{padding:24px 26px}.feat h3{font-size:clamp(34px,4.4vw,52px)}.feat .meta>p{font-size:18px;margin:12px 0 18px}
 .feat .strip{position:absolute;inset:auto 0 0 0;height:27%;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:var(--line);border-top:var(--bd)}
@@ -220,7 +220,7 @@ html[dir=rtl] .floor-hint{transform:translateX(50%)}.floor.is-3d .floor-hint{opa
 .cart.feat .thumb{bottom:calc(27% + 14px)}
 .fstats{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:10px}
 .fstats li{display:grid;grid-template-columns:minmax(104px,auto) 1fr;gap:14px;align-items:center;border-top:2px dashed var(--dash);padding-top:10px}
-.fstats b{font-size:34px;line-height:1;font-weight:800;letter-spacing:-.04em;white-space:nowrap}.fstats span{font-size:16px;line-height:1.3;color:var(--mut2)}
+html[dir=rtl] .fstats b{text-align:right}.fstats b{font-size:34px;line-height:1;font-weight:800;letter-spacing:-.04em;white-space:nowrap}.fstats span{font-size:16px;line-height:1.3;color:var(--mut2)}
 @media(min-width:861px){.cart.feat{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}.cart.feat .art{height:auto;min-height:470px;border-bottom:0;border-inline-end:var(--bd)}.feat .grip{left:29.5%}html[dir=rtl] .feat .grip{left:70.5%}}
 @media(max-width:860px){.cart.feat .art{height:300px}}
 .art.fam{background:#f4efe6}
@@ -231,7 +231,8 @@ html[dir=rtl] .floor-hint{transform:translateX(50%)}.floor.is-3d .floor-hint{opa
 .mini .r.d{color:#5f5a73;text-decoration:line-through}.mini .r.d i{background:var(--ink)}
 .art.nf{background:linear-gradient(160deg,#0f5c34,#22a85a)}
 .art.nf img.pho{position:absolute;top:24px;left:50%;width:150px;transform:translateX(-50%) rotate(-3deg);border:3px solid var(--line);border-radius:20px;box-shadow:5px 5px 0 var(--shc)}
-.art.doc{background:#14112a;color:#b6f23c;flex-direction:column;align-items:flex-start;justify-content:center;padding:0 28px;font:500 14px/2 "DM Mono",monospace}
+html[dir=rtl] .art.doc{padding-left:122px}
+.art.doc{direction:ltr;background:#14112a;color:#b6f23c;flex-direction:column;align-items:flex-start;justify-content:center;padding:0 28px;font:500 14px/2 "DM Mono",monospace}
 .art.doc div{white-space:nowrap}.art.doc .d{color:#fff3da}.art.doc .cur{margin-left:4px;animation:bl 1s steps(2) infinite}
 .cs .live{display:flex;gap:12px;flex-wrap:wrap}
 .mini .sec{font-size:11px;background:var(--lime);border:2px solid var(--line);border-radius:6px;padding:0 6px;margin-inline-start:auto}
@@ -839,7 +840,7 @@ const PROOF={
  doc:['Already used on +1 Spin to Fly','כבר בשימוש על \u2066+1 Spin to Fly\u2069'],
  fts:['170+ fighters across 10 zones','יותר מ-170 לוחמים ב-10 אזורים'],
  ltt:['20 kiosks and 6 kinds of cards','20 קיוסקים ו-6 סוגי כרטיסים']};
-const FEAT=[['28K+','visits','ביקורים'],['36','updates in the first 11 days','עדכונים ב-11 הימים הראשונים'],['~9 min','average session, up from ~7.3 two weeks earlier','זמן משחק ממוצע, לעומת כ-7.3 שבועיים קודם','~9 דק׳']];
+const FEAT=[['28K+','visits','ביקורים'],['36','updates in the first 11 days','עדכונים ב-11 הימים הראשונים'],['~9 min','average session, up from ~7.3 two weeks earlier','זמן משחק ממוצע, לעומת כ-7.3 שבועיים קודם','כ-9 דק׳']];
 const ALT={stf:['The road in +1 Spin to Fly, over the sea toward a volcano','הכביש ב-\u2066+1 Spin to Fly\u2069, מעל הים ולכיוון הר געש'],
  nf:['Neighborhood Football home screen','מסך הבית של כדורגל שכונה'],
  surf:['The beach and gear shop in Surf Pool Sim','החוף וחנות הציוד ב-Surf Pool Sim'],
@@ -859,7 +860,7 @@ function renderBuilt(){
  $('#shelf').innerHTML=SHELF.map((id,n)=>{const p=PROJ.find(x=>x.id===id),feat=n===0,al=ALT[id];
   const art=p.art.replace('@alt',al?T(al[0],al[1]).replace(/"/g,'&quot;'):'').replace(/<img /g,'<img loading="lazy" decoding="async" ');
   const ext=p.link?[p.link,p.linkT?U('play','Play on Roblox'):U('live','Try it live'),'↗']:p.dl?[p.dl,U('dls','Download'),'↓']:p.repo?[p.repo,U('repo','View the code'),'↗']:null;
-  return `<article class="cart in${feat?' feat':n>4?' small':''}" data-id="${id}" style="--cc:${p.cc}"><div class="grip"></div><div class="art ${p.artc||''}">${art}${p.link?`<span class="livep">● ${p.linkT?U('playb','PLAYABLE'):U('liveb','LIVE')}</span>`:''}<span class="thumb" aria-hidden="true"><img src="assets/3d/${id}.webp" alt="" width="240" height="240" loading="lazy" decoding="async"><canvas></canvas></span></div><div class="meta"><div class="row"><span class="plat">${p.plat}</span><span>${PH(p,'yr')||p.kick.split(' · ')[1]}</span></div><h3><a class="open" dir="ltr" href="#${SLUG[id]}">${p.title}</a></h3><p>${PH(p,'short')}</p>${feat?`<ul class="fstats">${FEAT.map(f=>`<li><b>${rtl()&&f[3]||f[0]}</b> <span>${T(f[1],f[2])}</span></li>`).join('')}</ul>`:PROOF[id]?`<p class="pf">${T(PROOF[id][0],PROOF[id][1])}</p>`:''}<div class="acts"><span class="go" aria-hidden="true">${U('open','Open case study')} <i>${arr}</i></span>${ext?`<a class="ext" href="${ext[0]}" target="_blank" rel="noopener" aria-label="${ext[1]}: ${p.title}">${ext[1]} ${ext[2]}</a>`:''}</div></div></article>`}).join('');
+  return `<article class="cart in${feat?' feat':n>4?' small':''}" data-id="${id}" style="--cc:${p.cc}"><div class="grip"></div><div class="art ${p.artc||''}">${art}${p.link?`<span class="livep">● ${p.linkT?U('playb','PLAYABLE'):U('liveb','LIVE')}</span>`:''}<span class="thumb" aria-hidden="true"><img src="assets/3d/${id}.webp" alt="" width="240" height="240" loading="lazy" decoding="async"><canvas></canvas></span></div><div class="meta"><div class="row"><span class="plat">${p.plat}</span><span>${PH(p,'yr')||p.kick.split(' · ')[1]}</span></div><h3><a class="open" dir="ltr" href="#${SLUG[id]}">${p.title}</a></h3><p>${PH(p,'short')}</p>${feat?`<ul class="fstats">${FEAT.map(f=>`<li><b dir="${rtl()&&f[3]?'rtl':'ltr'}">${rtl()&&f[3]||f[0]}</b> <span>${T(f[1],f[2])}</span></li>`).join('')}</ul>`:PROOF[id]?`<p class="pf">${T(PROOF[id][0],PROOF[id][1])}</p>`:''}<div class="acts"><span class="go" aria-hidden="true">${U('open','Open case study')} <i>${arr}</i></span>${ext?`<a class="ext" href="${ext[0]}" target="_blank" rel="noopener" aria-label="${ext[1]}: ${p.title}">${ext[1]} ${ext[2]}</a>`:''}</div></div></article>`}).join('');
  document.querySelectorAll('.stag').forEach(Motion.restagger);
  window.onShelfRender&&onShelfRender();
 }
@@ -872,7 +873,7 @@ function renderSeason(){
  const grid=S.months.map(m=>`<i style="left:${pos(m[2])}%"></i>`).join('');
  const rows=S.rows.map((r,ri)=>{const l=pos(r[2]),w=Math.max(.9,pos(r[3])-l+1.2);const nm=rtl()?SEASON_HE.names[r[0]]:r[1],dd=rtl()?SEASON_HE.d[r[0]]:r[5];
   const out=w<22,left=l+w>60;
-  return `<div class="gx"><span class="nm"><bdi>${nm}</bdi></span><div class="tr">${grid}<button type="button" class="bar${out?' sh':''}" data-id="${r[0]}" style="left:${l}%;width:${w}%;--c:${r[4]};--i:${ri}" aria-label="${nm}: ${dd}">${out?'':dd}</button>${out?`<span class="bl" aria-hidden="true" style="--i:${ri};${left?`right:${100-l}%;margin-right:8px`:`left:${l+w}%;margin-left:8px`}">${dd}</span>`:''}</div></div>`}).join('');
+  return `<div class="gx"><span class="nm" dir="auto">${nm}</span><div class="tr">${grid}<button type="button" class="bar${out?' sh':''}" data-id="${r[0]}" style="left:${l}%;width:${w}%;--c:${r[4]};--i:${ri}" aria-label="${nm}: ${dd}">${out?'':dd}</button>${out?`<span class="bl" aria-hidden="true" style="--i:${ri};${left?`right:${100-l}%;margin-right:8px`:`left:${l+w}%;margin-left:8px`}">${dd}</span>`:''}</div></div>`}).join('');
  const mo=S.months.map(m=>`<span style="left:${pos(m[2])}%">${rtl()?m[1]:m[0]}</span>`).join('');
  $('#season').innerHTML=`<h3>${rtl()?SEASON_HE.t:'The season map'}</h3><p class="sub">${rtl()?SEASON_HE.s:'Eight projects in under five months. Click a bar to open the full story.'}</p><div class="gantt">${rows}<div class="gax"><span></span><div>${mo}</div></div></div>`;
 }
