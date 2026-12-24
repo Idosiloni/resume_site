@@ -3,6 +3,9 @@
 A game-style resume. Static HTML, no build step: Vercel serves the repo as it is.
 
 - `index.html`: the whole page (markup, CSS, main script). English + Hebrew (right-to-left), light + dark theme
+  - The Work section comes first. `SHELF` sets the order of the cards and their size (first = featured, then four large, then three small). `PROOF` and `FEAT` hold the one-line facts and the featured numbers. `PROJ` keeps its own order, because the hero floor and the arcade place their models by it
+  - `TGROUPS` sorts `TOOLS` into the groups shown in the Tools section
+- `assets/fonts/`: the site's fonts (SIL Open Font License), served from here and not from Google
 - `i18n.js`: Hebrew text (`HE` for static text, plus project, UI and case-study strings)
 - `js/motion.js`: shared motion helpers (`window.Motion`): reveals, view transitions, reduced-motion checks, the hero stars
 - `js/three/`: the optional 3D layer, loaded only on demand
