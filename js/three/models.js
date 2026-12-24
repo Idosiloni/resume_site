@@ -387,9 +387,68 @@ function cartridgeDoc() {
   return g;
 }
 
+/* Player One: a blocky toy figure (not a likeness of anyone) */
+export function playerOne() {
+  const g = new Group();
+  const tee = tex(16, 16, (c, w, h) => { c.fillStyle = C.red; c.fillRect(0, 0, w, h); centerText(c, 'P1', w, 5, C.cream); });
+  const face = tex(8, 8, (c) => { c.fillStyle = '#f2c9a0'; c.fillRect(0, 0, 8, 8); c.fillStyle = C.ink; c.fillRect(2, 3, 1, 2); c.fillRect(5, 3, 1, 2); c.fillStyle = '#e59a86'; c.fillRect(3, 6, 2, 1); });
+  const skin = new MeshLambertMaterial({ color: '#f2c9a0', flatShading: true });
+  const legs = [-0.09, 0.09].map((x) => { const l = at(m(new BoxGeometry(0.13, 0.42, 0.15), C.ink, 0.015), x, 0.21, 0); g.add(l); return l; });
+  const body = new Group(); body.position.y = 0.42; g.add(body);
+  body.add(at(m(new BoxGeometry(0.38, 0.42, 0.22), new MeshLambertMaterial({ map: tee, flatShading: true }), 0.018), 0, 0.21, 0));
+  const arms = [-1, 1].map((sx) => {
+    const a = new Group(); a.position.set(sx * 0.25, 0.38, 0); body.add(a);
+    a.add(at(m(new BoxGeometry(0.1, 0.34, 0.12), C.red, 0.014), 0, -0.13, 0));
+    a.add(at(m(new BoxGeometry(0.09, 0.08, 0.1), skin, 0.012), 0, -0.33, 0));
+    return a;
+  });
+  const head = new Group(); head.position.y = 0.44; body.add(head);
+  // face texture only on the front (+z) side
+  const mats = [skin, skin, skin, skin, new MeshLambertMaterial({ map: face, flatShading: true }), skin];
+  head.add(at(m(new BoxGeometry(0.3, 0.3, 0.3), mats, 0.02), 0, 0.15, 0));
+  head.add(at(m(new BoxGeometry(0.33, 0.1, 0.33), C.ink, 0.015), 0, 0.31, -0.01)); // hair
+  head.add(at(m(new BoxGeometry(0.33, 0.06, 0.2), C.lime, 0.012), 0, 0.27, 0.12)); // cap peak
+  g.userData = { legs, arms, head, body };
+  return g;
+}
+
+
+
+// Trip Helper: a packed suitcase with a map pin on top and a paper plane going round it
+function suitcase() {
+  const g = new Group();
+  const shell = tex(24, 16, (c, w, h) => { c.fillStyle = C.sky; c.fillRect(0, 0, w, h); c.fillStyle = '#3fa9e6'; for (let x = 3; x < w; x += 6) c.fillRect(x, 0, 1, h); });
+  g.add(at(m(new BoxGeometry(1.3, 0.92, 0.46), new MeshLambertMaterial({ map: shell, flatShading: true })), 0, 0.56, 0));
+  for (const x of [-0.4, 0.4]) {
+    g.add(at(m(new BoxGeometry(0.12, 0.95, 0.49), C.wood, 0.012), x, 0.56, 0));
+    g.add(at(m(new BoxGeometry(0.16, 0.12, 0.05), C.yellow, 0.01), x, 0.74, 0.26));
+    g.add(at(m(new CylinderGeometry(0.07, 0.07, 0.1, 8), C.ink, 0), x, 0.06, 0, Math.PI / 2, 0, 0));
+  }
+  // checklist sticker: three ticked lines and one to go
+  const list = tex(16, 18, (c, w, h) => {
+    c.fillStyle = C.card; c.fillRect(0, 0, w, h);
+    [2, 6, 10, 14].forEach((y, i) => { c.fillStyle = i < 3 ? C.green : C.grey; c.fillRect(2, y, 2, 2); c.fillStyle = C.ink; c.fillRect(6, y, i % 2 ? 6 : 8, 1); });
+  });
+  g.add(at(m(new BoxGeometry(0.4, 0.46, 0.03), new MeshLambertMaterial({ map: list, flatShading: true }), 0.012), 0, 0.54, 0.25, 0, 0, -0.08));
+  for (const x of [-0.16, 0.16]) g.add(at(m(new BoxGeometry(0.05, 0.16, 0.06), C.ink, 0), x, 1.08, 0));
+  g.add(at(m(new BoxGeometry(0.4, 0.06, 0.08), C.ink, 0), 0, 1.17, 0));
+  const pin = new Group(); at(pin, 0, 1.24, 0); g.add(pin);
+  pin.add(at(m(new ConeGeometry(0.17, 0.42, 10), C.red, 0.016), 0, 0.21, 0, Math.PI, 0, 0));
+  pin.add(at(m(new SphereGeometry(0.21, 10, 8), C.red, 0.018), 0, 0.5, 0));
+  pin.add(at(m(new SphereGeometry(0.09, 8, 6), C.card, 0), 0, 0.52, 0.15));
+  const fly = new Group(); fly.position.y = 1.38; g.add(fly);
+  const wing = new Shape(); wing.moveTo(0, 0.34); wing.lineTo(0.26, -0.24); wing.lineTo(0, -0.12); wing.lineTo(-0.26, -0.24); wing.lineTo(0, 0.34);
+  const plane = new Group(); plane.position.set(0.85, 0, 0); plane.rotation.set(-Math.PI / 2 + 0.25, 0, 0); fly.add(plane);
+  const wg = new ExtrudeGeometry(wing, { depth: 0.03, bevelEnabled: false }); plane.add(m(wg, C.lime, 0.014));
+  fly.rotation.y = -0.6;
+  g.userData.tick = (t) => { fly.rotation.y = -0.6 + t * 0.9; plane.position.y = Math.sin(t * 1.8) * 0.08; pin.position.y = 1.24 + Math.abs(Math.sin(t * 1.6)) * 0.07; };
+  return g;
+}
+
 export const PROJECT_MODELS = {
   fts: chest, ltt: ticketMachine, stf: wingedWheel, fam: shoppingCart,
-  chess: chessKing, surf: surfWave, nf: ballGoal, doc: cartridgeDoc
+  chess: chessKing, surf: surfWave, nf: ballGoal, doc: cartridgeDoc,
+  trip: suitcase
 };
 export const BUILDERS = { cabinet, ...PROJECT_MODELS };
 // building blocks for other scenes (the hero floor)

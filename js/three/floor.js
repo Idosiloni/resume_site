@@ -14,34 +14,9 @@ import {
   Scene, PerspectiveCamera, HemisphereLight, DirectionalLight, PointLight, Group, Mesh, BoxGeometry,
   CylinderGeometry, PlaneGeometry, MeshBasicMaterial, MeshLambertMaterial, ShadowMaterial, Raycaster, Vector2, Vector3
 } from '../../vendor/three.custom.js';
-import { cabinet, PROJECT_MODELS, C, normalize, m, tex, at, centerText, textWidth } from './models.js';
+import { cabinet, playerOne, PROJECT_MODELS, C, normalize, m, tex, at, centerText, textWidth } from './models.js';
 
 const small = matchMedia('(pointer: coarse)').matches;
-
-/* Player One: a blocky toy figure (not a likeness of anyone) */
-function playerOne() {
-  const g = new Group();
-  const tee = tex(16, 16, (c, w, h) => { c.fillStyle = C.red; c.fillRect(0, 0, w, h); centerText(c, 'P1', w, 5, C.cream); });
-  const face = tex(8, 8, (c) => { c.fillStyle = '#f2c9a0'; c.fillRect(0, 0, 8, 8); c.fillStyle = C.ink; c.fillRect(2, 3, 1, 2); c.fillRect(5, 3, 1, 2); c.fillStyle = '#e59a86'; c.fillRect(3, 6, 2, 1); });
-  const skin = new MeshLambertMaterial({ color: '#f2c9a0', flatShading: true });
-  const legs = [-0.09, 0.09].map((x) => { const l = at(m(new BoxGeometry(0.13, 0.42, 0.15), C.ink, 0.015), x, 0.21, 0); g.add(l); return l; });
-  const body = new Group(); body.position.y = 0.42; g.add(body);
-  body.add(at(m(new BoxGeometry(0.38, 0.42, 0.22), new MeshLambertMaterial({ map: tee, flatShading: true }), 0.018), 0, 0.21, 0));
-  const arms = [-1, 1].map((sx) => {
-    const a = new Group(); a.position.set(sx * 0.25, 0.38, 0); body.add(a);
-    a.add(at(m(new BoxGeometry(0.1, 0.34, 0.12), C.red, 0.014), 0, -0.13, 0));
-    a.add(at(m(new BoxGeometry(0.09, 0.08, 0.1), skin, 0.012), 0, -0.33, 0));
-    return a;
-  });
-  const head = new Group(); head.position.y = 0.44; body.add(head);
-  // face texture only on the front (+z) side
-  const mats = [skin, skin, skin, skin, new MeshLambertMaterial({ map: face, flatShading: true }), skin];
-  head.add(at(m(new BoxGeometry(0.3, 0.3, 0.3), mats, 0.02), 0, 0.15, 0));
-  head.add(at(m(new BoxGeometry(0.33, 0.1, 0.33), C.ink, 0.015), 0, 0.31, -0.01)); // hair
-  head.add(at(m(new BoxGeometry(0.33, 0.06, 0.2), C.lime, 0.012), 0, 0.27, 0.12)); // cap peak
-  g.userData = { legs, arms, head, body };
-  return g;
-}
 
 /* a round pedestal in the project's colour, with a lit ring that shows on hover */
 function pedestal(color) {

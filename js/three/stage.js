@@ -8,7 +8,9 @@
    Budget rules: device pixel ratio capped at 2 (1.5 on small/touch screens), and the render
    loop only runs while at least one view is active (visible on screen, tab visible). */
 import { WebGLRenderer, Scene, PerspectiveCamera, HemisphereLight, DirectionalLight, PointLight, Mesh, PlaneGeometry, ShadowMaterial, PCFShadowMap, MathUtils } from '../../vendor/three.custom.js';
-import { BUILDERS, normalize } from './models.js';
+import { BUILDERS as MODELS, normalize } from './models.js';
+import { PROPS } from './props.js';
+const BUILDERS = { ...MODELS, ...PROPS };
 
 const Motion = window.Motion;
 const small = () => matchMedia('(pointer: coarse), (max-width: 760px)').matches;
@@ -86,6 +88,7 @@ export function getStage() {
   /* addView({ canvas, model, kind, onReady, onFail })
      kind: 'hero'  tilts toward the mouse, sways on touch
            'spin'  slow continuous rotation (project pages)
+           'prop'  the section props: alive while on screen, swaying a little; a full turn on arrival and on a tap
            'thumb' a still; spins while hovered/focused, then settles back and stops
      custom: { scene, camera, update(t, dt) -> bool } supplies its own scene (the #arcade room) */
   function addView(opt) {
@@ -98,10 +101,10 @@ export function getStage() {
     v.hemi = new HemisphereLight(0xfff6e6, 0x5b4a9e, 2.2); v.scene.add(v.hemi);
     const sun = v.sun = new DirectionalLight(0xffffff, 2.0); sun.position.set(2.5, 4, 3); v.scene.add(sun);
     // soft contact shadow on an invisible floor, so the models sit on the page
-    sun.castShadow = true; sun.shadow.mapSize.set(v.kind === 'thumb' ? 512 : 1024, v.kind === 'thumb' ? 512 : 1024);
-    Object.assign(sun.shadow.camera, { left: -2, right: 2, top: 2, bottom: -2, near: 0.5, far: 12 });
+    sun.castShadow = true; sun.shadow.mapSize.set(v.kind === 'thumb' || v.kind === 'prop' ? 512 : 1024, v.kind === 'thumb' || v.kind === 'prop' ? 512 : 1024);
+    Object.assign(sun.shadow.camera, { left: -(opt.size || 2), right: opt.size || 2, top: 2, bottom: -2, near: 0.5, far: 12 });
     sun.shadow.radius = 5; sun.shadow.bias = -0.0008;
-    v.ground = new Mesh(new PlaneGeometry(8, 8), new ShadowMaterial({ color: 0x1b1633, opacity: 0.16 }));
+    v.ground = new Mesh(new PlaneGeometry(12, 8), new ShadowMaterial({ color: 0x1b1633, opacity: 0.16 }));
     v.ground.rotation.x = -Math.PI / 2; v.ground.receiveShadow = true; v.scene.add(v.ground);
     v.rim = new PointLight(0xff8fc7, 0, 9, 1.6); v.rim.position.set(-2.4, 2.6, -1.6); v.scene.add(v.rim);
     v.camera = new PerspectiveCamera(v.kind === 'hero' ? 26 : 30, 1, 0.1, 50);
@@ -118,15 +121,15 @@ export function getStage() {
     v.setModel = (id) => {
       if (v.pivot) v.scene.remove(v.pivot);
       v.id = id;
-      v.model = normalize(BUILDERS[id](), 2);
+      v.model = normalize(BUILDERS[id](), opt.size || 2);
       // a pivot so interaction rotates the model around its own centre line
       v.pivot = v.model; v.scene.add(v.pivot);
       const hgt = v.model.userData.height;
-      const dist = v.kind === 'hero' ? 5.7 : 5.1; // frames a 2-unit model with a small margin
+      const dist = opt.dist || (v.kind === 'hero' ? 5.7 : 5.1); // frames a 2-unit model with a small margin
       const target = [0, hgt / 2, 0];
-      v.camera.position.set(dist * 0.42, hgt / 2 + dist * 0.28, dist * 0.86);
+      v.camera.position.set(dist * (opt.front ? 0 : 0.42), hgt / 2 + dist * 0.28, dist * (opt.front ? 0.96 : 0.86));
       v.camera.lookAt(...target);
-      v.base = v.kind === 'hero' ? -0.38 : -0.5;
+      v.base = opt.front ? 0 : v.kind === 'hero' ? -0.38 : v.kind === 'prop' ? 0.1 : -0.5;
       v.pivot.rotation.y = v.base;
       v.time = 0;
       v.ready = false;
@@ -179,6 +182,12 @@ export function getStage() {
         if (!drag) { p.rotation.y += vel + dt * 0.35; vel *= 0.94; }
         lx += (ax - lx) * Math.min(1, dt * 4); ly += (ay - ly) * Math.min(1, dt * 4);
         p.rotation.x = ly * 0.1; p.rotation.z = -lx * 0.05;
+        return true;
+      }
+      if (v.kind === 'prop') {
+        let turn = 0;
+        if (intro) { const k = (t - intro.at) / 1.0; if (k >= 1) intro = null; else if (k > 0) turn = (1 - Math.pow(1 - k, 3)) * Math.PI * 2; }
+        p.rotation.y = v.base + turn + Math.sin(t * 0.55) * (opt.front ? 0.07 : 0.32);
         return true;
       }
       if (intro) {
