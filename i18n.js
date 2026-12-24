@@ -3,7 +3,7 @@
    the hero floor ("Stage select", hint, "Step inside the arcade"), "Drag to turn", and the new +1 Spin to Fly / Lucky Ticket Tycoon /
    Fight To Steal results). They were written for this upgrade, not by you. */
 window.HE={
-"Looking for a junior role in games or apps": "מחפש משרת ג'וניור במשחקים או באפליקציות",
+"Looking for a junior role in games or apps": "מחפש משרת ג׳וניור במשחקים או אפליקציות",
 "I set the design and the rules, Claude Code writes and tests the code, and I check the result. Before that I was an Air Force <b>operations shift lead</b>: round-the-clock shifts, several teams at once.": "אני קובע את העיצוב ואת החוקים, Claude Code כותב ובודק את הקוד, ואני בודק את התוצאה. לפני כן הייתי <b>ראש משמרת תפעול</b> בחיל האוויר: משמרות מסביב לשעון, כמה צוותים במקביל.",
 "▶ See my work": "◀ לעבודות שלי",
 "Watch the reel": "צפו בסרטון",
@@ -653,3 +653,5 @@ window.CASE_HE={
 "nf":{"who":"קבוצת חברים שמשחקת כדורגל כל שבוע","problem":"כל שבוע קבוצת חברים משחקת כדורגל, ומישהו צריך לעקוב מי מגיע, לחלק קבוצות הוגנות, לספור את התוצאה ולשמור את הסטטיסטיקות של העונה.","result":"באוויר ב-Vercel, עם 148 בדיקות אוטומטיות שעוברות."},
 "doc":{"who":"אני, כמפתח של +1 Spin to Fly","problem":"אחרי שהוצאתי את +1 Spin to Fly היו לי נתוני שחקנים ולא היה לי זמן לקרוא אותם.","result":"שתי ההצעות הראשונות שלו היו ל-+1 Spin to Fly: דליפה בתחילת הסשן, ואז האם פרסום חדש עזר."}
 };
+/* "+1 Spin to Fly" starts with a sign and a digit, which right-to-left text flips to "1+". Keep it left to right everywhere. */
+(function fix(o){for(const k in o){if(typeof o[k]==='string')o[k]=o[k].replace(/(<b>)?\+1 Spin to Fly/g,(m,b)=>b?m:'\u2066+1 Spin to Fly\u2069');else if(o[k]&&typeof o[k]==='object')fix(o[k])}})({a:window.HE,b:window.PROJ_HE,c:window.CASE_HE,d:window.TOOLS_HE});
