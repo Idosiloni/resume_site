@@ -7,7 +7,7 @@ window.HE={
 "builds games, apps and AI tools.": "בונה משחקים, אפליקציות וכלי AI.",
 "Former Air Force <b>operations shift lead</b>: round-the-clock shifts, several teams at once. Now I set the design and the rules, Claude Code writes and tests the code, and I check the result.": "לשעבר <b>ראש משמרת תפעול</b> בחיל האוויר: משמרות מסביב לשעון, כמה צוותים במקביל. היום אני קובע את העיצוב ואת החוקים, Claude Code כותב ובודק את הקוד, ואני בודק את התוצאה.",
 "Proof:": "ההוכחה:",
-"is live on Roblox, with 28K+ visits and 36 updates in its first 11 days": "באוויר ברובלוקס, עם יותר מ-28 אלף ביקורים ו-36 עדכונים ב-11 הימים הראשונים",
+"launched on Roblox in October 2026: 36 updates in its first 11 days, and 28K+ visits": "הושק ברובלוקס באוקטובר 2026: 36 עדכונים ב-11 הימים הראשונים, ויותר מ-28 אלף ביקורים",
 "→": "←",
 "Get in touch": "צרו קשר",
 "CV ↓": "קורות חיים ↓",
@@ -113,7 +113,7 @@ window.HE={
 "For <mark>more than three years</mark> I managed shifts in an Air Force communications unit: round-the-clock coverage, several teams at once, and soldiers who counted on me. I learned to decide fast without losing sight of the big picture.": "במשך <mark>יותר משלוש שנים</mark> ניהלתי משמרות ביחידת תקשוב בחיל האוויר: מענה סביב השעון, כמה צוותים במקביל וחיילים שהסתמכו עליי. למדתי להחליט מהר בלי לאבד את התמונה הגדולה.",
 "Native Hebrew, fluent English. Off the clock: volleyball, CrossFit, basketball, and a lot of gaming.": "עברית שפת אם, אנגלית ברמה גבוהה. אחרי העבודה: כדורעף, קרוספיט, כדורסל, והמון גיימינג.",
 "years of 24/7 shift work": "שנות עבודה במשמרות 24/7",
-"Roblox games live": "משחקי רובלוקס באוויר",
+"Roblox games launched": "משחקי רובלוקס שהושקו",
 "tools Claude drives for me via MCP": "כלים ש-Claude מפעיל בשבילי דרך MCP",
 "Scouts, school, the Air Force, and now building. In order.": "צופים, לימודים, חיל האוויר, ועכשיו בנייה. לפי הסדר.",
 "Joined as a participant, became an instructor.": "הצטרפתי כחניך והפכתי למדריך.",
@@ -127,7 +127,7 @@ window.HE={
 "Three Roblox games, a Unity game, three web apps and an AI tool, with design docs, balance simulations and automated tests behind them.": "שלושה משחקי רובלוקס, משחק Unity, שלוש אפליקציות ווב וכלי AI, עם מסמכי עיצוב, סימולציות איזון ובדיקות אוטומטיות מאחוריהם.",
 "Learned the unglamorous parts of game development: economy balancing, anti-exploit checks and player analytics.": "למדתי את החלקים הלא זוהרים של פיתוח משחקים: איזון כלכלה, הגנה מפני ניצול לרעה ואנליטיקת שחקנים.",
 "Hiring, collaborating, or got a strange idea for a game? I'd love to hear it.": "מגייסים, רוצים לשתף פעולה, או יש לכם רעיון מוזר למשחק? אשמח לשמוע.",
-"I studied <mark>cyber and computer science</mark> in high school. Now I combine that with AI tools to build things. On my own, I've made <mark>three Roblox games (two of them live), a Unity surf-park game you can download, three web apps and a Claude skill that tells me why players quit.</mark> Most of it is on my GitHub.": "למדתי <mark>סייבר ומדעי המחשב</mark> בתיכון, והיום אני משלב את זה עם כלי AI כדי לבנות דברים. לבד, בניתי <mark>שלושה משחקי רובלוקס (שניים מהם חיים), משחק גלישה ב-Unity שאפשר להוריד, שלוש אפליקציות ווב וסקיל של Claude שאומר לי למה שחקנים עוזבים.</mark> רוב הקוד נמצא ב-GitHub שלי.",
+"I studied <mark>cyber and computer science</mark> in high school. Now I combine that with AI tools to build things. On my own, I've made <mark>three Roblox games (all three launched), a Unity surf-park game you can download, three web apps and a Claude skill that tells me why players quit.</mark> Most of it is on my GitHub.": "למדתי <mark>סייבר ומדעי המחשב</mark> בתיכון, והיום אני משלב את זה עם כלי AI כדי לבנות דברים. לבד, בניתי <mark>שלושה משחקי רובלוקס (שלושתם הושקו), משחק גלישה ב-Unity שאפשר להוריד, שלוש אפליקציות ווב וסקיל של Claude שאומר לי למה שחקנים עוזבים.</mark> רוב הקוד נמצא ב-GitHub שלי.",
 "Eight projects I built start to finish. Open one for the full story: the core loop, the rules I set for myself, and the numbers.": "שמונה פרויקטים שבניתי מההתחלה ועד הסוף. פתחו אחד לסיפור המלא: הלולאה המרכזית, החוקים שקבעתי לעצמי והמספרים.",
 "Every tool here was used on a real project, and I taught myself each one.": "כל כלי כאן שימש בפרויקט אמיתי, ולמדתי כל אחד מהם בעצמי.",
 "How I pick up a new tool": "איך אני לומד כלי חדש",
@@ -615,6 +615,7 @@ window.TICK_HE=[
 window.UI_HE={
 "live": "נסו בעצמכם",
 "liveb": "חי",
+"playb": "אפשר לשחק",
 "new": "חדש",
 "tickAria": "דגשים",
 "prev": "הקודם",
@@ -651,11 +652,11 @@ window.UI_HE={
 window.CASE_HE_ROLE="בונה לבד. אני קובע את העיצוב ואת החוקים, Claude Code כותב ובודק את הקוד, ואני בודק את התוצאה.";
 window.CASE_HE={
 "fts":{"who":"ילדים צעירים ברובלוקס","problem":"משחק אוספים שבו לדו-קרבות יש משמעות: כל לוחם גם מרוויח כסף וגם נלחם, אז אפילו מי שלא שולחים לקרב שווה לגנוב. הגניבה הייתה צריכה להישאר הוגנת לילדים, בלי הימור על מזל ובלי עוקץ במסחר.","result":"רץ ברובלוקס מאוגוסט ועד תחילת אוקטובר 2026. הושק מחדש אחרי בדיקה מלאה, ואז נגנז כשגדל יותר מדי בשביל הילדים הצעירים שהוא נבנה בשבילם. הכלים ודרך העבודה עברו ל-+1 Spin to Fly."},
-"ltt":{"who":"ילדים ברובלוקס","problem":"טייקון שחוזרים אליו כל יום, ולא כזה שנבנה כדי לסחוט. גירוד כרטיס ביד צריך להישאר משתלם גם כשהבוטים מרוויחים בשבילך.","result":"באוויר ברובלוקס מאז יולי 2026 (גרסה v0.8.1 פורסמה ב-31 ביולי). הסיכויים כתובים על כל כרטיס, ו-Robux אף פעם לא קונים מזל."},
-"stf":{"who":"ילדים ברובלוקס","problem":"Fight To Steal גדל יותר מדי בשביל הילדים הצעירים שהוא נבנה בשבילם. המשחק הבא היה צריך להיות פשוט יותר, עם כל מספר בקונפיג, ושום דבר שהלקוח שולח לא יכול להגיע לשמירה של שחקן.","result":"באוויר ברובלוקס מאז 8 באוקטובר 2026, עם יותר מ-28 אלף ביקורים. 36 עדכונים ב-11 הימים הראשונים, ובשבועיים הראשונים זמן הסשן הממוצע עלה מכ-7.3 לכ-9 דקות, וסשן אחד מכל 7 עבר את 20 הדקות."},
-"fam":{"who":"משפחות שעושות קניות יחד","problem":"משפחה חולקת רשימת קניות אחת. כולם צריכים לראות שינויים ברגע שהם קורים, מסודרים לפי סדר ההליכה בסופר, בלי התחברות ובלי חשבונות.","result":"באוויר, עם מצב הדגמה בלי הרשמה. 25 בדיקות יחידה רצות בכל push."},
+"ltt":{"who":"ילדים ברובלוקס","problem":"טייקון שחוזרים אליו כל יום, ולא כזה שנבנה כדי לסחוט. גירוד כרטיס ביד צריך להישאר משתלם גם כשהבוטים מרוויחים בשבילך.","result":"הושק ברובלוקס ביולי 2026 (גרסה v0.8.1 פורסמה ב-31 ביולי). הסיכויים כתובים על כל כרטיס, ו-Robux אף פעם לא קונים מזל."},
+"stf":{"who":"ילדים ברובלוקס","problem":"Fight To Steal גדל יותר מדי בשביל הילדים הצעירים שהוא נבנה בשבילם. המשחק הבא היה צריך להיות פשוט יותר, עם כל מספר בקונפיג, ושום דבר שהלקוח שולח לא יכול להגיע לשמירה של שחקן.","result":"הושק ברובלוקס ב-8 באוקטובר 2026. יותר מ-28 אלף ביקורים, 36 עדכונים ב-11 הימים הראשונים, ובשבועיים הראשונים זמן הסשן הממוצע עלה מכ-7.3 לכ-9 דקות, וסשן אחד מכל 7 עבר את 20 הדקות."},
+"fam":{"who":"משפחות שעושות קניות יחד","problem":"משפחה חולקת רשימת קניות אחת. כולם צריכים לראות שינויים ברגע שהם קורים, מסודרים לפי סדר ההליכה בסופר, בלי התחברות ובלי חשבונות.","result":"באוויר, עם מצב הדגמה בלי הרשמה. 87 בדיקות יחידה רצות בכל push."},
 "chess":{"who":"שחקני chess.com שרוצים ללמוד מהמשחקים של עצמם","problem":"רשימת טעויות לא מלמדת הרבה. רציתי סקירת משחק שמלמדת, ושלא עולה כלום להפעיל.","result":"נבנה ויצא לאוויר ביום אחד. באוויר ובחינם, בלי שרת."},
-"surf":{"who":"שחקנים על Mac (Apple Silicon)","role":"מעצב ובודק משחק. Claude כותב את הקוד ומפעיל את עורך Unity דרך MCP.","problem":"משחק בריכת גלים צריך גלים שנראים ונשברים כמו אמיתיים, בלי סימולציית נוזלים שמאטה את המשחק.","result":"גרסה ציבורית ראשונה ל-Mac (v0.7.0), זמינה להורדה."},
+"surf":{"who":"שחקנים על Mac (Apple Silicon) ועל Windows","role":"מעצב ובודק משחק. Claude כותב את הקוד ומפעיל את עורך Unity דרך MCP.","problem":"משחק בריכת גלים צריך גלים שנראים ונשברים כמו אמיתיים, בלי סימולציית נוזלים שמאטה את המשחק.","result":"גרסה ציבורית ראשונה (v0.7.0) ל-Mac ול-Windows, זמינה להורדה."},
 "nf":{"who":"קבוצת חברים שמשחקת כדורגל כל שבוע","problem":"כל שבוע קבוצת חברים משחקת כדורגל, ומישהו צריך לעקוב מי מגיע, לחלק קבוצות הוגנות, לספור את התוצאה ולשמור את הסטטיסטיקות של העונה.","result":"באוויר ב-Vercel, עם 148 בדיקות אוטומטיות שעוברות."},
 "doc":{"who":"אני, כמפתח של +1 Spin to Fly","problem":"אחרי שהוצאתי את +1 Spin to Fly היו לי נתוני שחקנים ולא היה לי זמן לקרוא אותם.","result":"שתי ההצעות הראשונות שלו היו ל-+1 Spin to Fly: דליפה בתחילת הסשן, ואז האם פרסום חדש עזר."}
 };
